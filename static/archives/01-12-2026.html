@@ -1,0 +1,554 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HackerNews Digest</title>
+  <style>
+    /* HackerNews-inspired minimal digest email styles */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #f6f6ef; /* Classic HN background */
+  font-family: Verdana, Geneva, sans-serif; /* HN uses Verdana */
+  -webkit-font-smoothing: antialiased;
+  color: #000000;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.container {
+  max-width: 700px;
+  margin: 0 auto;
+  background-color: #f6f6ef;
+  padding: 10px;
+}
+
+.header {
+  background-color: #ff6600; /* Classic HN orange */
+  padding: 6px;
+  margin-bottom: 20px;
+}
+
+.header h1 {
+  margin: 0;
+  color: #000000;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 4px 8px;
+}
+
+.header .date {
+  margin: 0;
+  padding: 4px 8px;
+  color: #000000;
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.content-body {
+  background-color: #ffffff;
+  border: 1px solid #dddddd;
+  padding: 20px;
+}
+
+.article {
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.article:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.article-title {
+  margin: 0 0 4px 0;
+  font-size: 15px;
+  line-height: 1.3;
+  font-weight: normal;
+}
+
+.article-title a {
+  color: #000000;
+  text-decoration: none;
+}
+
+.article-title a:hover {
+  text-decoration: underline;
+}
+
+.article-meta {
+  font-size: 11px;
+  color: #828282; /* HN gray for metadata */
+  margin-bottom: 12px;
+  display: block;
+}
+
+.section {
+  margin-top: 12px;
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #828282;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 3px;
+}
+
+.summary-content {
+  font-size: 13px;
+  color: #000000;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+/* Summaries are rendered from markdown into sanitized HTML. Give the generated
+   block elements sensible spacing (no `white-space: pre-line` anymore). */
+.summary-content p {
+  margin: 0 0 10px 0;
+}
+
+.summary-content p:last-child {
+  margin-bottom: 0;
+}
+
+.summary-content ul,
+.summary-content ol {
+  margin: 0 0 10px 0;
+  padding-left: 22px;
+}
+
+.summary-content li {
+  margin-bottom: 4px;
+}
+
+.summary-content code {
+  background-color: #f0f0f0;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 12px;
+}
+
+.summary-content pre {
+  background-color: #f0f0f0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  border-radius: 3px;
+}
+
+.summary-content pre code {
+  background: none;
+  padding: 0;
+}
+
+.comments-box {
+  background-color: #f9f9f9;
+  border-left: 3px solid #ff6600;
+  padding: 10px 12px;
+  margin-top: 8px;
+}
+
+.comments-content {
+  font-size: 12px;
+  color: #333333;
+  line-height: 1.6;
+}
+
+.comments-content p {
+  margin: 0 0 8px 0;
+}
+
+.comments-content p:last-child {
+  margin-bottom: 0;
+}
+
+.read-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 11px;
+  color: #ff6600;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.read-link:hover {
+  text-decoration: underline;
+}
+
+.footer {
+  background-color: #f6f6ef;
+  padding: 16px 0;
+  text-align: center;
+  font-size: 11px;
+  color: #828282;
+  margin-top: 20px;
+}
+
+.footer p {
+  margin: 4px 0;
+}
+
+.footer a {
+  color: #000000;
+  text-decoration: underline;
+}
+
+.footer a:hover {
+  color: #ff6600;
+}
+
+/* Mobile responsive */
+@media only screen and (max-width: 600px) {
+  .container {
+    width: 100% !important;
+    padding: 5px;
+  }
+  
+  .content-body {
+    padding: 12px;
+  }
+  
+  .header {
+    padding: 4px;
+  }
+  
+  .header h1 {
+    font-size: 12px;
+    padding: 3px 6px;
+  }
+  
+  .article-title {
+    font-size: 14px;
+  }
+  
+  .summary-content {
+    font-size: 12px;
+  }
+  
+  .comments-content {
+    font-size: 11px;
+  }
+}
+
+/* Better rendering across email clients */
+table {
+  border-collapse: collapse;
+}
+
+a img {
+  border: none;
+}
+
+/* Ensure consistent box model */
+* {
+  box-sizing: border-box;
+}
+
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>HackerNews Digest</h1>
+      <p class="date">December 01, 2026</p>
+    </div>
+
+    <div class="content-body">
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://www.aboutamazon.com/amazon-ergo" target="_blank">Amazon Ergo: A fast, cost-effective open-weights model</a>
+        </h2>
+        <span class="article-meta">
+          525 points • by mtw14 • 62 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Introducing Amazon Ergo, a fast, cost‑effective open‑weights model, the release highlights a coding interactive demo for a physics lab on air resistance. The demo requires a single‑file HTML projectile simulator with sliders for launch speed, launch angle, drag coefficient, and mass; it must plot trajectories with and without drag, compute range, maximum height, and flight time for both cases, and run entirely offline on Chromebooks (1240 × 760) and phones (390 × 700). A global window.demo object provides setter methods (setSpeed, setAngle, setCd, setMass) and a getState() function returning all parameters and results in SI units for automated LMS checking. The scraped page also lists screenshots of Ergo‑generated projects (chess game, black‑hole ray tracer, Fourier drawing, projectile lab) and dashboards, plus a scaling‑law chart showing predicted vs. actual performance (e.g., 0.1562 vs. 0.1559). Additional images reference AWS services (Continuum, DuckDB, Context, Bedrock, Amplify, Project C2) and partner announcements.</p>
+          </div>
+          <a href="https://www.aboutamazon.com/amazon-ergo" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments convey overall enthusiasm for Amazon’s new open‑weights model, highlighting its strong benchmark results, high inference speed, low cost, and US‑based development that addresses privacy and security concerns for enterprise users. Many note its competitive standing against Chinese and proprietary models and appreciate the openness of the weights. Reservations appear around pricing versus performance, limited tool‑calling support, licensing restrictions, and a desire for larger‑scale variants, while some express caution about data‑use policies and the strategic motives behind the release.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50718402" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://adventofcode.com/" target="_blank">Advent of Code 2026</a>
+        </h2>
+        <span class="article-meta">
+          216 points • by saisundar • 86 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>No substantive content was provided beyond the title “Advent of Code 2026,” so a summary cannot be generated.</p>
+          </div>
+          <a href="https://adventofcode.com/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments reflect a broad mix of enthusiasm and ambivalence toward Advent of Code. Participants value the event for sharpening programming skills, exploring new languages, and fostering personal development, often preferring hand‑written solutions and private leaderboards after the global ranking was removed. Concerns about AI‑generated answers dominate many remarks, with users debating fairness, the loss of challenge, and the potential for credential‑stealing exploits. Nostalgic appreciation for the puzzle format coexists with critiques of reduced relevance and calls for more inventive or collaborative competition formats. Overall sentiment balances enjoyment of the tradition with apprehension about its evolving landscape.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50698717" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://blog.dera.page/posts/gta-6-weaponization-of-copyright/" target="_blank">GTA 6 and the Weaponization of Copyright</a>
+        </h2>
+        <span class="article-meta">
+          36 points • by Mubelotix • 9 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>GitHub removed over 10,000 repositories after receiving multiple DMCA notices from Take‑Two Interactive, the parent of Rockstar Games, targeting “VIctory” recompilation projects related to the leaked GTA 6 build. The notices did not specify any proprietary Rockstar source files, textures, or assets in the affected forks, yet GitHub deemed the claims valid for copyright infringement. Take‑Two’s campaign mirrors earlier actions against reverse‑engineered GTA III/VC projects, though courts previously dismissed those claims without ruling the projects lawful. The article highlights similar enforcement incidents involving Microsoft‑owned GitHub, such as the removal of a Minecraft‑related “AnarchyMod” repository after a Mojang DMCA notice, and other Microsoft‑initiated takedowns of independent voxel projects. It argues that DMCA’s asymmetry enables large corporations to suppress lawful compatibility software, while individual developers face costly litigation and jurisdictional hurdles, especially in Europe where the Digital Services Act (DSA) may offer recourse. The author calls for coordinated legal defense and federated, self‑hosted Git platforms to mitigate reliance on a single, corporate‑controlled service.</p>
+          </div>
+          <a href="https://blog.dera.page/posts/gta-6-weaponization-of-copyright/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments express mixed criticism of corporate influence over software distribution, emphasizing concerns that copyright enforcement and DMCA provisions enable platforms like GitHub to restrict preservation‑focused projects. Several remarks highlight legal ambiguities around tool‑related violations and the difficulty of proving misrepresentation under §512(f). The discussion notes GitHub’s private ownership and business motivations, suggesting migration of code to alternative hosts. While some defend individual freedoms and software preservation, others acknowledge practical risks such as potential financial impacts on original creators. Overall, the sentiment leans toward caution about corporate control and legal uncertainty.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50720975" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://atproto.com/blog/the-spaces-public-beta-is-now-live" target="_blank">ATProto&#39;s private data protocol is now in beta</a>
+        </h2>
+        <span class="article-meta">
+          117 points • by pfraze • 8 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>AT Protocol has launched the public beta of <strong>atproto Spaces</strong>, extending the network’s open‑social model to allow developers to create applications that share data with any defined group rather than the entire public internet. A “space” can range from a personal journal to a community of millions, with data stored in users’ Personal Data Servers (PDS), defined by lexicons, and accessible across interoperable apps. Over 1,300 PDS hosts—including Bluesky, Self‑Hosted Social, Eurosky, Blacksky, and Northsky—have enabled Spaces support within 24 hours of release. The beta includes a guide, tutorials (e.g., the newsync mechanism), and updated SDKs. A new spec, <strong>Atmosphere Groups</strong>, defines open social groups on the Spaces protocol, enabling portable, cross‑app group data and access controls. The launch marks the transition from design and initial development to ecosystem collaboration, aiming to build scalable, interoperable social apps ranging from personal data stores to large‑scale communities.</p>
+          </div>
+          <a href="https://atproto.com/blog/the-spaces-public-beta-is-now-live" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments discuss technical and adoption concerns for ATProto. Users suggest adding private‑repo support and encrypted storage options to reduce barriers, while noting the platform’s accessibility for self‑hosters. Praise is expressed for recent improvements to the fediverse, yet skepticism remains about broader traction, with doubts that major services like X, Threads, or Mastodon will adopt it without substantial changes. Comparisons highlight tension between centralized Bluesky and decentralized alternatives, questioning the value of data ownership when using a centralized service. Overall sentiment blends interest in features with cautious outlook on widespread use.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50719485" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://astral.sh/blog/ty-1.0" target="_blank">Ty 1.0: Fast Python type checker and language server</a>
+        </h2>
+        <span class="article-meta">
+          302 points • by burntsushi • 23 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>ty 1.0 is a Rust‑based Python type checker and language server released by Astral (creators of uv and Ruff). It replaces tools like mypy, Pyright, and Pyrefly in OpenAI’s production pipelines, delivering a median 24× speedup and 73 % lower peak memory usage. Benchmarks show ty fastest on 16 of 18 ecosystem projects (≈1.46× faster than Pyrefly, 3.56× faster than Zuban) and as a language server on 14 of 17 projects (≈7.73× faster than Pyrefly). Adoption has risen 29× YoY, reaching 11.6 % of top‑downloaded PyPI repos, third after mypy and Pyright.  </p>
+<p>Key technical features:
+- Incremental architecture for ultra‑fast live updates and future non‑editor workflows.<br>
+- Novel generics solver with bidirectional inference; can detect misspelled TypedDict keys and enforce precise container contracts (e.g., <code>Sized &amp; Iterable[int]</code>).<br>
+- Built‑in support for Pydantic, Django, pytest, attrs, with diagnostics for argument type mismatches and discarded fields.<br>
+- Optional return‑type inference, strict generic narrowing, and unsound‑return warnings.<br>
+- Diagnostic system links warnings to root causes and can auto‑apply fixes (<code>ty check --fix</code>).<br>
+- Migration aids: bulk ignore comment insertion, baseline management, and script‑level checking via uv integration (<code>project‑manager.script = "uv"</code>).  </p>
+<p>Future directions include type‑aware linting, dead‑code elimination, dependency analysis, and test selection.</p>
+          </div>
+          <a href="https://astral.sh/blog/ty-1.0" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments convey strong enthusiasm for Ty 1.0, highlighting its speed, reliable language‑server experience, and usefulness on large codebases, with many users reporting a noticeable productivity boost. However, several criticisms recur: the announcement’s benchmarks and graphs are unclear, documentation feels incomplete, and key integrations—especially robust Django 6 support, reverse‑relation handling, and module‑search paths—are still missing. Comparisons with Pyright, Pyrefly, Ruff and basedpyright note Ty’s performance edge but sometimes lesser inference completeness, while a minority express waning interest in Python typing amid AI and Rust trends.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50717444" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://www.requesty.ai/blog/claude-5-minute-prompt-cache" target="_blank">Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses</a>
+        </h2>
+        <span class="article-meta">
+          276 points • by danvdb • 36 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Across 30 days of coding‑agent traffic (Oct 24‑Nov 22 2026), 23.1 % of Claude’s total bill was spent rebuilding prompt caches that expired while developers were idle, versus 9.3 % for GPT models. Breaks &gt; 30 min incurred similar losses (≈8 % for both). Breaks 5‑30 min caused Claude to lose 15.2 % of its bill, GPT only 0.8 %; a typical 8‑min pause on a 210k‑token Claude Opus 5.5 session turned a $0.04 cache read into a $1.05 write (81 % of such pauses). The disparity stems from default TTLs: Anthropic’s 5‑min cache vs. GPT’s 30‑min cache. Full‑hit rates drop from ~98 % to &lt;7 % after 5 min for Claude, while GPT retains ~96 % until ~28 min. Simulated longer TTLs equalize losses (≈8.7 % for both). Fixes such as adaptive keep‑alive pings or cold‑switching to a 1‑hour cache can reduce Claude’s extra cost by 5‑9 %, but require careful implementation to avoid extra write charges.</p>
+          </div>
+          <a href="https://www.requesty.ai/blog/claude-5-minute-prompt-cache" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments focus on the short default cache TTL for Claude Code’s API, noting that five‑minute expiration leads to frequent cache misses, higher token usage, and noticeable cost increases, especially in long‑running or multi‑agent workflows. Users report that subscription plans default to a one‑hour TTL, which mitigates the issue, and recommend configuring longer TTLs, using keep‑alive pings, compacting contexts, or running agents in isolated environments to control expenses. Comparisons with OpenAI’s longer cache periods and suggestions to adopt local models or persistent KV caches also appear. Overall sentiment is critical of the default short TTL but constructive about work‑arounds.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50717029" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/" target="_blank">CellGemma: Predicting cell responses to help accelerate cancer research</a>
+        </h2>
+        <span class="article-meta">
+          130 points • by carlesonielfa • 6 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>CellGemma is Google DeepMind’s open foundation model for forecasting cellular responses to therapeutic interventions, aimed at accelerating cancer research. Trained on over 564 million cell states, it predicts outcomes for four intervention categories—small‑molecule drugs, cytokine signaling, CRISPR genetic perturbations, and real‑world patient tumor treatments—and can model simultaneous genetic modifications to assess interaction effects. Built on the Gemma 4 E4B architecture, CellGemma has a lightweight footprint that runs on a single modern workstation GPU, enabling large‑scale virtual screening without costly cloud resources. In collaboration with academic partners, the model identified compounds that sensitize previously resistant tumor cells to CAR T immunotherapy, demonstrating its utility for prioritizing promising drug and gene‑target strategies while reducing reliance on labor‑intensive trial‑and‑error experiments.</p>
+          </div>
+          <a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments express overall enthusiasm for the recent AI work while questioning its scope and novelty. Contributors note the model’s small size and wonder how much performance could improve, asking about the training breakthrough and baseline comparisons. There is optimism about applying AI to biomedical hierarchies—from proteins to whole‑body systems—and expectations that it could accelerate drug discovery. Several remarks contrast Google’s apparent focus on medical impact with other labs’ emphasis on abstract math problems, suggesting a perceived difference in societal relevance.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50717614" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://www.argmin.net/p/cryptopocalypse" target="_blank">Cryptopocalypse</a>
+        </h2>
+        <span class="article-meta">
+          377 points • by _delirium • 34 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The post reviews the history and current discourse surrounding quantum computing, cryptography, and recent AI‑related rumors. Peter Shor’s 1994 algorithm showed that a sufficiently large quantum computer could factor integers and break RSA, but no practical quantum machine exists; the largest quantum factorization achieved is 15. Despite ongoing research, quantum computers remain far from capable of threatening modern encryption. In late November, AI researcher Scott Aaronson cited “bombshell” AI breakthroughs in cryptography, prompting speculative media reports that an AI lab had cracked 2048‑bit RSA. Anthropic later clarified that the result was a theoretical, quasipolynomial‑time quantum algorithm that would require a quantum computer larger than the observable universe—effectively impossible. The author argues the hype was unnecessary, notes that Anthropic’s findings do not endanger current cryptographic schemes, and criticizes the company’s communication strategy and perceived safety posture.</p>
+          </div>
+          <a href="https://www.argmin.net/p/cryptopocalypse" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments coalesce around skepticism toward the hype surrounding Anthropic’s recent mathematical announcements, questioning whether the media and AI labs are deliberately using fear‑mongering to inflate valuations. Many note that the cryptography rumors remain unverified and that speculation about imminent breakthroughs is exaggerated, while acknowledging that AI could accelerate research and eventually affect cryptographic security. Criticism is directed both at the labs’ communication strategies and the rapid spread of unverified claims, with a call for more measured, evidence‑based discussion.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50716305" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://m17project.org/2026/11/27/tcp-ip-over-the-air-with-linht/" target="_blank">TCP/IP over the air with LinHT</a>
+        </h2>
+        <span class="article-meta">
+          74 points • by otto-mate • 7 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>FART (Fast Amateur Radio Transport) is a custom IP‑over‑radio modem written for the LinHT handheld (SX1255) platform. Using two LinHT Rev C units at 2 W on 437 MHz with directional Yagi antennas, the team established a 161.7 km link between Mokrá (near Brno) and the Reisalpe (Lower Austria) in six days. Thirteen modulation profiles were implemented; narrow‑band (25 kHz) profiles yielded 12–25 kbit s⁻¹, while a wide 16‑QAM profile achieved 142 kbit s⁻¹ with a median RTT of 121 ms. Initial tests showed severe game‑traffic latency (≈4.5 packets s⁻¹ vs. 91 datagrams s⁻¹), leading to protocol revisions that batch packets and prioritize interactive traffic, now supporting Quake III over cable‑connected radios. Laboratory measurements recorded a 3.5 ms turnaround time for Rx‑to‑Tx switching. The onboard USB charger raised receiver noise floor by ~5 dB; FART now suspends charging during active links. Firmware enhancements include charger, GNSS, and clock‑sync services. Future work targets Raspberry Pi SX1255 HAT support and open‑source release of code and documentation.</p>
+          </div>
+          <a href="https://m17project.org/2026/11/27/tcp-ip-over-the-air-with-linht/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments combine technical clarification with light‑hearted humor. Contributors explain that typical VHF/UHF modules support only FM/AM modulation, limiting data rates to around 25 kbps, while higher‑performance receivers can achieve 1–2 Mbps using spread‑spectrum QPSK, and they provide links to detailed project posts. The acronym “FART” for Fast Amateur Radio Transport elicits playful jokes and wordplay, including references to multiplayer gaming, indicating an overall tone of informative discussion mixed with amused, informal banter.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50687515" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://hugo0.com/micromorts" target="_blank">Micromorts – visualizing your chances of dying doing everyday activities</a>
+        </h2>
+        <span class="article-meta">
+          261 points • by montenegrohugo • 61 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>A micromort represents a one‑in‑a‑million chance of death; it was introduced by Ronald Howard in the 1970s and popularized by David Spiegelhalter. The site quantifies micromorts for many activities using the formula micromorts = 10⁶ × deaths ÷ exposures, drawing deaths and exposure counts from the same population and period. Each entry includes a 90 % confidence range composed of (1) counting noise (Poisson interval for fatal events) and (2) model doubt (a factor k reflecting uncertainty in denominators or definitions). Risks are expressed for acute windows (e.g., a jump, 90 days post‑surgery) and exclude long‑term effects; rows note whether deaths are directly caused by the activity. Sources are primary—national statistics, accident registries, sport fatality reports, peer‑reviewed studies—or, where necessary, well‑documented secondary references (e.g., Wikipedia for historical counts). A validator recomputes all numbers from quoted inputs and rejects rows lacking verifiable data. Examples: driving 1,000 km in Britain ≈ 1 micromort; a 30‑year‑old US adult averages 3.48 micromorts per day. The compilation builds on earlier micromort lists and adds source‑based computation, confidence ranges, and systematic validation.</p>
+          </div>
+          <a href="https://hugo0.com/micromorts" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments collectively explore micromort risk figures, expressing surprise at several values—such as climbing, anesthesia, and skydiving—and questioning the data sources, geographic scope, and age‑adjusted calculations. Viewers appreciate the visual design and artistic details while critiquing the use of log scales, loaded‑die metaphors, and aggregated versus clustered risk representations. Suggestions include adding natural‑disaster categories, refining regional and demographic breakdowns, and improving statistical clarity. Humor and occasional off‑topic remarks appear, but the dominant focus remains on evaluating the accuracy, presentation, and usefulness of the micromort information.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50715275" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+    </div>
+
+    <div class="footer">
+      <p>This digest was generated automatically.</p>
+      
+    </div>
+  </div>
+</body>
+
+</html>
