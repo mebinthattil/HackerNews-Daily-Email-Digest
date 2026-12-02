@@ -31,6 +31,19 @@ jobs:
       - name: Install dependencies
         run: uv sync --extra worker
 
+      # Groq's free tier is 100 requests/day per model. Runners are ephemeral, so
+      # carry the usage counters (src/groq_limits.py) between runs; a same-day
+      # rerun then knows what is already spent. The counters reset on the UTC
+      # date change, so a stale restore is harmless.
+      - name: Restore Groq usage counters
+        continue-on-error: true  # best effort: must never block the digest
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/groq_usage.json
+          key: groq-usage-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            groq-usage-
+
       - name: Send digest
         env:
           MAILGUN_API_KEY: ${{ secrets.MAILGUN_API_KEY }}
@@ -40,6 +53,14 @@ jobs:
         run: |
           cd src
           uv run python -c "import mail_digest; mail_digest.main(story_count=${{ github.event.inputs.story_count || 10 }})" 2>&1 | tee ../digest.log
+
+      - name: Save Groq usage counters
+        if: always()
+        continue-on-error: true  # best effort: must never block the archive commit
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/groq_usage.json
+          key: groq-usage-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Upload logs
         uses: actions/upload-artifact@v4
