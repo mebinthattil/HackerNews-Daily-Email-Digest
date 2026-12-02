@@ -44,6 +44,16 @@ def get_comments_url(item_id: int) -> str:
     return f"https://news.ycombinator.com/item?id={item_id}"
 
 
+def comment_summary_affordable(budget: int, stories_left: int) -> bool:
+    """Whether a comment summary may be requested right now.
+
+    Post summaries take priority: every story still to be processed may need one
+    request, so a comment summary is only allowed if it still leaves that reserve
+    intact (``budget - 1 >= stories_left``).
+    """
+    return budget > stories_left
+
+
 def generate_digest(count = 10) -> dict:
     log_section("Fetching Stories", logger)
     story_ids = top_stories(count)
@@ -51,6 +61,16 @@ def generate_digest(count = 10) -> dict:
     
     digest_data = {}
     total = len(story_ids)
+
+    # Free tier is 100 requests/day/model; a full digest can need 2 per story.
+    start_budget = summarize.log_budget("at start of run")
+    if start_budget < 2 * total:
+        logger.warning(
+            f"Groq budget ({start_budget} requests) is below the up to {2 * total} needed for "
+            f"{total} stories: post summaries are prioritised and comment summaries will be "
+            "skipped once the remaining budget only covers the remaining post summaries."
+        )
+    comments_skipped = 0
     
     for idx, story_id in enumerate(story_ids, 1):
         story_data = get_story_data(story_id)
@@ -63,8 +83,18 @@ def generate_digest(count = 10) -> dict:
         
         comment_ids = story_data.get('kids', [])
         log_section(f"Summarizing Comments [{idx}/{total}]", logger)
-        logger.info(f"Processing {len(comment_ids)} comments")
-        comment_summary = get_comment_summaries(comment_ids)
+        comment_summary = None
+        stories_left = total - idx
+        budget = summarize.remaining_budget()
+        if comment_ids and not comment_summary_affordable(budget, stories_left):
+            comments_skipped += 1
+            logger.warning(
+                f"Skipping comment summary for story {idx}/{total}: Groq budget ({budget} requests) "
+                f"is needed for the {stories_left} remaining post summaries."
+            )
+        else:
+            logger.info(f"Processing {len(comment_ids)} comments")
+            comment_summary = get_comment_summaries(comment_ids)
         
         digest_data[story_id] = {
             "title": title,
@@ -81,5 +111,11 @@ def generate_digest(count = 10) -> dict:
     
     log_section("Digest Complete", logger)
     logger.info(f"Generated digest for {len(digest_data)} stories")
+    if comments_skipped:
+        logger.warning(f"{comments_skipped} comment summaries were skipped to stay within the Groq daily budget.")
+    missing = sum(1 for d in digest_data.values() if d["post_summary"] is None and d["url"])
+    if missing:
+        logger.warning(f"{missing} stories have no post summary (Groq budget exhausted or errors).")
+    summarize.log_budget("at end of run")
     
     return digest_data
