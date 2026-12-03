@@ -1,0 +1,553 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HackerNews Digest</title>
+  <style>
+    /* HackerNews-inspired minimal digest email styles */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #f6f6ef; /* Classic HN background */
+  font-family: Verdana, Geneva, sans-serif; /* HN uses Verdana */
+  -webkit-font-smoothing: antialiased;
+  color: #000000;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.container {
+  max-width: 700px;
+  margin: 0 auto;
+  background-color: #f6f6ef;
+  padding: 10px;
+}
+
+.header {
+  background-color: #ff6600; /* Classic HN orange */
+  padding: 6px;
+  margin-bottom: 20px;
+}
+
+.header h1 {
+  margin: 0;
+  color: #000000;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 4px 8px;
+}
+
+.header .date {
+  margin: 0;
+  padding: 4px 8px;
+  color: #000000;
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.content-body {
+  background-color: #ffffff;
+  border: 1px solid #dddddd;
+  padding: 20px;
+}
+
+.article {
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.article:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.article-title {
+  margin: 0 0 4px 0;
+  font-size: 15px;
+  line-height: 1.3;
+  font-weight: normal;
+}
+
+.article-title a {
+  color: #000000;
+  text-decoration: none;
+}
+
+.article-title a:hover {
+  text-decoration: underline;
+}
+
+.article-meta {
+  font-size: 11px;
+  color: #828282; /* HN gray for metadata */
+  margin-bottom: 12px;
+  display: block;
+}
+
+.section {
+  margin-top: 12px;
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #828282;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 3px;
+}
+
+.summary-content {
+  font-size: 13px;
+  color: #000000;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+/* Summaries are rendered from markdown into sanitized HTML. Give the generated
+   block elements sensible spacing (no `white-space: pre-line` anymore). */
+.summary-content p {
+  margin: 0 0 10px 0;
+}
+
+.summary-content p:last-child {
+  margin-bottom: 0;
+}
+
+.summary-content ul,
+.summary-content ol {
+  margin: 0 0 10px 0;
+  padding-left: 22px;
+}
+
+.summary-content li {
+  margin-bottom: 4px;
+}
+
+.summary-content code {
+  background-color: #f0f0f0;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 12px;
+}
+
+.summary-content pre {
+  background-color: #f0f0f0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  border-radius: 3px;
+}
+
+.summary-content pre code {
+  background: none;
+  padding: 0;
+}
+
+.comments-box {
+  background-color: #f9f9f9;
+  border-left: 3px solid #ff6600;
+  padding: 10px 12px;
+  margin-top: 8px;
+}
+
+.comments-content {
+  font-size: 12px;
+  color: #333333;
+  line-height: 1.6;
+}
+
+.comments-content p {
+  margin: 0 0 8px 0;
+}
+
+.comments-content p:last-child {
+  margin-bottom: 0;
+}
+
+.read-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 11px;
+  color: #ff6600;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.read-link:hover {
+  text-decoration: underline;
+}
+
+.footer {
+  background-color: #f6f6ef;
+  padding: 16px 0;
+  text-align: center;
+  font-size: 11px;
+  color: #828282;
+  margin-top: 20px;
+}
+
+.footer p {
+  margin: 4px 0;
+}
+
+.footer a {
+  color: #000000;
+  text-decoration: underline;
+}
+
+.footer a:hover {
+  color: #ff6600;
+}
+
+/* Mobile responsive */
+@media only screen and (max-width: 600px) {
+  .container {
+    width: 100% !important;
+    padding: 5px;
+  }
+  
+  .content-body {
+    padding: 12px;
+  }
+  
+  .header {
+    padding: 4px;
+  }
+  
+  .header h1 {
+    font-size: 12px;
+    padding: 3px 6px;
+  }
+  
+  .article-title {
+    font-size: 14px;
+  }
+  
+  .summary-content {
+    font-size: 12px;
+  }
+  
+  .comments-content {
+    font-size: 11px;
+  }
+}
+
+/* Better rendering across email clients */
+table {
+  border-collapse: collapse;
+}
+
+a img {
+  border: none;
+}
+
+/* Ensure consistent box model */
+* {
+  box-sizing: border-box;
+}
+
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>HackerNews Digest</h1>
+      <p class="date">December 03, 2026</p>
+    </div>
+
+    <div class="content-body">
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html" target="_blank">Post Quantum WireGuard, WireGuard v2, ongoing AI discoveries, and so forth</a>
+        </h2>
+        <span class="article-meta">
+          509 points • by cpach • 21 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The WireGuard project acknowledges recent AI‑driven advances that could affect cryptographic security and is planning a post‑quantum response. It recommends using the optional 256‑bit pre‑shared key (PSK) when possible; with an offline‑shared PSK, security relies on breaking a 256‑bit ChaCha20 key rather than any asymmetric primitive. If a PSK cannot be pre‑shared, the project suggests employing post‑quantum (PQ) key‑exchange algorithms—alone or combined—within an existing WireGuard tunnel and inserting the resulting secret into the PSK slot; some VPN providers already implement this. Development of “WireGuard v2” is underway, focusing on versioned cryptography to allow seamless transition to new primitives when current ones become vulnerable. The team notes that designing a PQ‑compatible protocol that retains WireGuard’s existing properties is difficult, as elliptic‑curve cryptography occupies a uniquely efficient niche that must be replaced. Ongoing updates will be released as needed.</p>
+          </div>
+          <a href="https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments express strong approval of WireGuard’s design, especially its pre‑shared‑key option, and commend the ongoing development work. Users note confidence in its security compared with open SSH ports and discuss interest in quantum‑resistant and hybrid cryptographic schemes, including various post‑quantum algorithms. Practical concerns surface around key‑management complexity and integration with firewalls such as OPNSense. Some participants suggest broader adoption of similar mesh or firewall solutions and explore potential enhancements like cipher agility, while acknowledging the need for continued evaluation of emerging cryptographic approaches.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50736464" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" target="_blank">NSA advises immediate transition to post-quantum cryptography</a>
+        </h2>
+        <span class="article-meta">
+          1672 points • by intunderflow • 133 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p><em>No summary available for this story.</em></p>
+          </div>
+          <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The discussion centers on the NSA’s recent call for accelerated migration to post‑quantum cryptography, with participants weighing genuine concern over emerging AI‑driven mathematical attacks against skepticism about an immediate, practical break of current algorithms. Many acknowledge the prudence of preparing for quantum threats but question the urgency, noting limited concrete evidence and the complexity of deployment, especially for legacy hardware and standard services. Consensus emphasizes the need for clear timelines, hybrid solutions, and practical guidance, while some view the push as bureaucratic signaling rather than a response to a proven vulnerability.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50730738" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://words.filippo.io/nsa-advisory/" target="_blank">What to Make of the NSA Advisory</a>
+        </h2>
+        <span class="article-meta">
+          596 points • by jvdheyden • 45 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The NSA advisory urges immediate migration of National Security Systems to post‑quantum cryptography (PQC). Its guidance identifies 256‑bit elliptic curves (P‑256, Curve25519/X25519/Ed25519) as compromised or substantially weaker than presumed, recommending their rapid retirement. As interim measures, RSA‑3072 and P‑384 are deemed acceptable for authentication, with RSA‑2048 permitted only where legacy support forces it. The agency explicitly endorses the lattice‑based algorithms selected in CNSA 2.0—ML‑DSA‑87 and ML‑KEM‑1024—as the required general‑purpose PQC suite, and advises deploying the largest parameter sets to achieve 256‑bit security. Hybrid key‑exchange constructions per IETF RFC 10024 (e.g., X25519 + ML‑KEM‑768) are now approved to accelerate rollout. Practitioners should inventory all key‑establishment, signature, and certificate algorithms, eliminate disallowed schemes (e.g., P‑256, Ed25519, deprecated DH groups, pairing‑based curves), and prioritize updating TLS, PKI, and SSH stacks to the recommended PQC primitives.</p>
+          </div>
+          <a href="https://words.filippo.io/nsa-advisory/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The discussion reflects mixed views on the NSA’s cryptographic guidance: many participants acknowledge the push toward post‑quantum and larger‑key algorithms but express uncertainty about the immediacy of threats to RSA‑2048 and 256‑bit elliptic curves, citing a lack of widely available hardware and software support. Skepticism appears regarding rumors of secret breakthroughs, while others urge proactive migration and increased cryptographic agility. Overall, commenters seek clearer, actionable recommendations amid limited practical options and divergent interpretations of the advisory.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50734452" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://marcarea.com/weblog/2026/11/04/ai-and-me" target="_blank">The end of freelance web development</a>
+        </h2>
+        <span class="article-meta">
+          379 points • by vishnugupta • 89 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <ul>
+<li>After 17 years of freelance web development, the author finds traditional services unsustainable because large language models (LLMs) can produce comparable code for a few tokens; managing these “coding agents” now requires exhaustive review, effectively turning development into continuous code‑review work.  </li>
+<li>LLMs are employed daily for Japanese language study: summarizing, correcting, polishing text, parsing grammar, and translating.  </li>
+<li>An LLM (Claude Code) was used to convert freeJibikidictionary XML data into a native macOS .dictionary bundle for a Japanese‑French dictionary, handling structure, edge cases, and unit tests without manual inspection, completing the task in days instead of weeks.  </li>
+<li>The same approach reverse‑engineered binary .DAT files from the obsolete 2011 Le Petit Robert French dictionary, producing a functional macOS dictionary bundle with styling, duplicate removal, and audio pronunciation recovery, again in a few days.  </li>
+<li>For Japanese subtitles, the workflow combined Demucs (audio source separation), WhisperX with the whisper‑large‑v3 model (transcription), and Opus 5.5 (translation to French); the pipeline corrected hallucinations and identified unintelligible segments, requiring minimal manual edits and taking a few hours.  </li>
+<li>The author acknowledges an uncertain professional path but notes increased enjoyment in experimental technology projects.</li>
+</ul>
+          </div>
+          <a href="https://marcarea.com/weblog/2026/11/04/ai-and-me" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments reflect a mixed but generally pragmatic view of AI’s effect on freelance web work. Many note that AI has boosted productivity, allowing developers to handle more projects and focus on higher‑level decisions, while still requiring human oversight to avoid errors and maintain quality. Several observe that simple sites are increasingly automated, but complex or custom solutions continue to demand professional expertise. Opinions diverge on the long‑term impact: some expect a gradual shift toward managing AI agents and new service models, whereas others believe demand for skilled developers will persist, especially for maintenance, customization, and differentiated design.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50732864" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://www.nextplatform.com/compute/2026/12/02/nvidia-partners-with-spacex-to-launch-datacenters-into-space/5313880" target="_blank">Nvidia partners with SpaceX to launch datacenters into space</a>
+        </h2>
+        <span class="article-meta">
+          335 points • by jonbaer • 104 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Nvidia announced a partnership with SpaceX to deploy orbital data‑center hardware. At GTC DC 2026 the company unveiled <strong>Kyber Galaxy</strong>, a compact version of its Vera Rubin NVL72 rack, housing 72 Rubin GPUs and 32 Vera CPUs in a form factor one‑third the size of the terrestrial system. Interconnects use NVLink and NVSwitch, and the design has been re‑engineered for space‑qualified thermal, mechanical, and electrical requirements. Kyber Galaxy will serve as the core of Nvidia’s <strong>Space Computing Platform</strong>, providing CUDA‑based tools (NeMo toolkit, CUDA‑X, GeoNeMo, CuGeo, cuRF) for satellite‑to‑ground AI inference and geospatial data processing, targeting applications such as wildfire suppression, climate monitoring, and emergency response. The system is slated for launch aboard SpaceX’s solar‑powered Starmind satellites in 2027. Nvidia’s prior space deployments include low‑power Jetson modules and a Hopper H100 GPU on the Starcloud‑1 satellite. The initiative aligns with broader industry moves—Google, Microsoft, Amazon, and Blue Origin—and with U.S. regulatory support, though analysts note higher costs and cooling challenges relative to terrestrial data centers.</p>
+          </div>
+          <a href="https://www.nextplatform.com/compute/2026/12/02/nvidia-partners-with-spacex-to-launch-datacenters-into-space/5313880" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments converge on strong skepticism toward space‑based datacenters, highlighting technical challenges such as radiative cooling limits, radiation‑induced errors, limited power‑to‑mass ratios, and the high launch and replacement costs. Environmental and orbital‑debris concerns, including ozone impact and Kessler‑syndrome, are repeatedly noted. While a minority mention possible security or latency advantages, the dominant view questions economic viability, regulatory avoidance motives, and the practicality of maintenance and deorbiting, concluding that current technology and economics do not support the concept.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50730556" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://riddle.press/the-e-ink-computing-challenge/" target="_blank">The E-ink Computing Challenge</a>
+        </h2>
+        <span class="article-meta">
+          23 points • by wilabroard • 3 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p><em>No summary available for this story.</em></p>
+          </div>
+          <a href="https://riddle.press/the-e-ink-computing-challenge/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments express enthusiasm for a new large e‑ink tablet, highlighting its suitability for outdoor work and improved screen size compared to earlier models. A separate remark questions the credibility of a claim about youth using flip phones, indicating doubt or sarcasm. Overall, the discussion combines appreciation for the device’s functionality with a skeptical reaction to an unrelated statement, showing both positive and critical tones.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50705804" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://www.jalopnik.com/2329199/highway-michigan-left-turn-crashes-median-u-turn/" target="_blank">The Michigan Left is a clever highway fix for cutting left-turn crashes</a>
+        </h2>
+        <span class="article-meta">
+          154 points • by NaOH • 47 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The Michigan Left is a traffic design used at divided‑highway intersections where direct left turns are prohibited. Drivers either turn right onto the highway and cross the median to a designated “U‑turn” location before proceeding left, or, when traveling on the highway, pass the intended cross street, enter the left‑most lane, cross the median, and then merge right to complete a left‑turn movement. The Federal Highway Administration reports a 54 % reduction in fatal crashes and injuries for such configurations, while Michigan Department of Transportation estimates a 30–60 % safety improvement. Introduced in 1960 to alleviate Detroit‑area congestion, the system has been expanded to over 700 sites statewide. Studies indicate it boosts traffic efficiency by roughly 30 % and reduces travel time through an intersection by about 40 %, offering a trade‑off between unconventional routing and increased safety and speed.</p>
+          </div>
+          <a href="https://www.jalopnik.com/2329199/highway-michigan-left-turn-crashes-median-u-turn/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments present a mixed view of Michigan‑left‑type intersections. Many professionals note they can reduce conflict, save right‑of‑way and work well on high‑volume corridors where drivers are accustomed, while others describe them as confusing, especially for infrequent or out‑of‑area motorists, and cite removals after poor performance. Frequent criticism targets inadequate signage, driver‑education gaps and sub‑optimal engineering, with several commenters favoring roundabouts or diverging‑diamond designs as clearer alternatives. Overall, the consensus is that the design can be effective if properly implemented, but widespread unfamiliarity and poor execution undermine its benefits.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50719276" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://twitter.com/Steve_Yegge/status/2127977854944288923" target="_blank">After a year of tinkering, my factory is finally running smoothly</a>
+        </h2>
+        <span class="article-meta">
+          97 points • by flimp • 54 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Steve Yegge describes his experience running multiple “software factories” powered by AI agents, beginning with Gas Town in early 2024. After iterating through six factories and consuming over half a trillion tokens, he reports that the mechanical aspects of the software development lifecycle—skills, merge queues, tickets, deployments, wikis—are increasingly handled autonomously by agents. As models improve, the factory’s infrastructure becomes invisible, leaving human operators primarily as attention managers and decision stewards. Yegge identifies three main categories of human‑blocked tasks: low‑level operational actions (e.g., command execution, credential rotation), design‑level “taste gates,” and accountability approvals (e.g., production releases, email sign‑offs). He notes that scaling agents amplifies demand on human attention, making it the final non‑elastic constraint. Yegge advises protecting attention, using agents to filter requests, and pacing feature output to avoid overwhelming users. He predicts that by 2027 most interactions will occur through personal AI entourages, with humans serving as overseers and arbitrators of agent activity.</p>
+          </div>
+          <a href="https://twitter.com/Steve_Yegge/status/2127977854944288923" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments converge on a skeptical view of extensive AI‑driven software factories, questioning their productivity, cost‑effectiveness, and the human‑attention bottleneck they expose. Many argue that routine tasks should be handled with infrastructure‑as‑code rather than manual “beads,” and that the showcased outputs—primarily a modest game—do not justify the massive token expenditure. While a few acknowledge limited benefits from a handful of well‑structured agents, the dominant sentiment emphasizes caution, the need for humility, and doubt that such complex agent swarms deliver meaningful value beyond traditional development approaches.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50736864" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://8e9f.github.io/amber_eye/" target="_blank">Amber Eye: a Slay the Spire engine approaching top-level play</a>
+        </h2>
+        <span class="article-meta">
+          188 points • by gcmeplz • 17 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Amber Eye is a single‑player reinforcement‑learning engine that plays the Ironclad character on Slay the Spire (A20‑H). Trained from scratch on a single desktop GPU for ~1 month, it self‑played ~13.8 M games, reaching a 90 % win‑rate in a 100‑game sample (19‑game win streak) and ~85 % in 43 k self‑play evaluations. The system uses an AlphaZero‑style loop with a neural network predicting state value and policy, but adapts to Spire’s single‑player, long‑horizon, and stochastic nature: added exploration noise, double progressive widening for random outcomes, and Gumbel‑AlphaZero search (≈262 k node budget, 30–60 min per run). A fast custom simulator (≈800 k positions s⁻¹) provides deterministic rollout, with hidden‑information masking and RNGFix mod to enforce “ideal Spire”. Gameplay favours hard‑looping exhaust decks (Pommel Strike, Shrug It Off, Rage, Dropkick) and opportunistic relics (Pyramid, Pandora’s Box, Runic Cube, Fairy potion). Tier‑list analysis rates premium exhaust cards, The Abacus, and Pocketwatch highly, while many attack commons and rare colorless cards are deemed low‑value. The engine’s micro‑play is error‑prone (HP loss, wasted potions), yet its macro strategy matches top human concepts.</p>
+          </div>
+          <a href="https://8e9f.github.io/amber_eye/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The discussion is largely favorable toward the AI that plays Slay the Spire, noting its impressive macro‑strategy, efficient training on modest hardware, and potential as a proof‑of‑concept for reinforcement‑learning in other games. Commenters acknowledge the bot’s weak micro‑level choices, especially its aversion to HP loss, and suggest techniques such as variance‑reduced policy optimization, pretrained dynamics heads, and state‑bank exploration to improve performance. Interest is expressed in reproducing the system, adapting it to similar titles, and examining its applicability to broader real‑world problems. Overall sentiment is supportive with constructive critique.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50733552" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://codeberg.org/ziglang/zig/pulls/37793" target="_blank">Zig gets improved float parser/formatter</a>
+        </h2>
+        <span class="article-meta">
+          176 points • by Retro_Dev • 8 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p><em>No summary available for this story.</em></p>
+          </div>
+          <a href="https://codeberg.org/ziglang/zig/pulls/37793" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments express strong appreciation for Russ Cox’s contributions, repeatedly urging readers to explore his writings and noting his influence on many programmers. There is enthusiasm for his technical work, especially the Acme editor tour and discussions of floating‑point implementations. Discussions of performance benchmarks show mixed expectations, with some surprise at comparable speeds between uscale and a Zig port of zmij and acknowledgment that factors beyond raw speed matter. A question about Zig’s prospects amid Rust’s AI popularity reflects curiosity but no definitive consensus.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50733624" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+    </div>
+
+    <div class="footer">
+      <p>This digest was generated automatically.</p>
+      
+    </div>
+  </div>
+</body>
+
+</html>
