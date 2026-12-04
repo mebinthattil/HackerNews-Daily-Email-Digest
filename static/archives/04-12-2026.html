@@ -1,0 +1,565 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HackerNews Digest</title>
+  <style>
+    /* HackerNews-inspired minimal digest email styles */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #f6f6ef; /* Classic HN background */
+  font-family: Verdana, Geneva, sans-serif; /* HN uses Verdana */
+  -webkit-font-smoothing: antialiased;
+  color: #000000;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.container {
+  max-width: 700px;
+  margin: 0 auto;
+  background-color: #f6f6ef;
+  padding: 10px;
+}
+
+.header {
+  background-color: #ff6600; /* Classic HN orange */
+  padding: 6px;
+  margin-bottom: 20px;
+}
+
+.header h1 {
+  margin: 0;
+  color: #000000;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 4px 8px;
+}
+
+.header .date {
+  margin: 0;
+  padding: 4px 8px;
+  color: #000000;
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.content-body {
+  background-color: #ffffff;
+  border: 1px solid #dddddd;
+  padding: 20px;
+}
+
+.article {
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.article:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.article-title {
+  margin: 0 0 4px 0;
+  font-size: 15px;
+  line-height: 1.3;
+  font-weight: normal;
+}
+
+.article-title a {
+  color: #000000;
+  text-decoration: none;
+}
+
+.article-title a:hover {
+  text-decoration: underline;
+}
+
+.article-meta {
+  font-size: 11px;
+  color: #828282; /* HN gray for metadata */
+  margin-bottom: 12px;
+  display: block;
+}
+
+.section {
+  margin-top: 12px;
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #828282;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 3px;
+}
+
+.summary-content {
+  font-size: 13px;
+  color: #000000;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+/* Summaries are rendered from markdown into sanitized HTML. Give the generated
+   block elements sensible spacing (no `white-space: pre-line` anymore). */
+.summary-content p {
+  margin: 0 0 10px 0;
+}
+
+.summary-content p:last-child {
+  margin-bottom: 0;
+}
+
+.summary-content ul,
+.summary-content ol {
+  margin: 0 0 10px 0;
+  padding-left: 22px;
+}
+
+.summary-content li {
+  margin-bottom: 4px;
+}
+
+.summary-content code {
+  background-color: #f0f0f0;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 12px;
+}
+
+.summary-content pre {
+  background-color: #f0f0f0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  border-radius: 3px;
+}
+
+.summary-content pre code {
+  background: none;
+  padding: 0;
+}
+
+.comments-box {
+  background-color: #f9f9f9;
+  border-left: 3px solid #ff6600;
+  padding: 10px 12px;
+  margin-top: 8px;
+}
+
+.comments-content {
+  font-size: 12px;
+  color: #333333;
+  line-height: 1.6;
+}
+
+.comments-content p {
+  margin: 0 0 8px 0;
+}
+
+.comments-content p:last-child {
+  margin-bottom: 0;
+}
+
+.read-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 11px;
+  color: #ff6600;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.read-link:hover {
+  text-decoration: underline;
+}
+
+.footer {
+  background-color: #f6f6ef;
+  padding: 16px 0;
+  text-align: center;
+  font-size: 11px;
+  color: #828282;
+  margin-top: 20px;
+}
+
+.footer p {
+  margin: 4px 0;
+}
+
+.footer a {
+  color: #000000;
+  text-decoration: underline;
+}
+
+.footer a:hover {
+  color: #ff6600;
+}
+
+/* Mobile responsive */
+@media only screen and (max-width: 600px) {
+  .container {
+    width: 100% !important;
+    padding: 5px;
+  }
+  
+  .content-body {
+    padding: 12px;
+  }
+  
+  .header {
+    padding: 4px;
+  }
+  
+  .header h1 {
+    font-size: 12px;
+    padding: 3px 6px;
+  }
+  
+  .article-title {
+    font-size: 14px;
+  }
+  
+  .summary-content {
+    font-size: 12px;
+  }
+  
+  .comments-content {
+    font-size: 11px;
+  }
+}
+
+/* Better rendering across email clients */
+table {
+  border-collapse: collapse;
+}
+
+a img {
+  border: none;
+}
+
+/* Ensure consistent box model */
+* {
+  box-sizing: border-box;
+}
+
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>HackerNews Digest</h1>
+      <p class="date">December 04, 2026</p>
+    </div>
+
+    <div class="content-body">
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://drawsolve.com/blog/building-with-ai" target="_blank">I quit big tech to build with AI</a>
+        </h2>
+        <span class="article-meta">
+          274 points • by James_Stryker_D • 62 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The author, a 23‑year veteran product design engineer, left a secure big‑tech role to test how much a single person can create using AI. Over five months (June–October) and 300 k+ lines of code, he built DrawSolve, an AI‑driven engineering calculator that turns sketches and plain‑language problems into verified physical analyses.</p>
+<p>Key observations:
+- AI excels at repetitive, derivative tasks (e.g., web front‑ends) but struggles with core logic, often adding unnecessary complexity; human oversight remains essential.
+- Automation removes routine “plumbing” work, leaving engineers to focus on high‑level architectural decisions and debugging divergent implementations.
+- Managing AI agents differs from managing people; agents must be constrained by strict, well‑defined goals because they drift without human‑style intuition.
+- Competitive advantage will shift from cheap replication to solving problems previously infeasible; better, not cheaper, solutions win.
+- Model advances rapidly—scaffolding built for older models can become obsolete within weeks—so development should prioritize user experience and core algorithms over static pipelines.
+- AI is a powerful individual productivity lever, enabling solo creators to compete with large incumbents, but it requires sustained effort and rigorous safety engineering to avoid uncontrolled feedback loops.</p>
+          </div>
+          <a href="https://drawsolve.com/blog/building-with-ai" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments highlight that AI agents eliminate many routine coding tasks but shift the workload toward constant high‑level decision‑making, causing mental strain and the need for strict validation pipelines. Users report rapid obsolescence of custom scaffolding, emphasizing benchmarking and documentation to maintain quality. Views on employment effects diverge: some expect roles to evolve into more rewarding work, while others doubt that lower‑skill positions will survive. There is consensus that effective prompting and collaborative use improve outcomes, yet concerns remain about complexity management, product sustainability, and competitive advantage.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50754860" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://github.com/memtest86plus/memtest86plus/releases/tag/v9.10" target="_blank">Memtest86 v9.10 adds NUMA support for multi-socket servers</a>
+        </h2>
+        <span class="article-meta">
+          8 points • by FiderHi • 1 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Memtest86+ v9.10 adds NUMA awareness for multi‑socket servers, delivering up to twice the testing speed. The update broadens Memory Controller Information support to older pre‑Zen AMD CPUs and early‑generation Intel Core/HEDT chips, and extends ECC capability on newer AMD processors. Simultaneous‑Multithreading (SMT) threads are disabled by default. Bug fixes address ARM64 stability, USB handling, and a boot hang on AARCH64 systems with LPA2/VHE firmware. The Windows installer now carries an Extended Validation Authenticode signature; the main x86‑64 binary is signed but still requires the Memtest86+ Root CA certificate in BIOSdb, with ongoing work to obtain a signed shim from Microsoft.</p>
+<p>Key changes include:
+- EFI memory‑map headroom increased to 16 descriptors.<br>
+- Reduced symbol visibility to shrink binary size.<br>
+- Default exclusion of SMT cores and correction of E‑core PAR mode behavior.<br>
+- Parallel testing across independent NUMA node memory ranges.<br>
+- Expanded IMC reporting (frequency, width, timings) on more platforms.<br>
+- Documentation updates and assorted minor fixes.</p>
+          </div>
+          <a href="https://github.com/memtest86plus/memtest86plus/releases/tag/v9.10" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The available comment provides no substantive text, consisting only of a placeholder indicating absence of content. Consequently, there are no discernible opinions, sentiments, or recurring topics to extract. Without meaningful input, no patterns of agreement or disagreement can be identified, and the overall sentiment remains undefined. The lack of content precludes any analysis of themes or collective viewpoints.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50756380" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" target="_blank">Qwen4-35B-A3B</a>
+        </h2>
+        <span class="article-meta">
+          310 points • by Philpax • 17 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Qwen4‑35B‑A3B is a 35‑billion‑parameter causal language model with vision encoder, released in Hugging Face Transformers format and compatible with vLLM, SGLang, TokenSpeed, and other inference engines. It employs a hybrid linear‑sparse attention design with n‑gram embeddings, supporting a native 1,048,576‑token context window while reducing cache footprint. Architecture details: 40 layers, hidden dimension 2048, token embedding size 248 320 (padded), 10 M bigram/trigram embeddings at layer 2, and a Mixture‑of‑Experts block (256 experts, 8 active + 1 shared, intermediate dim 512). Attention uses 32 linear heads (V) and 16 QK heads, plus 16 Q and 2 KV sparse heads; rotary position embedding dim 64; MQA indexer with 4 query heads. The model includes a single‑step MTP layer and gated residual branches (4, bottleneck rank 256). Benchmarks show strong performance on long‑horizon agentic tasks, coding, and visual/creative workloads. Recommended serving frameworks are SGLang, vLLM, and TokenSpeed; the Qwen4 tokenizer (BPE‑based, tiktoken‑dependent) is provided. Generation settings: “thinking” mode (temp 1.0, top_p 0.95, top_k 20) and “non‑thinking” mode (temp 0.7, top_p 0.80, top_k 20, presence_penalty 1.5). Reasoning control via reasoning_effort (high/low/off) and preserve_thinking is supported. Video processing recommends longest_edge ≈ 4.7e8 for up to 224k video tokens.</p>
+          </div>
+          <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The discussion is largely positive, highlighting Qwen4‑35B‑A3B’s strong benchmark scores, efficient quantized versions, and promising applications in finetuning, home‑lab automation, and coding support. Participants note its performance gains over earlier Qwen models and anticipate further optimization from inference engines, especially on Apple Silicon. Some express caution about occasional poor design choices, limited knowledge, and a possible trade‑off between speed and output quality, while a few raise concerns about potential security implications of the model’s capabilities. Overall, enthusiasm for its potential dominates the conversation.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50755448" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090" target="_blank">Unmodified 748B DeepSeek-v4.1-Flash on one RTX 4090</a>
+        </h2>
+        <span class="article-meta">
+          263 points • by bobbitybobob • 23 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The DeepSeek‑V4.1‑Flash 748‑billion‑parameter model (FP8 + MXFP4 weights, 510.3 GB checkpoint) was run on a single NVIDIA RTX 4090 (24 GiB VRAM) paired with an AMD EPYC 9534 CPU socket. The Axel Engine consumed 468.1 GiB of host RAM, with 22.7 GiB of GPU memory utilized. In a test generating an animated SVG of a pelican on a bicycle, the model produced 6,862 tokens in 91.61 s, yielding 78.76 tokens/s decode throughput and 74.91 tokens/s end‑to‑end, including a 4.50 s latency to the first token. A second benchmark queried a 128 k‑token synthetic log for three values; the first token arrived after 196.90 s, with 183 output tokens generated at 59.69 tokens/s decode, completing in 199.95 s total. Additional workload (18 short prose/coding requests, 256‑token limit) averaged 42.81 decode tokens/s. The results establish baseline performance for a full‑checkpoint, single‑GPU deployment and inform future cost and memory‑efficiency studies.</p>
+          </div>
+          <a href="https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments show strong interest in improving offloading beyond massive RAM, with many calling for NVMe‑based solutions as a more realistic path. Users report notable decode speeds using DeepSeek 4.1 on configurations that combine high‑end GPUs (RTX 4090/5090) with large RAM pools, highlighting impressive single‑GPU runs of 748B models. However, the expense of multi‑hundred‑gigabyte memory, specialized CPUs, and workstation‑grade motherboards is repeatedly noted as a barrier, leading to skepticism about the practicality of RAM‑caching approaches despite their technical achievements.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50751970" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html" target="_blank">How far behind are open-weight models?</a>
+        </h2>
+        <span class="article-meta">
+          579 points • by ModelForge • 60 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The post quantifies the release lag of open‑weight AI models relative to the proprietary frontier using the Artificial Analysis Progress Index v1 (May 2024 – Dec 2026). For each open‑weight release, the lag is measured as the interval between its public weight release and the earliest date a publicly available proprietary model matched or exceeded its score. Key findings: • Llama 3.1 405B lagged 71 days; DeepSeek‑R1 130 days; Kimi K3 95 days; Amazon Ergo 175 days. • On Dec 3 2026, proprietary Claude Fable 5.2 led with a score 368. The top open‑weight model, Kimi K3.1 Pro, scored 337, a level Claude Fable 5.1 had achieved 93 days earlier (≈3 months). Amazon Ergo scored 323, a level Claude Fable 5 reached 177 days earlier (≈6 months). Consequently, the leading Chinese and US open‑weight models are about three months apart by this metric, though private models may have attained comparable scores earlier.</p>
+          </div>
+          <a href="https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments converge on the view that open‑weight models, especially Chinese ones, are increasingly viable for many practical tasks, offering lower cost and greater control, yet they generally lag behind leading proprietary systems by a few months to half a year in overall capability. Benchmark scores are widely criticized as insufficient indicators of real‑world performance, with calls for task‑specific metrics. Opinions differ on the pace of the gap’s closure: some see rapid progress narrowing the difference, while others argue frontier labs retain a lasting advantage, especially through anti‑distillation measures and larger‑scale hardware.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50748168" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://www.superlogical.com/updates/rex-available-to-everyone" target="_blank">Rex is now available to everyone</a>
+        </h2>
+        <span class="article-meta">
+          741 points • by kylebarron • 87 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Rex, a terminal that integrates a native frontend with a multiplexing backend, is now publicly available without a waitlist, invite, or account. The macOS client runs its own Rex server and can connect to external servers; iPhone, iPhone Duo, and iPad apps allow remote access to any Rex server. Server binaries support Linux, Windows, and FreeBSD, enabling deployment on development boxes, build servers, or homelabs and connection via SSH or Tailscale. Key features include native UI with splits, tabs, animated transitions, a command palette, 41 themes, and an Activity Mode that categorizes processes as working, waiting, or done. Sessions persist across disconnections, crashes, or reboots, and the custom protocol maintains low latency, supporting text and image copy‑paste across devices. Rex offers a CLI for programmatic control (e.g., launching panes, waiting, capturing output) and exposes APIs for agents to report status. The product is free, open‑source, self‑hostable, and contains no telemetry. Windows client remains in alpha, with a beta slated for early 2027; a native Linux client is planned for the following year.</p>
+          </div>
+          <a href="https://www.superlogical.com/updates/rex-available-to-everyone" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments show a split between strong enthusiasm for Rex’s seamless multi‑device experience, agent‑driven workflow and polished mobile client, and criticism over its closed‑source nature, limited platform support (especially Linux and Android), and unclear business model. Many users compare it to tmux, Herdr and other multiplexers, noting functional overlap but appreciating Rex’s UI and automatic session handling. Repeated requests focus on open‑sourcing the client, expanding OS coverage, and adding richer customization, while some remain unconvinced that the tool offers enough advantage over existing terminal setups.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50749139" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://tailscale.com/blog/pqc-key-exchange" target="_blank">Post-quantum key exchange in Tailscale v1.106</a>
+        </h2>
+        <span class="article-meta">
+          361 points • by tatersolid • 19 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Tailscale v1.106 adds a hybrid handshake to protect against “harvest‑now‑decrypt‑later” attacks following the NSA’s Dec 2 2026 advisory urging migration to post‑quantum cryptography (PQC). When both endpoints run v1.106 or later, the WireGuard tunnel includes an additional ephemeral ML‑KEM‑768 key‑agreement step, creating a hybrid protocol similar to PQC‑enabled TLS implementations. The resulting session keys remain confidential as long as either WireGuard’s classic cryptography or ML‑KEM‑768 stays unbroken; an attacker would need to compromise both to recover recorded traffic. Devices with earlier versions fall back to the standard WireGuard handshake. This change marks the first concrete phase of Tailscale’s broader PQC transition, which is planned to continue through the next year. The implementation was reviewed by cryptographer Deirdre Connolly.</p>
+          </div>
+          <a href="https://tailscale.com/blog/pqc-key-exchange" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The discussion centers on the partial quantum‑resistance of WireGuard’s Noise handshake, acknowledging that while key exchange gains some protection, broader security properties remain vulnerable and that man‑in‑the‑middle attacks are still a concern. Participants express mixed feelings about privacy practices that default to analytics and advertising, noting frustration with cumbersome opt‑out mechanisms. Tailscale is praised for ease of use and as a practical way to extend quantum‑resistant tunneling to non‑PQ‑ready applications, while some caution about potential symmetric‑key weaknesses and the ongoing transition to post‑quantum authentication.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50750276" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://blog.cloudflare.com/project-quantum-leap/" target="_blank">Cloudflare will be fully post-quantum in 2027</a>
+        </h2>
+        <span class="article-meta">
+          791 points • by jupenur • 71 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Cloudflare, which began post‑quantum (PQ) research in 2016, announced an accelerated rollout to full PQ security by 2027 (earlier than the 2029 target). As of now 73 % of browser‑generated connections to Cloudflare use PQ‑encrypted TLS, though they still rely on classical certificates. The company plans:</p>
+<p>- 2026: all key internal components, including its internal certificate authority, support PQ cryptography.<br>
+- Q1 2027: issue post‑quantum Merkle Tree Certificates (MTCs) for the WebPKI and its future certificate authority.<br>
+- Q2 2027: enable PQ JSON Web Tokens, and PQ‑encrypted/authenticated TLS and SSH for internal and customer‑facing interfaces.<br>
+- 2027 end: all Cloudflare products and infrastructure fully PQ; critical vendors will be required to adopt PQ cryptography.</p>
+<p>Cloudflare already provides PQ encryption on visitor‑to‑Cloudflare links (default since 2022) and on Cloudflare‑to‑origin paths, with optional Cloudflare Tunnel for non‑PQ origins. Enterprise networking (Cloudflare One) and Infrastructure Access SSH are being upgraded to PQ key agreement and client certificates. The effort involves collaboration with standards bodies, vendors, and open‑source projects, and all upgrades will be offered at no cost.</p>
+          </div>
+          <a href="https://blog.cloudflare.com/project-quantum-leap/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments largely view the recent Cloudflare messaging about post‑quantum cryptography with distrust, characterizing it as premature alarmism and a marketing ploy rather than a response to an imminent technical threat. Contributors question the relevance of AI‑driven attacks, the actual timeline for quantum breakthroughs, and the wisdom of centralizing security under a single provider. While some acknowledge the long‑term value of preparing for future cryptographic challenges, the prevailing tone is skeptical of the urgency, motivations, and potential consequences of the announced shift.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50744609" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://github.com/pihedy/laravel-cobol" target="_blank">Laravel for COBOL</a>
+        </h2>
+        <span class="article-meta">
+          406 points • by choult • 52 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Laravel‑Cobol is a satirical, open‑source project that re‑creates Laravel’s expressive web‑framework features in COBOL, targeting IBM mainframes (z/OS) and Docker‑based environments. It provides Laravel‑style routing declared in the PROCEDURE DIVISION, an Eloquent‑like ORM with native IBM DB2 support, batch‑job‑based queue processing, dependency injection via CALL … USING, RACF‑compatible authentication, and AI‑driven development workflows. The codebase mirrors Laravel’s structure (app, routes, models, middleware, public front controller) but uses COBOL copybooks and .cbl files; each HTTP request launches a separate COBOL process (batch job). Benchmarks on a $5 VPS (1 vCPU, 1 GB RAM) show PHP/Laravel faster on average, while COBOL exhibits lower tail latency due to its batch processing heritage. The project ships with Docker, a custom “cobtisan” CLI for serving, building, routing, migrations, testing and benchmarking, and requires no local COBOL compiler. It is MIT‑licensed, unofficial, and not affiliated with Laravel. Contributions must follow COBOL column conventions (8–72) and use uppercase keywords.</p>
+          </div>
+          <a href="https://github.com/pihedy/laravel-cobol" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments treat the Laravel‑for‑COBOL release largely as a humorous meme, riffing on the absurdity of porting a modern PHP framework to legacy languages and comparing it to past “Laravel for Rust/Go” jokes. Many express amusement and playful speculation about future ports to other obscure or vintage languages, while a minority voice criticism of Laravel’s design and performance. There is also brief discussion of AI‑assisted coding as an emerging trend, but overall the tone remains light‑hearted satire rather than serious endorsement.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50748433" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://github.com/MiniMax-AI/MiniMax-M4" target="_blank">MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts model</a>
+        </h2>
+        <span class="article-meta">
+          448 points • by cmrdporcupine • 27 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>MiniMax‑M4 is an open‑weight, natively multimodal Mixture‑of‑Experts (MoE) model comprising 2.74 trillion total parameters with 66 billion active parameters per token and a 1 million‑token context window. The architecture emphasizes hardware‑aware co‑design to maximize compute efficiency across diverse accelerators, achieving high utilization by approaching the hardware power wall. To address limited high‑bandwidth memory (HBM), MiniMax introduces Sparse Attention 2 (MSA2) and MFlashKV, which offload runtime key‑value caches to SSDs without added latency. Training follows a “scale‑out‑then‑scale‑in” workflow: multiple clusters train specialized models in parallel, then their capabilities are merged into a single model via multi‑teacher on‑policy distillation (MOPD). Evaluations report competitive performance on long‑horizon coding and agentic tasks, and on the Ascend 950DT accelerator the model delivers higher throughput and lower latency than smaller open‑weight models on GB300 hardware. Weights will be released soon; inquiries: emailmodel@minimax.io.</p>
+          </div>
+          <a href="https://github.com/MiniMax-AI/MiniMax-M4" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments highlight strong enthusiasm for MiniMax M4’s cost‑efficiency and speed gains achieved on Huawei chips, noting its lower price and faster inference compared with comparable models such as Kimi K3.1 Pro and DeepSeek 4.1. The technical report is praised for its depth, and several users report positive early testing results. At the same time, concerns are raised about real‑world performance versus benchmark claims, potential “bench‑maxing,” and recent security‑related data‑retention issues. Observations also note that while Chinese open‑weight models are improving, they still lag behind leading U.S. labs in overall capability.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50747624" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+    </div>
+
+    <div class="footer">
+      <p>This digest was generated automatically.</p>
+      
+    </div>
+  </div>
+</body>
+
+</html>
