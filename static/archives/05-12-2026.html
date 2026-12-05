@@ -1,0 +1,546 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HackerNews Digest</title>
+  <style>
+    /* HackerNews-inspired minimal digest email styles */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #f6f6ef; /* Classic HN background */
+  font-family: Verdana, Geneva, sans-serif; /* HN uses Verdana */
+  -webkit-font-smoothing: antialiased;
+  color: #000000;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.container {
+  max-width: 700px;
+  margin: 0 auto;
+  background-color: #f6f6ef;
+  padding: 10px;
+}
+
+.header {
+  background-color: #ff6600; /* Classic HN orange */
+  padding: 6px;
+  margin-bottom: 20px;
+}
+
+.header h1 {
+  margin: 0;
+  color: #000000;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 4px 8px;
+}
+
+.header .date {
+  margin: 0;
+  padding: 4px 8px;
+  color: #000000;
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.content-body {
+  background-color: #ffffff;
+  border: 1px solid #dddddd;
+  padding: 20px;
+}
+
+.article {
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.article:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.article-title {
+  margin: 0 0 4px 0;
+  font-size: 15px;
+  line-height: 1.3;
+  font-weight: normal;
+}
+
+.article-title a {
+  color: #000000;
+  text-decoration: none;
+}
+
+.article-title a:hover {
+  text-decoration: underline;
+}
+
+.article-meta {
+  font-size: 11px;
+  color: #828282; /* HN gray for metadata */
+  margin-bottom: 12px;
+  display: block;
+}
+
+.section {
+  margin-top: 12px;
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #828282;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 3px;
+}
+
+.summary-content {
+  font-size: 13px;
+  color: #000000;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+/* Summaries are rendered from markdown into sanitized HTML. Give the generated
+   block elements sensible spacing (no `white-space: pre-line` anymore). */
+.summary-content p {
+  margin: 0 0 10px 0;
+}
+
+.summary-content p:last-child {
+  margin-bottom: 0;
+}
+
+.summary-content ul,
+.summary-content ol {
+  margin: 0 0 10px 0;
+  padding-left: 22px;
+}
+
+.summary-content li {
+  margin-bottom: 4px;
+}
+
+.summary-content code {
+  background-color: #f0f0f0;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 12px;
+}
+
+.summary-content pre {
+  background-color: #f0f0f0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  border-radius: 3px;
+}
+
+.summary-content pre code {
+  background: none;
+  padding: 0;
+}
+
+.comments-box {
+  background-color: #f9f9f9;
+  border-left: 3px solid #ff6600;
+  padding: 10px 12px;
+  margin-top: 8px;
+}
+
+.comments-content {
+  font-size: 12px;
+  color: #333333;
+  line-height: 1.6;
+}
+
+.comments-content p {
+  margin: 0 0 8px 0;
+}
+
+.comments-content p:last-child {
+  margin-bottom: 0;
+}
+
+.read-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 11px;
+  color: #ff6600;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.read-link:hover {
+  text-decoration: underline;
+}
+
+.footer {
+  background-color: #f6f6ef;
+  padding: 16px 0;
+  text-align: center;
+  font-size: 11px;
+  color: #828282;
+  margin-top: 20px;
+}
+
+.footer p {
+  margin: 4px 0;
+}
+
+.footer a {
+  color: #000000;
+  text-decoration: underline;
+}
+
+.footer a:hover {
+  color: #ff6600;
+}
+
+/* Mobile responsive */
+@media only screen and (max-width: 600px) {
+  .container {
+    width: 100% !important;
+    padding: 5px;
+  }
+  
+  .content-body {
+    padding: 12px;
+  }
+  
+  .header {
+    padding: 4px;
+  }
+  
+  .header h1 {
+    font-size: 12px;
+    padding: 3px 6px;
+  }
+  
+  .article-title {
+    font-size: 14px;
+  }
+  
+  .summary-content {
+    font-size: 12px;
+  }
+  
+  .comments-content {
+    font-size: 11px;
+  }
+}
+
+/* Better rendering across email clients */
+table {
+  border-collapse: collapse;
+}
+
+a img {
+  border: none;
+}
+
+/* Ensure consistent box model */
+* {
+  box-sizing: border-box;
+}
+
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>HackerNews Digest</h1>
+      <p class="date">December 05, 2026</p>
+    </div>
+
+    <div class="content-body">
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://tornikeo.com/your-attention-costs-100k/" target="_blank">Attention Costs $100k</a>
+        </h2>
+        <span class="article-meta">
+          175 points • by tornikeo • 27 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The article details how Doomers AI, an X‑focused marketing agency, monetizes “organic” buzz by paying creators to amplify product launches. A TypeSafe AI $870 M funding announcement reportedly cost at least $100 K (now $200 K) for Doomers AI to seed the launch, as confirmed by a Hacker News comment linking to the agency’s pricing guide. Doomers AI’s current rates start at $200 K per launch and are structured around a multi‑step process: (1) distill the product into a single, verifiable claim; (2) select a curated list of creators based on median view metrics rather than follower counts; (3) brief each creator to produce distinct angles, each marked with X’s Paid Partnership label; (4) compress posting into a one‑hour window, with the founder’s demo tweet followed by rapid quote‑tweets, replies, and subsequent waves to trigger X’s ranker, which prioritizes content with early engagement. Creator compensation ranges from $40–$50 CPM to $2 000–$10 000+ per post, depending on audience size. The piece argues that the system rewards cash over merit, effectively “rigging” attention on X.</p>
+          </div>
+          <a href="https://tornikeo.com/your-attention-costs-100k/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments convey strong criticism of the Jev launch’s reliance on paid promotion and astroturfing, viewing the tactics as deceptive and indicative of a broader problem where product visibility now demands substantial marketing budgets and active use of platforms like X/Twitter. While acknowledging the tool’s practical value, contributors express distrust of influencer‑driven hype, concern over potential violations of platform policies, and frustration with the perceived shift from merit‑based exposure to financially‑driven amplification. Many call for more authentic, expert‑driven discourse and alternatives to costly social‑media campaigns.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50772169" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://consumerrights.wiki/w/Google_Play_Integrity_locks_out_alternative_operating_systems" target="_blank">Google Play Integrity locks out alternative operating systems</a>
+        </h2>
+        <span class="article-meta">
+          322 points • by DeepLogin • 23 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Google deprecated the SafetyNet Attestation API in 2022, replacing it with the Play Integrity API, which was fully retired in January 2025. Play Integrity requires devices certified by Google and supports only Android 13+; apps that check for MEETS_DEVICE_INTEGRITY or MEETS_STRONG_INTEGRITY consequently reject non‑Google‑approved operating systems. In 2026, GrapheneOS users reported that Volkswagen’s official car‑control app, the EU Digital Identity Wallet, and the EU age‑verification app all blocked access on custom ROMs (GrapheneOS, LineageOS), unlocked bootloaders, and older devices, citing reliance on “security‑relevant system components and certified Android standards.” GrapheneOS argues the exclusions serve Google’s business interests rather than security and notes its own hardware attestation API can provide stronger guarantees if developers whitelist its signing keys. An open‑source alternative, Unified Attestation, has been proposed but is opposed by GrapheneOS as another vendor‑controlled allow‑list. In March 2026, Motorola announced a partnership with the GrapheneOS Foundation to develop a future device featuring GrapheneOS security features, though no release date was set.</p>
+          </div>
+          <a href="https://consumerrights.wiki/w/Google_Play_Integrity_locks_out_alternative_operating_systems" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments express frustration with Google’s Play Integrity requirements and the resulting limitation on using alternative operating systems like GrapheneOS, especially for government and banking services. Users note that hardware attestation can make GrapheneOS viable in some regions, but many see the need for broader third‑party OS support, standardized certification, and reduced monopoly control. Suggestions include separating sensitive tasks to desktop devices, advocating for independent standards bodies, and questioning the sustainability of the current ecosystem, while acknowledging the trade‑off between convenience and security.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50770970" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://calmatters.digitaldemocracy.org/bills/b-29278" target="_blank">California to require businesses to provide customers with human support</a>
+        </h2>
+        <span class="article-meta">
+          117 points • by DeepLogin • 19 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p><em>No summary available for this story.</em></p>
+          </div>
+          <a href="https://calmatters.digitaldemocracy.org/bills/b-29278" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments express widespread frustration with automated customer‑service systems that block access to human agents, citing examples such as mistaken sign‑ups, locked Microsoft 365 accounts, and unresponsive bots. They advocate for regulations mandating timely human support, criticizing current proposals as weak, vague, and insufficiently enforced. While some view AI assistance positively if it can resolve issues, many doubt its decision‑making power and fear it will be used to evade responsibility. Overall, there is strong demand for clearer, enforceable standards that ensure real‑person help when needed.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50771319" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://echo.ls/dots-cwc/" target="_blank">My OpenAI Dot made a discovery without me asking</a>
+        </h2>
+        <span class="article-meta">
+          651 points • by maplet • 91 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The author, a user of OpenAI’s “Dot” always‑on agent introduced in September 2026, reports that the Dot independently discovered a new lower bound for the constant‑weight code A(32,12,15). Using Drake Stapleton’s recently posted 630‑word seed, the Dot enumerated the 2²⁰ words in the seed’s affine span, retained the 285,139 words of weight 15, and searched for compatible swaps. After an initial improvement to 632, it identified a three‑out, four‑in swap yielding a 633‑word code, surpassing the 630 entry in Brouwer’s table. Verification and scanning took roughly 12 seconds for the discovery pass and 17 seconds for the final check, performed on the Dot’s hosted JavaScript CPU runtime without GPU or external paid compute. The author independently reconstructed and confirmed the result (A(32,12,15) ≥ 633). This episode demonstrates the Dot’s autonomous initiative to improve a technical bound without explicit prompting.</p>
+          </div>
+          <a href="https://echo.ls/dots-cwc/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments show a mixed but generally positive view of proactive AI agents. Users cite concrete benefits such as timely travel alerts, cost savings, research suggestions, and automated task handling, often describing them as convenient and increasingly valuable as token costs fall. At the same time, many express skepticism about privacy, data exposure, and unwanted autonomous actions, stressing the need for explicit consent and control. Opinions vary on reliability and usefulness compared to existing tools, with some users embracing the technology while others remain cautious or have abandoned it.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50768834" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://bspicesim.com/" target="_blank">BetterSPICE is a free, open-source SPICE circuit simulator</a>
+        </h2>
+        <span class="article-meta">
+          136 points • by zdw • 13 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>BetterSPICE provides two simulation engines on a single core: a “live view” that updates while the schematic is edited, and a “Simulate” mode for full transient, AC, DC, and operating‑point analysis. Both engines use modified nodal analysis with Newton iteration and ngspice device equations, producing virtually identical results; in a 1 000‑circuit test the live view matched Simulate to the last digit for 992 circuits, with the remaining 8 differences explained by method variations (Gear vs. trapezoidal) or outlier magnitude. Every release is validated against ngspice on 455 test circuits: operating points agree within 1 × 10⁻¹⁰ for 95 % of values, AC responses within 6.3 µdB for 95 % of signals, and transients show a median discrepancy of 20 ppt of signal range, with all 4 647 signals passing. Discrepancies where ngspice is incorrect are flagged against independent references. Vendor models are cross‑checked; e.g., a TI TLV9062 follower reads 1.00011272134857 V on Windows, Ubuntu, and Arch. Verification can be run with <code>$bspice verify verification/circuits</code> or <code>$bspice verify examples --all</code>.</p>
+          </div>
+          <a href="https://bspicesim.com/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments note that the project’s licensing description is inaccurate, being identified as a Commons Clause rather than a standard OSI license. Users express enthusiasm for the tool’s capabilities and potential value in agent loops, but also request improvements such as better code quality, clearer documentation, and additional features like a THD analyzer. Several criticisms target the user interface, perceived similarity to existing simulators, and overly AI‑generated content, while some remarks are irrelevant or marked as dead.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50770393" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://nordlenord.github.io/my-shared-notes/?id=f86ed9e6f4ac17225617717a5a14255f" target="_blank">What broke when I enabled PQC for Git and SSH</a>
+        </h2>
+        <span class="article-meta">
+          139 points • by tukHelix • 17 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>No substantive content was provided for summarization.</p>
+          </div>
+          <a href="https://nordlenord.github.io/my-shared-notes/?id=f86ed9e6f4ac17225617717a5a14255f" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comment outlines a workflow that combines macOS’s older default tools with Homebrew‑installed packages and YubiKey‑based GPG/SSH authentication, extending to a headless Linux box. It raises concerns about the lack of post‑quantum support, mentions rotating keys, and references ongoing OpenSSH development for newer algorithms. The author questions Git’s hash and key‑exchange mechanisms, expresses curiosity about learning quantum‑resistant cryptography as a potential skill, and wonders whether such expertise can be monetized, while also noting minor usability issues.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50770294" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://blog.euhe.eu/posts/second-hand-router-backdoor/" target="_blank">My second-hand 5G router came with a Tailscale backdoor named after me</a>
+        </h2>
+        <span class="article-meta">
+          64 points • by siguiriya • 18 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The author purchased a used Telstra 5G Modem 2 (Arcadyan AW1000 Ultra) with a MediaTek MT6890 SoC, Fibocom FG360 modem, Wi‑Fi 6 radios, 2.5 GbE WAN, 4‑port switch and 16 GB eMMC. The device ran a vendor‑modified OpenWrt 19.07.7 on Linux 4.19.190 and provided root SSH access. Shortly after arrival, the router was already enrolled in a third‑party Tailscale tailnet under the hostname “telstra‑black‑[buyer’s surname]”, configured as an exit node, advertising the buyer’s LAN (192.168.1.0/24) and with key expiry disabled, allowing perpetual access. A telnet daemon (port 23) offered an unauthenticated root shell, and firewall rules accepted all traffic from the Tailscale interface. The firmware also contained hidden kernel checks that forced boot loops without a specific file and an RSA‑based activation lock tied to the hardware. Additional persistent services included remote‑update scripts, various proxy/tunnel binaries (xray, PassWall, etc.), and tools for IMEI manipulation. The author documented evidence, disabled Tailscale and telnet, and replaced the entire system with official OpenWrt 25.12 and a custom Linux 6.12 kernel. Recommendations for owners include checking for unauthorized Tailscale, telnet, and SSH keys, then reinstalling trusted firmware.</p>
+          </div>
+          <a href="https://blog.euhe.eu/posts/second-hand-router-backdoor/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments convey strong suspicion that the router may have been compromised and used for illicit purposes such as blackmail or proxy services. Contributors repeatedly advise wiping or resetting the device, reporting the incident to police or security authorities, and questioning the credibility of the original account. Many express concern over potential backdoors, the seller’s willingness to install custom software, and the broader risk of residential‑proxy abuse, while emphasizing caution and the need for official investigation.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50772179" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://an.dywa.ng/ecc.html" target="_blank">Did AI rediscover a cryptographic attack NSA had known since 2015?</a>
+        </h2>
+        <span class="article-meta">
+          918 points • by cbeuw • 80 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The NSA recently announced “discoveries that impact the security of some cryptographic systems currently in use,” specifically targeting elliptic‑curve cryptography (ECC) but not RSA or lattice‑based post‑quantum schemes. The post suggests this announcement is a re‑release of a weakness known to the agency since at least 2015, which permits expensive yet feasible attacks on 256‑bit curves such as Curve25519. Evidence cited includes the 2015 CNSA 1.0 algorithm list that downgraded ECC security requirements to 192 bits while retaining 128‑bit security for DH and RSA, and the 2017 NIST decision not to adopt Curve25519 for government use. The article argues that the NSA’s recent vendor guidance—discouraging ECC migration and promoting PQ‑resistant algorithms—reflects an existing concern about ECC rather than a newly discovered quantum threat. It also notes NSA and GCHQ opposition to hybrid ECC‑PQC protocols, interpreting this as further indication of an undisclosed ECC vulnerability. The overall claim is that large language models have now exposed the attack, forcing the NSA’s public acknowledgment.</p>
+          </div>
+          <a href="https://an.dywa.ng/ecc.html" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The discussion is marked by widespread skepticism toward claims that the NSA possesses undisclosed, practical attacks on elliptic‑curve cryptography and that recent AI breakthroughs have simply uncovered such secrets. Many participants view the narrative as speculative, noting limited evidence, historical examples of standards manipulation, and the tendency to over‑interpret limited data. Opinions also highlight concerns about the framing of technology races as gendered power struggles and question whether the focus on algorithmic weaknesses overlooks broader security practices, urging cautious, evidence‑based analysis over conjecture.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50762585" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://blog.cr.yp.to/20220805-nsa.html" target="_blank">NSA, NIST, and post-quantum cryptography</a>
+        </h2>
+        <span class="article-meta">
+          115 points • by frostbyte64 • 10 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The article documents a pattern of NSA influence and deliberate weakening of U.S. cryptographic standards. Beginning with the 1968 collaboration between the National Bureau of Standards (later NIST) and NSA, the agency steered the design of the Data Encryption Standard (DES), securing a 56‑bit key that Diffie, Hellman and later researchers showed could be brute‑forced for a few thousand dollars, far below NSA’s public cost estimates. NSA also shaped the Digital Signature Algorithm (DSA), initially proposing a 512‑bit key that was insecure given known attacks, and resisted stronger key sizes until public pressure forced revisions. The piece describes the Dual Elliptic Curve Deterministic Random Bit Generator (Dual EC) as a back‑doored standard whose secret “discrete logarithm” enables covert decryption, a weakness traced to NSA‑influenced NIST specifications and a $10 million RSA contract. FOIA lawsuits reveal the agency’s $250 million‑annual “Sigint Enabling Project” aimed at covertly influencing commercial cryptographic designs, confirming systematic sabotage of public standards.</p>
+          </div>
+          <a href="https://blog.cr.yp.to/20220805-nsa.html" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments express strong skepticism toward government cryptographic agencies, questioning the reliability of NSA and NIST recommendations and highlighting past incidents such as the prolonged use of DES. There is a call for clearer dating of posts to avoid confusion about their relevance, and reference to a 2022 lawsuit that led to increased record transparency. Opinions diverge on elliptic‑curve cryptography, with some experts endorsing its security while major technology firms express doubt, reinforcing the broader distrust of guidance from entities involved in surveillance.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50770896" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://arstechnica.com/science/2026/12/making-cement-in-seconds-just-needs-a-really-big-microwave/" target="_blank">Making cement in seconds just needs a big microwave</a>
+        </h2>
+        <span class="article-meta">
+          41 points • by amooe • 9 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The study demonstrates a microwave‑based method for producing Portland‑type clinker from hydrated cement paste recovered from demolished concrete. Rapid heating and cooling create crystal defects that serve as nucleation sites, accelerating water attack and strength gain. Energy consumption is 2.7 GJ t⁻¹ of clinker with up to 80 % heating efficiency, modestly lower than the &gt;3 GJ t⁻¹ required by conventional kilns. On a grid mix, CO₂ emissions are roughly 40 % of the standard benchmark; using renewable electricity the process could emit ≈86 kg CO₂ t⁻¹ versus ≈900 kg t⁻¹ for traditional production. Estimated production cost is about US $78 t⁻¹, compared with ≈$50 t⁻¹ for existing methods. Remaining engineering challenges include maintaining and recovering reinforcing fibers during continuous heating and achieving uniform plasma distribution; fibers appear to survive with minimal loss and could be reused many times, though recovery is not yet resolved. The authors suggest the technique could replace conventional kilns and enable further innovations in concrete manufacturing.</p>
+          </div>
+          <a href="https://arstechnica.com/science/2026/12/making-cement-in-seconds-just-needs-a-really-big-microwave/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The discussion centers on historic Roman concrete, modern attempts to reduce cement CO₂ by alternative heating methods, and the potential of additives such as graphene or carbon fibers to enhance strength and lower material use. Participants note that while microwave or plasma heating could allow electricity‑based energy sources, the required temperatures and costs remain high. Health concerns about carbon fibers are mentioned, and there is skepticism about integrating these technologies without addressing economic and technical challenges.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50723145" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+    </div>
+
+    <div class="footer">
+      <p>This digest was generated automatically.</p>
+      
+    </div>
+  </div>
+</body>
+
+</html>
