@@ -1,0 +1,560 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HackerNews Digest</title>
+  <style>
+    /* HackerNews-inspired minimal digest email styles */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #f6f6ef; /* Classic HN background */
+  font-family: Verdana, Geneva, sans-serif; /* HN uses Verdana */
+  -webkit-font-smoothing: antialiased;
+  color: #000000;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.container {
+  max-width: 700px;
+  margin: 0 auto;
+  background-color: #f6f6ef;
+  padding: 10px;
+}
+
+.header {
+  background-color: #ff6600; /* Classic HN orange */
+  padding: 6px;
+  margin-bottom: 20px;
+}
+
+.header h1 {
+  margin: 0;
+  color: #000000;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 4px 8px;
+}
+
+.header .date {
+  margin: 0;
+  padding: 4px 8px;
+  color: #000000;
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.content-body {
+  background-color: #ffffff;
+  border: 1px solid #dddddd;
+  padding: 20px;
+}
+
+.article {
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.article:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.article-title {
+  margin: 0 0 4px 0;
+  font-size: 15px;
+  line-height: 1.3;
+  font-weight: normal;
+}
+
+.article-title a {
+  color: #000000;
+  text-decoration: none;
+}
+
+.article-title a:hover {
+  text-decoration: underline;
+}
+
+.article-meta {
+  font-size: 11px;
+  color: #828282; /* HN gray for metadata */
+  margin-bottom: 12px;
+  display: block;
+}
+
+.section {
+  margin-top: 12px;
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #828282;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 3px;
+}
+
+.summary-content {
+  font-size: 13px;
+  color: #000000;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+/* Summaries are rendered from markdown into sanitized HTML. Give the generated
+   block elements sensible spacing (no `white-space: pre-line` anymore). */
+.summary-content p {
+  margin: 0 0 10px 0;
+}
+
+.summary-content p:last-child {
+  margin-bottom: 0;
+}
+
+.summary-content ul,
+.summary-content ol {
+  margin: 0 0 10px 0;
+  padding-left: 22px;
+}
+
+.summary-content li {
+  margin-bottom: 4px;
+}
+
+.summary-content code {
+  background-color: #f0f0f0;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 12px;
+}
+
+.summary-content pre {
+  background-color: #f0f0f0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  border-radius: 3px;
+}
+
+.summary-content pre code {
+  background: none;
+  padding: 0;
+}
+
+.comments-box {
+  background-color: #f9f9f9;
+  border-left: 3px solid #ff6600;
+  padding: 10px 12px;
+  margin-top: 8px;
+}
+
+.comments-content {
+  font-size: 12px;
+  color: #333333;
+  line-height: 1.6;
+}
+
+.comments-content p {
+  margin: 0 0 8px 0;
+}
+
+.comments-content p:last-child {
+  margin-bottom: 0;
+}
+
+.read-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 11px;
+  color: #ff6600;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.read-link:hover {
+  text-decoration: underline;
+}
+
+.footer {
+  background-color: #f6f6ef;
+  padding: 16px 0;
+  text-align: center;
+  font-size: 11px;
+  color: #828282;
+  margin-top: 20px;
+}
+
+.footer p {
+  margin: 4px 0;
+}
+
+.footer a {
+  color: #000000;
+  text-decoration: underline;
+}
+
+.footer a:hover {
+  color: #ff6600;
+}
+
+/* Mobile responsive */
+@media only screen and (max-width: 600px) {
+  .container {
+    width: 100% !important;
+    padding: 5px;
+  }
+  
+  .content-body {
+    padding: 12px;
+  }
+  
+  .header {
+    padding: 4px;
+  }
+  
+  .header h1 {
+    font-size: 12px;
+    padding: 3px 6px;
+  }
+  
+  .article-title {
+    font-size: 14px;
+  }
+  
+  .summary-content {
+    font-size: 12px;
+  }
+  
+  .comments-content {
+    font-size: 11px;
+  }
+}
+
+/* Better rendering across email clients */
+table {
+  border-collapse: collapse;
+}
+
+a img {
+  border: none;
+}
+
+/* Ensure consistent box model */
+* {
+  box-sizing: border-box;
+}
+
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>HackerNews Digest</h1>
+      <p class="date">December 06, 2026</p>
+    </div>
+
+    <div class="content-body">
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://github.com/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94" target="_blank">OpenSSH adds support for composite ML-DSA 87 / ECDSA p384</a>
+        </h2>
+        <span class="article-meta">
+          224 points • by weeha • 17 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The commit expands OpenSSH’s key management to include a new composite algorithm pair, ML‑DSA‑87 combined with ECDSA P‑384. Source changes add distinct constants (KEY_MLDSA87_P384, KEY_MLDSA87_P384_CERT) and associated default file paths (_PATH_SSH_CLIENT_ID_MLDSA87_P384, _PATH_HOST_MLDSA87_P384_KEY_FILE). The host‑key generation routine now registers “mldsa87-p384” under the ML‑DSA‑87 label, guarded by the WITH_OPENSSL macro. The command‑line usage text for ssh‑keygen is updated to list the new “mldsa87-p384” option alongside existing key types. Error handling for unknown key types remains unchanged. Overall, the patch introduces full support for generating, storing, and referencing ML‑DSA‑87 + ECDSA P‑384 keys and certificates within the OpenSSH portable codebase.</p>
+          </div>
+          <a href="https://github.com/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments express cautious optimism about integrating post‑quantum algorithms such as ML‑DSA and composite schemes, noting their potential benefits and hardware support. However, participants repeatedly reference historical failures in encryption standards, stressing distrust of rapid, large‑scale changes and anticipating possible implementation errors. There is a clear desire for broader algorithm support (e.g., Ed448, brain‑pool curves) and smoother migration tools, while frustration is voiced over missing hybrid options and perceived opacity around unresolved flaws. Overall, the community balances enthusiasm for advancement with significant wariness of risk.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50781297" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://tldrdailynews.com/news/technology/technology/intel-confirms-unfixable-hyper-threading-flaw-in-alder-raptor-and-meteor-lake-cpus-blwieqih1m" target="_blank">Intel confirms Hyper-Threading flaw in several CPUs</a>
+        </h2>
+        <span class="article-meta">
+          130 points • by lucamark • 16 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Intel has confirmed that a Hyper‑Threading vulnerability affecting its Alder Lake, Raptor Lake, and Meteor Lake processor families is unfixable through microcode updates or firmware patches. The flaw stems from a design issue in the simultaneous multithreading implementation, allowing potential cross‑thread data leakage or timing attacks that cannot be mitigated without disabling Hyper‑Threading entirely. Intel’s statement acknowledges the limitation and advises customers to assess risk and consider alternative mitigation strategies, such as workload isolation or disabling the feature. No additional technical details or remediation steps are provided in the excerpt. The surrounding content consists solely of unrelated image captions, offering no further information on the flaw.</p>
+          </div>
+          <a href="https://tldrdailynews.com/news/technology/technology/intel-confirms-unfixable-hyper-threading-flaw-in-alder-raptor-and-meteor-lake-cpus-blwieqih1m" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The discussion centers on Intel’s disclosed hyper‑threading flaw, with many commenters questioning the “unfixable” label and suggesting that microcode updates could mitigate the issue. Opinions vary between technical analysis—pointing out that the problem only appears when hyper‑threading is enabled and may cause minor performance degradation—and criticism of Intel’s transparency and the relevance of hyper‑threading today given abundant core counts. Some view disabling hyper‑threading as a practical workaround, while others dismiss the flaw as an insignificant or long‑overdue discovery.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50781892" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://microsoft.ai/news/mai-transcribe-2-5/" target="_blank">MAI Transcribe 2.5: The new frontier of speech recognition</a>
+        </h2>
+        <span class="article-meta">
+          263 points • by gmays • 38 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>MAI Transcribe 2.5 is a Microsoft speech‑recognition model that supersedes MAI Transcribe 2 across speed, accuracy, and functionality. Key upgrades include:</p>
+<ul>
+<li>Support for up to 10,000 keyword biases per request, enabling precise transcription of product catalogs, drug formularies, or legal glossaries.  </li>
+<li>Enhanced speaker diarization, lowering Word Diarization Error Rate by 66 % and improving attribution in multi‑speaker settings.  </li>
+<li>23 % relative reduction in word error rate versus the prior model on 60 supported languages, with an average WER of 4.5 % on the FLEURS benchmark (64 languages).  </li>
+<li>Accurate word‑level timestamps and automatic detection of 65 languages.  </li>
+<li>Processing speed under 6 seconds per hour of audio, roughly 7.5× faster than Scribe v3 and 8.7× faster than GPT‑Transcribe.</li>
+</ul>
+<p>The model maintains the $0.10 per‑hour pricing and is available via Microsoft Foundry, OpenRouter, Microsoft Labs, and Vercel. Benchmarks (David AI, WildASR) show it outperforms competing systems in noisy, accented, and diverse‑language conditions.</p>
+          </div>
+          <a href="https://microsoft.ai/news/mai-transcribe-2-5/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments highlight strong appreciation for the model’s speed, low cost, and solid accuracy, especially in multilingual and on‑premises contexts where cloud reliance is avoided. Users note good performance on dialects such as Swiss German and praise its handling of language switches and technical terminology. However, several remarks question benchmark methodology, express skepticism about results for non‑native speakers, and request features like dual‑channel support, phone‑call formats, and fine‑tuning for low‑resource languages. Comparisons with Whisper, Azure, Deepgram, Gemini and Parakeet are frequent, with mixed preferences. Overall sentiment is cautiously optimistic but calls for broader evaluation and feature expansion.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50780836" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://www.anthropic.com/news/joint-statement-cryptography" target="_blank">Joint statement from Anthropic and OpenAI on recent advances in cryptography</a>
+        </h2>
+        <span class="article-meta">
+          1134 points • by aghuang • 160 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <ul>
+<li>Anthropic and OpenAI independently discovered mathematical weaknesses in existing internet‑cryptography while testing unreleased AI models; the flaws have existed historically, do not impact NIST post‑quantum standards, and pose no immediate public risk.  </li>
+<li>The companies promptly reported the findings to the U.S. government, coordinated disclosure timing, and were mentioned in the government’s December 2 announcement.  </li>
+<li>Both firms endorse the government’s call to accelerate adoption of post‑quantum cryptography, whose new standards rely on different mathematical foundations and are unaffected by the identified weaknesses.  </li>
+<li>Migration of their own systems is being advanced from several years out to the first half of 2027, with critical components moving earlier.  </li>
+<li>Routine cryptographic testing of models is framed as best practice to expose vulnerabilities before release; access to the discoveries is restricted, security around powerful models has been tightened, and safeguards are being added to prevent model‑assisted attacks.</li>
+</ul>
+          </div>
+          <a href="https://www.anthropic.com/news/joint-statement-cryptography" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments converge on cautious concern: many view the alleged elliptic‑curve weakness as a non‑immediate but real risk that justifies accelerating post‑quantum migration, while criticizing the joint secrecy of the AI firms and the NSA and urging clearer, timely disclosure. Skepticism about the motives and trustworthiness of the companies coexists with acknowledgement that the discovery, if valid, could affect large‑scale systems and require nation‑state resources. Overall sentiment is a mix of alarm over potential impact, demand for transparency, and pragmatic calls to prepare for stronger cryptography without panicking.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50775641" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://00f.net/2026/12/04/minisign2/" target="_blank">Minisign 2 Is Here</a>
+        </h2>
+        <span class="article-meta">
+          94 points • by chmaynard • 7 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Minisign, originally released in 2015 as a minimalist alternative to PGP, uses Ed25519 signatures with 32‑byte public keys and includes “trusted comments” to prevent downgrade attacks. Over time it gained adoption for signing software releases (e.g., Zig, Wasmer) and was reimplemented in several languages. Concern over quantum‑capable attacks on elliptic‑curve cryptography prompted a search for a post‑quantum replacement; many candidates have large keys, slow performance, or unresolved security issues. The author evaluated schemes such as isogeny‑based signatures, SQISign, and FAEST, but none offered a stable, standardized format suitable for wide deployment. Consequently, Minisign 2 introduces support for SLH‑DSA (the NIST‑standardized hash‑based scheme formerly SPHINCS+). SLH‑DSA provides 128‑bit security, 32‑byte public keys, and resistance to quantum attacks, albeit with slower signing/verification and limited hash‑function choices (SHA‑2 or SHAKE). Minisign 2 retains the original key and signature formats, merely changing identifiers (e.g., “minisign2.key”, “.minisig2”). Existing Minisign 1 code can be extended with minimal changes, and implementations are already available in Minizign, the original repository, and the Go package.</p>
+          </div>
+          <a href="https://00f.net/2026/12/04/minisign2/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments express enthusiasm for stronger, more convenient code‑signing options while noting gaps in current tooling. Users appreciate existing projects like git‑signify and git‑minisign but desire native Git support for Minisign. FAEST and SLH‑DSA receive favorable mentions for security and practicality, especially the compact 32‑byte keys that align with Minisign’s advantages. Azure Trusted Signing is seen as a less burdensome, subscription‑based alternative to traditional CAs, though cost and verification delays are still concerns. Overall, there is optimism about emerging schemes tempered by frustration with entrenched certificate monopolies.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50781605" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://www.sciencefocus.com/news/snakes-cartwheel-footage" target="_blank">Snakes can cartwheel, hilarious new slow-motion footage shows</a>
+        </h2>
+        <span class="article-meta">
+          166 points • by ColinWright • 21 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Researchers at Toho University filmed dwarf reed snakes (Southeast Asian reptiles) performing rapid cartwheel‑like rolls on a 20 cm‑wide track. High‑speed video showed the snakes reaching up to 3.7 m s⁻¹—approximately four times faster than their fastest slithering speed—by alternating contact of their left and right body sides while keeping the head elevated, forward‑facing, and virtually motionless. The locomotion involves a sequence where one side of the body rolls forward, an arched section swings around, and the opposite side contacts the ground, producing a coordinated, whole‑body roll without rotating the head. This head‑stabilisation likely protects sensory organs during the maneuver and provides an efficient escape strategy when threatened. The study highlights a complex, previously undocumented form of serpentine locomotion.</p>
+          </div>
+          <a href="https://www.sciencefocus.com/news/snakes-cartwheel-footage" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments show a blend of fascination and unease toward the rapid, cartwheeling movement captured in the video. Viewers repeatedly note the speed and unusual locomotion as impressive and reminiscent of folklore such as hoop‑snakes, while also expressing discomfort, describing the sight as nightmare‑fuel or unsettling. Humor appears in references to Australian drop‑bear myths and playful speculation about evolutionary reasons, but overall the reaction balances admiration for the creature’s agility with a lingering sense of alarm.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50722008" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://www.academia.edu/182065274/The_Sema_of_Alexandria_Archaeological_Architectural_and_Topographical_Evidence_for_the_Monumental_Mausoleum_at_the_Shallalat_Gardens" target="_blank">Evidence for the Tomb of Alexander the Great at Alexandria&#39;s Shallalat Gardens</a>
+        </h2>
+        <span class="article-meta">
+          48 points • by tsaki • 3 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p><em>No summary available for this story.</em></p>
+          </div>
+          <a href="https://www.academia.edu/182065274/The_Sema_of_Alexandria_Archaeological_Architectural_and_Topographical_Evidence_for_the_Monumental_Mausoleum_at_the_Shallalat_Gardens" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments express intrigue about the potential identification of a historically significant tomb, noting the novelty of the analysis but also questioning how definitive proof could be achieved, such as finding an inscription. At the same time, there is criticism of the platform hosting the study, labeling it non‑peer‑reviewed and urging reliance on more reputable sources. Overall, the discussion balances enthusiasm for the archaeological claim with caution regarding evidence validation and source credibility.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50728683" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond" target="_blank">Gaia unveils two-billion-star map of our galaxy and beyond</a>
+        </h2>
+        <span class="article-meta">
+          200 points • by rexbee • 10 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Gaia Data Release 4 provides astrometric, photometric and spectroscopic data for roughly two billion stars, extending the mission’s 3‑D map of the Milky Way and nearby galaxies. The catalogue includes the largest collections to date of asteroid spectra, suspected asteroid moons and comet positions, and millions of binary and multiple star systems identified via astrometric “wobble.” Microlensing detections reveal candidates for stellar‑mass black holes, including a nearby dormant black hole paired with a white dwarf. The release also delivers the most extensive census of exoplanet‑mass companions, enabling detailed study of the “brown‑dwarf desert.” Over 400 million variable stars (Cepheids, RR Lyrae, etc.) are measured, improving standard‑candle distance calibrations. For the Large Magellanic Cloud, direct parallaxes now permit a full 3‑D structural map. All products are processed by the Gaia Data Processing and Analysis Consortium (DPAC) and made available to the global scientific community for further analysis.</p>
+          </div>
+          <a href="https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments show strong curiosity and enthusiasm about recent astronomical findings, particularly the newly identified nearby black hole and the upcoming Gaia‑based starmap release. Users discuss technical aspects such as data volume, bugs, and accessibility, while also questioning the low number of detected exoplanets and the inclusion of artificial satellites. Several remarks express wonder about galaxy imaging, the possibility of obtaining large data copies, and the broader existence of extraterrestrial life, reflecting a mix of interest in scientific detail and speculative curiosity.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50780204" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://hatchery.build/blog/the-bitter-lesson-for-agent-memory" target="_blank">The bitter lesson for agent memory</a>
+        </h2>
+        <span class="article-meta">
+          381 points • by tosh • 71 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The article examines agent memory architectures, arguing that simple, model‑driven retrieval (SQL and FTS5 search over raw event logs) outperforms hand‑crafted encoding/ consolidation pipelines. Experiments across five benchmarks—including DolphinBench, LongMemEval, and Continual Learning—show that “agentic search” achieves higher accuracy at lower cost than specialized systems such as Mem0, Supermemory, and Graphon, and scales positively with model size (GPT‑6.1 variants, Anthropic Opus/Sonnet/Haiku). Adding a “dreaming” wiki consolidation provides modest gains for weaker models but offers no benefit for the strongest models, which can reconstruct needed information directly from logs. The authors propose a hierarchical memory design mirroring hardware caches: L0 materialised views (zero‑hop), L1 indexed pointers (one hop), and L2 immutable event logs (full source of truth). This structure maximises epistemic value by reducing search hops while preserving lossless information, suggesting that future agent memory should prioritize efficient search over raw logs rather than extensive pre‑compression.</p>
+          </div>
+          <a href="https://hatchery.build/blog/the-bitter-lesson-for-agent-memory" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The discussion converges on the view that retaining raw interaction logs and enabling on‑demand retrieval outperforms aggressive pre‑compression, with many practitioners reporting better results using searchable markdown, SQL, or vector‑indexed stores rather than built‑in memory modules. Implementations vary—from hierarchical markdown pyramids and git‑tracked memory files to custom Rust tools and SQLite back‑ends—but the dominant pattern is a preference for minimal context injection and strategic forgetting mechanisms. Critics note current memory benchmarks are limited, emphasize the need for scalable, team‑wide solutions, and express optimism that more principled, weight‑space or ontology‑aware designs will emerge.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50779419" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://www.openbridge.no" target="_blank">OpenBridge, a modern standard for industrial UIs</a>
+        </h2>
+        <span class="article-meta">
+          350 points • by starkparker • 33 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>OpenBridge is an industrial user‑interface design system built around flexible, modular components. These components are engineered to adjust automatically to varying screen sizes, hardware configurations, and operational requirements, enabling consistent UI experiences across diverse industrial environments. The system’s architecture emphasizes adaptability, allowing designers to reuse elements while tailoring layouts for specific setups without extensive redesign. By standardizing visual and interaction patterns, OpenBridge seeks to streamline UI development for industrial applications, supporting scalability and maintainability across multiple deployment contexts.</p>
+          </div>
+          <a href="https://www.openbridge.no" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments show a split view: many acknowledge the design system’s clean layout, thoughtful brightness modes, and potential as a learning resource, noting its adherence to industry standards and modern tooling. At the same time, critics highlight usability concerns such as low contrast, borderless elements, small fonts, and confusing mobile interactions, questioning safety in high‑stress maritime contexts and doubting adoption by established marine vendors. Additional points include limited openness beyond Figma links, aesthetic preferences, and uncertainty about practical traction within the industry.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50778049" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+    </div>
+
+    <div class="footer">
+      <p>This digest was generated automatically.</p>
+      
+    </div>
+  </div>
+</body>
+
+</html>
