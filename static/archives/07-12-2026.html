@@ -1,0 +1,571 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HackerNews Digest</title>
+  <style>
+    /* HackerNews-inspired minimal digest email styles */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #f6f6ef; /* Classic HN background */
+  font-family: Verdana, Geneva, sans-serif; /* HN uses Verdana */
+  -webkit-font-smoothing: antialiased;
+  color: #000000;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.container {
+  max-width: 700px;
+  margin: 0 auto;
+  background-color: #f6f6ef;
+  padding: 10px;
+}
+
+.header {
+  background-color: #ff6600; /* Classic HN orange */
+  padding: 6px;
+  margin-bottom: 20px;
+}
+
+.header h1 {
+  margin: 0;
+  color: #000000;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 4px 8px;
+}
+
+.header .date {
+  margin: 0;
+  padding: 4px 8px;
+  color: #000000;
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.content-body {
+  background-color: #ffffff;
+  border: 1px solid #dddddd;
+  padding: 20px;
+}
+
+.article {
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.article:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.article-title {
+  margin: 0 0 4px 0;
+  font-size: 15px;
+  line-height: 1.3;
+  font-weight: normal;
+}
+
+.article-title a {
+  color: #000000;
+  text-decoration: none;
+}
+
+.article-title a:hover {
+  text-decoration: underline;
+}
+
+.article-meta {
+  font-size: 11px;
+  color: #828282; /* HN gray for metadata */
+  margin-bottom: 12px;
+  display: block;
+}
+
+.section {
+  margin-top: 12px;
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #828282;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 3px;
+}
+
+.summary-content {
+  font-size: 13px;
+  color: #000000;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+/* Summaries are rendered from markdown into sanitized HTML. Give the generated
+   block elements sensible spacing (no `white-space: pre-line` anymore). */
+.summary-content p {
+  margin: 0 0 10px 0;
+}
+
+.summary-content p:last-child {
+  margin-bottom: 0;
+}
+
+.summary-content ul,
+.summary-content ol {
+  margin: 0 0 10px 0;
+  padding-left: 22px;
+}
+
+.summary-content li {
+  margin-bottom: 4px;
+}
+
+.summary-content code {
+  background-color: #f0f0f0;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 12px;
+}
+
+.summary-content pre {
+  background-color: #f0f0f0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  border-radius: 3px;
+}
+
+.summary-content pre code {
+  background: none;
+  padding: 0;
+}
+
+.comments-box {
+  background-color: #f9f9f9;
+  border-left: 3px solid #ff6600;
+  padding: 10px 12px;
+  margin-top: 8px;
+}
+
+.comments-content {
+  font-size: 12px;
+  color: #333333;
+  line-height: 1.6;
+}
+
+.comments-content p {
+  margin: 0 0 8px 0;
+}
+
+.comments-content p:last-child {
+  margin-bottom: 0;
+}
+
+.read-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 11px;
+  color: #ff6600;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.read-link:hover {
+  text-decoration: underline;
+}
+
+.footer {
+  background-color: #f6f6ef;
+  padding: 16px 0;
+  text-align: center;
+  font-size: 11px;
+  color: #828282;
+  margin-top: 20px;
+}
+
+.footer p {
+  margin: 4px 0;
+}
+
+.footer a {
+  color: #000000;
+  text-decoration: underline;
+}
+
+.footer a:hover {
+  color: #ff6600;
+}
+
+/* Mobile responsive */
+@media only screen and (max-width: 600px) {
+  .container {
+    width: 100% !important;
+    padding: 5px;
+  }
+  
+  .content-body {
+    padding: 12px;
+  }
+  
+  .header {
+    padding: 4px;
+  }
+  
+  .header h1 {
+    font-size: 12px;
+    padding: 3px 6px;
+  }
+  
+  .article-title {
+    font-size: 14px;
+  }
+  
+  .summary-content {
+    font-size: 12px;
+  }
+  
+  .comments-content {
+    font-size: 11px;
+  }
+}
+
+/* Better rendering across email clients */
+table {
+  border-collapse: collapse;
+}
+
+a img {
+  border: none;
+}
+
+/* Ensure consistent box model */
+* {
+  box-sizing: border-box;
+}
+
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>HackerNews Digest</h1>
+      <p class="date">December 07, 2026</p>
+    </div>
+
+    <div class="content-body">
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/" target="_blank">RCE Exploit in TeamViewer</a>
+        </h2>
+        <span class="article-meta">
+          207 points • by gaybees • 17 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Update all TeamViewer client installations to the fixed version specified for each platform, or to the latest available release; this is the recommended mitigation. If immediate updating is impossible, cease operation of the affected TeamViewer applications and services on those devices until the patch is applied. Deploy security updates promptly, as the window between release and exploitation is shrinking; enabling automatic updates is advised to ensure rapid distribution across the environment. The vulnerability does not impact TeamViewer DEX, TeamViewer Frontline, or TeamViewer Engage, which remain unaffected.</p>
+          </div>
+          <a href="https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments express strong concern over the disclosed TeamViewer vulnerability, urging immediate updates and noting the lack of evidence of exploitation. Users highlight the added server‑side protection but stress that it does not replace patching, and many advocate using browser‑based alternatives or a client‑only mode to limit access. Skepticism appears about the impact on the company’s stock, with observations that the price rose despite the issue. Overall sentiment is critical of the software’s security track record and calls for stricter access controls.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50793983" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://www.jakobmaier.at/posts/off-grid-lora-in-the-alps/" target="_blank">No Internet, No Problem: LoRa for an Off-Grid Alpine Hut</a>
+        </h2>
+        <span class="article-meta">
+          175 points • by quintussss • 22 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The project equips an off‑grid Alpine hut (solar‑powered, no internet) with a LoRa link to a nearby house 3 km away. A digital elevation model confirmed direct line‑of‑sight between the sites. The author uses an EBYTE E32 868 MHz LoRa module together with an ESP32‑C3 Super Mini and a small OLED display. Sensor nodes in the hut transmit temperature, solar output, and battery status via ESP‑NOW to a local ESP32, which forwards the data over LoRa to the ESP32 at the parents’ house. That node connects to Wi‑Fi and publishes the readings to an MQTT broker for dashboard visualization. Reliability was evaluated by sending ping messages every five minutes; successful communication occurred indoors near windows despite cloudy conditions, confirming the link’s stability. Future work includes integrating additional sensors and installing the nodes for continuous power.</p>
+          </div>
+          <a href="https://www.jakobmaier.at/posts/off-grid-lora-in-the-alps/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments focus on the practicality of LoRaWAN in mountainous terrain, noting that clear line‑of‑sight and high‑altitude gateways enable long‑range reception even from remote Alpine huts. Enthusiasm for experimenting with LoRa and related low‑bandwidth solutions like Meshtastic is mixed with concerns about limited data rates and potential underuse of hardware. Several contributors suggest alternative approaches such as point‑to‑point Wi‑Fi links or mesh networks, while others emphasize the suitability of LoRa for off‑grid telemetry and appreciate the novelty of deploying technology in isolated mountain settings.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50793627" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://kim-em.github.io/blog/2026-12-5-the-smooth-4d-poincar-conjecture-is-apparently-false/" target="_blank">The smooth 4D Poincaré conjecture is false</a>
+        </h2>
+        <span class="article-meta">
+          60 points • by goatley • 6 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The post announces that the smooth 4‑dimensional Poincaré conjecture is reportedly disproved by AI‑generated proofs. Two independent arguments are mentioned: one using “lasagna modules,” a framework developed by the author with Kevin Walker and Paul Wedrich that applies Khovanov–Rozansky link homology to construct invariants of 4‑manifolds and surfaces, and a second proof employing monopole techniques. The lasagna‑module approach appears in the papers <em>Invariants of 4‑manifolds from Khovanov–Rozansky link homology</em> and <em>Invariants of surfaces in smooth 4‑manifolds from link homology</em>. No formal Lean proof of this method exists yet, though a Lean implementation of the monopole route is claimed. The author provides a repository with a blueprint and initial Lean code (building on earlier work formalizing Khovanov homology in the #TauCeti project) and invites AI assistance and mathematician contributions to complete the formalization. An accompanying image illustrates two equivalent lasagna fillings of a 4‑manifold, labeling input balls with link homology classes.</p>
+          </div>
+          <a href="https://kim-em.github.io/blog/2026-12-5-the-smooth-4d-poincar-conjecture-is-apparently-false/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments focus on clarifying technical details of the OpenAI proof, noting that only one part has been formally verified in Lean and proposing community verification of the remaining portion. Participants discuss the historical meaning of “apparently,” question whether “lasagna modules” and “lasagna fillings” are established topological terminology, and inject humor with references to lasagna and exotic spheres in high dimensions. Overall, the tone is inquisitive and light‑hearted, with consensus on the need for further formal verification and no substantial disagreement on the factual points raised.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50794140" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://wasmdroid.dev/" target="_blank">Android 17 running in a browser tab on Linux compiled to WebAssembly (unkernel)</a>
+        </h2>
+        <span class="article-meta">
+          99 points • by lucamark • 14 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p><em>No summary available for this story.</em></p>
+          </div>
+          <a href="https://wasmdroid.dev/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments show strong enthusiasm for running Android (and early iOS) environments in a browser, emphasizing its value for software preservation and experimental development. Users note practical challenges such as download size, daily usage limits, GPU incompatibility, and significant battery drain, and they suggest alternative distribution methods like torrenting or shared links. There is interest in extending functionality to networked apps and device communication, while also expressing admiration for the rapid progress of the project and a desire for continued performance improvements.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50792971" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://predictabledesigns.com/hardware-design-rules-never-break/" target="_blank">Hardware design rules you should never break</a>
+        </h2>
+        <span class="article-meta">
+          392 points • by teleforce • 38 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <ul>
+<li>Keep all connectors on the same board edge to avoid ground‑plane voltage differences that act as unintended antennas; if opposite edges are required, reinforce grounding and filtering.  </li>
+<li>Enable the microcontroller watchdog and reset it only from the main loop, not from an interrupt, to recover from firmware hangs.  </li>
+<li>Provide dedicated test‑point copper pads for production probing and debugging, especially on power rails and communication buses.  </li>
+<li>Minimize quiescent current in battery‑powered designs; select low‑I_Q regulators (&lt;1 µA) and verify sleep‑current on prototype, accounting for parasitic draw.  </li>
+<li>Populate stitching vias across ground planes, particularly near edges, high‑speed routes, and RF sections, to reduce loop inductance and emissions.  </li>
+<li>Secure the debug port with read‑out protection (or fuse) after programming, choosing a level that still permits full erase for warranty repairs.  </li>
+<li>Validate snap‑fit designs in the actual production plastic (ABS/PC) or use screws; printed‑part tuning does not translate to molded parts.  </li>
+<li>Avoid star‑grounding on mixed‑signal boards; use a solid ground plane under fast signals and manage local analog/ power grounds separately.  </li>
+<li>Add ESD protection diodes or TVS devices at every external connector, using low‑capacitance parts for high‑speed lines.  </li>
+<li>Respect antenna keep‑out zones; any copper, vias, or metal beneath the antenna detunes it and can void certification.  </li>
+<li>Do not split or cut the ground plane beneath signal traces; maintain an uninterrupted copper return path.  </li>
+<li>Use pre‑certified wireless modules rather than bare chips for first‑time products to avoid costly FCC/CE testing.  </li>
+<li>Ensure each unit has a unique password; default shared passwords are illegal in several jurisdictions.  </li>
+<li>Limit the number of separate plastic parts to reduce tooling cost; combine features or use family molds when possible.  </li>
+<li>Provide a secure, signed, and recoverable firmware‑update mechanism with dual‑image fallback.  </li>
+<li>Include input protection (reverse‑polarity diode/MOSFET, over‑voltage TVS, fuse/PTC) to survive user errors.  </li>
+<li>Never leave MOSFET gates floating during reset; add pull‑up/pull‑down resistors appropriate to the device.  </li>
+<li>Charge Li‑ion/Li‑Po cells only with dedicated charger ICs and protection circuits; avoid resistor‑ or transistor‑only solutions.  </li>
+<li>Do not design a custom AC‑DC supply; use certified external adapters or pre‑certified modules to meet safety standards.</li>
+</ul>
+          </div>
+          <a href="https://predictabledesigns.com/hardware-design-rules-never-break/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments acknowledge the value of many of the listed safeguards—such as input and ESD protection, watchdog use, test points, and secure firmware updates—while criticizing the absolute “never” framing as overly rigid and sometimes inappropriate for hobbyist or low‑volume projects. Several contributors highlight trade‑offs like connector placement, custom power‑supply design, and component choices (e.g., LiFePO₄ vs. NMC batteries). Overall the consensus stresses practical flexibility, context‑aware decision‑making, and thorough testing over strict prohibitions.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50753954" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://github.com/nand2mario/z86_pc" target="_blank">Z86_PC – Full PC Platform and FPGA SoC for Z86</a>
+        </h2>
+        <span class="article-meta">
+          21 points • by bananaboy • 2 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>z86_pc is an FPGA‑based, Pentium‑Pro‑class PC‑compatible SoC built around the superscalar out‑of‑order IA‑32 z86 CPU. It targets Xilinx UltraScale+ platforms (ZCU104 XCZU7EV and Kria KV260 XCK26) with a unified RTL that differs only in CPU profile and board constraints. The design supports legacy operating systems (MS‑DOS 6.22/FreeDOS, Windows 3.11 + EMM386, Windows 95 OSR2, Windows 98 SE, Windows NT 4.0, and 32‑bit Linux) and includes Sound Blaster 16/OPL3 audio, IDE HDD, PS/2 keyboard‑mouse, and a hardware debugger.  </p>
+<p>Key components:<br>
+- <strong>z86‑run</strong>: single C binary that loads disk images, manages clock scaling (75‑150 MHz), IDE threading, and USB input; provides live clock sweep and status commands.<br>
+- <strong>z86‑dbg</strong>: lightweight (~470 LUTs, 1 BRAM36) always‑on hardware debugger with BUFGCE clock gating, register view, pipeline diagnostics, and breakpoint support.<br>
+- <strong>Firmware</strong>: open‑source Bochs BIOS (boot0.rom) and Tseng ET4000 VGA BIOS (boot1.rom).  </p>
+<p>Build flow includes Verilator + SDL2 simulation, Make‑based hardware bitstream generation, and a universal Buildroot‑derived SD‑card image (≈321 MiB) that auto‑selects the appropriate board. Verification uses self‑checking tests, lockstep co‑simulation against 86Box, and portable architectural snapshots.</p>
+          </div>
+          <a href="https://github.com/nand2mario/z86_pc" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comment provides a technical overview of running modern software on legacy 32‑bit GNU/Linux systems, recommending the use of Zig‑based compiler wrappers to obtain newer Clang support and outlining feasible applications such as MPEG video playback, lightweight browsers, and basic IRC clients on Pentium PRO hardware. It notes limitations of newer browsers requiring SSE2, suggests compiling GTK2‑based Pidgin, and mentions that emulation of classic consoles and some older games is possible, while more demanding titles may need additional graphics acceleration.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50723401" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://moultano.wordpress.com/2026/05/01/cutting-snowflakes-and-prime-factorization/" target="_blank">When your kids cut snowflakes this December, teach them prime factorization</a>
+        </h2>
+        <span class="article-meta">
+          48 points • by moultano • 8 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The article uses snowflake cutting to illustrate prime factorization. Each fold in half doubles the paper’s layers, so after n folds there are 2ⁿ layers; when the folded paper is cut and unfolded, each point consists of two layers, giving points = layers ÷ 2. To obtain a desired number of points p, one must first create 2p layers, then factor 2p into prime numbers. The sequence of folds corresponds to those prime factors: a factor 2 means a simple half‑fold, a factor 3 requires a triple‑fold, etc. Examples: 12 layers (for 6 points) factor as 2 × 2 × 3, needing two half‑folds and one triple‑fold; 10 layers (for 5 points) factor as 2 × 5, requiring a half‑fold and a five‑fold; 16 layers (for 8 points) factor as 2⁴, so four half‑folds suffice. The article notes that every integer has a unique prime factorization (Fundamental Theorem of Arithmetic) and that larger prime factors make the folding process harder. It also mentions exponent notation (e.g., 2⁴) for concise representation and references a Veritasium video on snowflake shapes.</p>
+          </div>
+          <a href="https://moultano.wordpress.com/2026/05/01/cutting-snowflakes-and-prime-factorization/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments reflect personal anecdotes about using visual math activities with children, mixed reactions to “fun” educational approaches, and a preference for allowing kids unstructured offline play. Several contributors express nostalgia for creative projects like paper snowflakes, while others criticize forced‑fun framing in curricula. There is consensus that genuine interest, rather than imposed enjoyment, leads to effective learning, and many emphasize balancing instruction with free time.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50724117" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://dashbit.co/blog/formally-verifying-erlang-elixir-programs-with-lean" target="_blank">Formally verifying Erlang/Elixir programs with embedded Lean proofs</a>
+        </h2>
+        <span class="article-meta">
+          81 points • by encyclopedism • 7 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Lynx is a Dashbit project that enables formal verification of Erlang/Elixir code by embedding it in the Lean proof assistant. Developers write “laws” in Erlang/Elixir, which Lynx automatically translates into a Lean model of the Erlang runtime (excluding ports and native records). Proofs written in Lean are checked by Lean’s kernel, guaranteeing that the laws hold for the actual program rather than a separate model. The system supports both sequential and concurrent features, modeling processes, message passing, links, and monitors; concurrency proofs must bound the number of steps or use “reaches” clauses to assert existence of a particular outcome. Common law patterns include totality, round‑trip, equivalence, idempotence, and algebraic properties. Lynx integrates with ExUnit, allowing laws to run as tests, and provides debugging, profiling, and multi‑kernel verification via environment variables (e.g., LYNX_DEBUG, LYNX_CACHE, LYNX_EXPORT). Current limitations include incomplete built‑in function coverage and inability to reason about external I/O or network interactions. The approach favors hand‑written Lean proofs—potentially assisted by AI coding agents—over SMT‑based verification.</p>
+          </div>
+          <a href="https://dashbit.co/blog/formally-verifying-erlang-elixir-programs-with-lean" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The discussion centers on concerns that current proof‑oriented code is overly verbose and unwieldy for routine tasks, prompting a desire for more concise abstractions via library functions or linear type systems. There is interest in languages whose type systems are integrated with proof assistants, valuing explicit, performance‑focused proofs while relying on automated tools to handle boilerplate. The Bend language is cited as intentionally verbose to achieve speed, with the view that generated proofs may become a background layer, reducing the need for direct human authoring.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50761432" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://github.com/FreeCAD/FreeCAD/releases/tag/26.3" target="_blank">FreeCAD 26.3 released, moving to three releases a year</a>
+        </h2>
+        <span class="article-meta">
+          224 points • by AlenaSato • 18 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>FreeCAD 26.3 introduces the first calendar‑based version in a three‑release‑per‑year schedule. Core improvements enable simultaneous editing of multiple documents with independent task and undo/redo stacks, background fine‑grained recomputes, and fuzzy‑matched autocompletion in the expression editor. A new Mass Properties command reports volume, mass, density, surface area, center of gravity and inertia, accounting for material assignments. Part Design adds parametric defeaturing, cosmetic threads, various pattern tools, start offsets for Pad/Pocket/Hole/Revolution/Groove, a Common operation for subtraction, and an attachment dialog for new sketches. Sketcher provides an experimental text tool, edge‑based dimensioning, reliable internal faces for overlapping geometry, and more stable constraints. Assembly gains snapshots, Rigid Group joints, link arrays, simulation video export, and free dragging of ungrounded components. CAM adds 3+2 indexed machining on tilted planes, a machine library/editor with machine‑based post‑processing, new planar/rotary surface operations, feeds‑and‑speeds helper, redesigned Job panel, and a dedicated simulator window. FEM now offers automatic hexahedral meshing via Gmsh refinements and defaults to the refactored CalculiX solver. BIM introduces an SQL‑like Report tool, a Covering tool, and Trimex for walls, pipes, and structures. TechDraw sees faster drawing, context‑aware menus, and a new screen mode. Add‑ons use the internal toponaming API and can update large add‑ons via git. The build targets OpenCASCADE 8 while maintaining compatibility with version 7, and includes hundreds of bug fixes across all workbenches.</p>
+          </div>
+          <a href="https://github.com/FreeCAD/FreeCAD/releases/tag/26.3" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments show a mixed view of FreeCAD. Beginners often find it adequate and enjoyable for simple projects, appreciating its open‑source nature and recent development speed. More experienced users criticize the constraint solver, UI complexity, and performance issues with large assemblies, describing it as cumbersome compared with commercial alternatives. Discussions also highlight community extensions, such as geometry‑cache forks, and suggest that frequent, smaller releases could improve testing and stability. Parallel interest in emerging AI‑driven CAD tools reflects both frustration with FreeCAD’s limitations and optimism for faster‑evolving alternatives.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50790663" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://vitalik.eth.limo/general/2026/12/07/what_ai_math_is_like_a_look_into_the_sub-n-log-n_multiplication_algorithm.html" target="_blank">What AI math is like: a look into the sub-n-log-n multiplication algorithm</a>
+        </h2>
+        <span class="article-meta">
+          104 points • by fbrusch • 15 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The article explains a newly discovered “sub‑n log n” integer‑multiplication algorithm and uses it to discuss the nature of AI‑generated mathematics. It starts from the classic FFT‑based multiplication (O(n log n^{1+ε})) that splits numbers into digits, applies a number‑theoretic transform, multiplies point‑wise, and reverses the transform. The improvement replaces the standard power‑of‑two FFT with one built from a product of distinct primes, arranging values in a k‑dimensional hyper‑rectangle and performing size‑p_i FFTs (via Rader’s algorithm) along each axis. Parallel execution of these FFTs is achieved by substituting simultaneous butterflies with k‑dimensional Walsh transforms. By introducing “shear” phases, “center” and “side” wires, and orthonormal directions over F₂, the construction reduces one step per (X,Y) pair, yielding N Walshes in O(N log N^{log_m l}) time, empirically ≈ O(N log N^{1‑2⁻¹⁸²}). The piece argues that AI assembles known algorithmic “Lego bricks” at far greater scale, producing highly complex, constant‑heavy results that are asymptotically superior but practically impractical, and predicts diminishing returns for further complexity in cryptographic attacks.</p>
+          </div>
+          <a href="https://vitalik.eth.limo/general/2026/12/07/what_ai_math_is_like_a_look_into_the_sub-n-log-n_multiplication_algorithm.html" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The response is largely positive, praising the article’s explanation of FFT‑based integer multiplication and agreeing with its predictions about AI accelerating progress toward optimal algorithms. The author affirms confidence in current cryptographic research while acknowledging that AI could reveal breakthroughs beyond human intuition. References to the author’s identity and expertise add credibility, though a note of caution mentions potential bias and AI’s limited ability to simplify concepts. Overall, the commentary supports the article’s conclusions and anticipates further developments driven by advanced AI tools.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50792109" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+    </div>
+
+    <div class="footer">
+      <p>This digest was generated automatically.</p>
+      
+    </div>
+  </div>
+</body>
+
+</html>
