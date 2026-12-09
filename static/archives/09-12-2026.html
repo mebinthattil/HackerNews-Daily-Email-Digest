@@ -1,0 +1,558 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HackerNews Digest</title>
+  <style>
+    /* HackerNews-inspired minimal digest email styles */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #f6f6ef; /* Classic HN background */
+  font-family: Verdana, Geneva, sans-serif; /* HN uses Verdana */
+  -webkit-font-smoothing: antialiased;
+  color: #000000;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.container {
+  max-width: 700px;
+  margin: 0 auto;
+  background-color: #f6f6ef;
+  padding: 10px;
+}
+
+.header {
+  background-color: #ff6600; /* Classic HN orange */
+  padding: 6px;
+  margin-bottom: 20px;
+}
+
+.header h1 {
+  margin: 0;
+  color: #000000;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 4px 8px;
+}
+
+.header .date {
+  margin: 0;
+  padding: 4px 8px;
+  color: #000000;
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.content-body {
+  background-color: #ffffff;
+  border: 1px solid #dddddd;
+  padding: 20px;
+}
+
+.article {
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.article:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.article-title {
+  margin: 0 0 4px 0;
+  font-size: 15px;
+  line-height: 1.3;
+  font-weight: normal;
+}
+
+.article-title a {
+  color: #000000;
+  text-decoration: none;
+}
+
+.article-title a:hover {
+  text-decoration: underline;
+}
+
+.article-meta {
+  font-size: 11px;
+  color: #828282; /* HN gray for metadata */
+  margin-bottom: 12px;
+  display: block;
+}
+
+.section {
+  margin-top: 12px;
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #828282;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 3px;
+}
+
+.summary-content {
+  font-size: 13px;
+  color: #000000;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+/* Summaries are rendered from markdown into sanitized HTML. Give the generated
+   block elements sensible spacing (no `white-space: pre-line` anymore). */
+.summary-content p {
+  margin: 0 0 10px 0;
+}
+
+.summary-content p:last-child {
+  margin-bottom: 0;
+}
+
+.summary-content ul,
+.summary-content ol {
+  margin: 0 0 10px 0;
+  padding-left: 22px;
+}
+
+.summary-content li {
+  margin-bottom: 4px;
+}
+
+.summary-content code {
+  background-color: #f0f0f0;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 12px;
+}
+
+.summary-content pre {
+  background-color: #f0f0f0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  border-radius: 3px;
+}
+
+.summary-content pre code {
+  background: none;
+  padding: 0;
+}
+
+.comments-box {
+  background-color: #f9f9f9;
+  border-left: 3px solid #ff6600;
+  padding: 10px 12px;
+  margin-top: 8px;
+}
+
+.comments-content {
+  font-size: 12px;
+  color: #333333;
+  line-height: 1.6;
+}
+
+.comments-content p {
+  margin: 0 0 8px 0;
+}
+
+.comments-content p:last-child {
+  margin-bottom: 0;
+}
+
+.read-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 11px;
+  color: #ff6600;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.read-link:hover {
+  text-decoration: underline;
+}
+
+.footer {
+  background-color: #f6f6ef;
+  padding: 16px 0;
+  text-align: center;
+  font-size: 11px;
+  color: #828282;
+  margin-top: 20px;
+}
+
+.footer p {
+  margin: 4px 0;
+}
+
+.footer a {
+  color: #000000;
+  text-decoration: underline;
+}
+
+.footer a:hover {
+  color: #ff6600;
+}
+
+/* Mobile responsive */
+@media only screen and (max-width: 600px) {
+  .container {
+    width: 100% !important;
+    padding: 5px;
+  }
+  
+  .content-body {
+    padding: 12px;
+  }
+  
+  .header {
+    padding: 4px;
+  }
+  
+  .header h1 {
+    font-size: 12px;
+    padding: 3px 6px;
+  }
+  
+  .article-title {
+    font-size: 14px;
+  }
+  
+  .summary-content {
+    font-size: 12px;
+  }
+  
+  .comments-content {
+    font-size: 11px;
+  }
+}
+
+/* Better rendering across email clients */
+table {
+  border-collapse: collapse;
+}
+
+a img {
+  border: none;
+}
+
+/* Ensure consistent box model */
+* {
+  box-sizing: border-box;
+}
+
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>HackerNews Digest</h1>
+      <p class="date">December 09, 2026</p>
+    </div>
+
+    <div class="content-body">
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://weightspacelabs.ai/theta/" target="_blank">Theta. The first foundation model of neural networks</a>
+        </h2>
+        <span class="article-meta">
+          185 points • by goatley • 31 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Theta is a conditional variational auto‑encoder that encodes neural‑network weights into 128‑dimensional token latents and decodes them back to full parameters. Using 50 k public models (vision, text, audio, multimodal, etc.), the mean of each model’s latents provides a compact fingerprint that can be visualized with t‑SNE and queried by nearest‑neighbor similarity across domains and families. Reconstruction experiments slice networks into 2 048‑token windows, encode and decode them without text conditioning, and evaluate the decoded models on their original test sets. Larger Theta variants (200 M, 1 B, 3 B) achieve higher top‑1 accuracies, and ten steps of latent refinement via Adam through the frozen decoder recover most of the performance loss; more steps yield diminishing returns. Optimizing directly in Theta’s latent space speeds training: a CIFAR‑10 CNN reaches 66 % accuracy in ~2.8× fewer steps than conventional Adam, and outperforms weight‑space programming with an LLM. Adding the VAE KL term smooths the latent manifold, making decoded networks more robust to noise and reducing optimization steps needed for vision and language tasks.</p>
+          </div>
+          <a href="https://weightspacelabs.ai/theta/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The discussion centers on a variational auto‑encoder that compresses and reconstructs neural‑network weights, with participants questioning the “foundation model” label and the claim that it could make traditional training obsolete. Many express curiosity about practical uses such as rapid generation of specialized models, latent‑space optimization, and potential for local deployment, while others highlight technical doubts regarding lossiness, handling of weight‑space symmetries, and the current lack of rigorous evaluation. Overall sentiment blends cautious interest in the concept’s possibilities with skepticism about its efficacy and readiness.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50823377" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="" target="_blank">Why are we taking AI executives seriously?</a>
+        </h2>
+        <span class="article-meta">
+          431 points • by blackcatsec • 96 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p><em>No summary available for this story.</em></p>
+          </div>
+          <a href="" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments show a mixed view of AI executives’ warnings, with many suspecting motives such as regulatory capture or marketing while others accept that they may genuinely perceive existential risk. Skepticism about corporate trustworthiness coexists with recognition that AI’s capabilities could pose serious societal challenges, prompting calls for government oversight. Historical parallels of industry‑led regulation are cited, and concerns are raised that regulations may favor large firms and hurt competition. Overall, respondents acknowledge both potential dangers and the complex, possibly self‑interested incentives behind the executives’ public statements.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50822944" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://github.com/google/anneal" target="_blank">Anneal – Formal verification for Rust programs in Lean 4</a>
+        </h2>
+        <span class="article-meta">
+          627 points • by droidjj • 46 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Anneal is a formal verifier for Rust programs built on the Lean 4 proof assistant. It targets unsafe Rust and developer‑defined correctness contracts by requiring three artifacts—program source, a formal specification, and a machine‑checked proof—and produces an auditable receipt indicating which properties are proved, assumed, or unverified. The system is alpha‑quality and not yet a definitive correctness oracle. Trust is derived from a minimal Trusted Computing Base (TCB): Lean’s small kernel checks proof terms, while untrusted tactics and libraries perform heavy lifting under strict isolation. Anneal captures Rust’s Mid‑level Intermediate Representation (MIR) with exact compiler flags, audits specification boundaries, orchestrates receipt integrity, and provides a mechanized MIR semantics lowered to Lean data types. Its semantics are validated through formal refinement against lean‑miri and MiniRust, differential testing with rustc and Miri, continuous mutation testing, red‑team exercises, and structural containment checks. Installation uses <code>cargo anneal</code> and a skill system for specification authoring, proof scaling, and boundary audits. The project is dual‑licensed (BSD‑2‑Clause, Apache‑2.0, MIT) with standard contribution and security policies.</p>
+          </div>
+          <a href="https://github.com/google/anneal" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments show overall interest and optimism about Anneal’s approach, noting its potential for improving Rust safety and catching subtle bugs, while praising the website’s design. Many participants request clearer documentation, toy examples, and comparisons to existing Rust verification tools such as Kani, Prusti, Verus, and Aeneus. Concerns recur about the distinction between memory‑safety and full program correctness, handling of unsafe code, the lack of an inline specification language, and whether formal verification adds value beyond testing or other languages like C. The tone is constructive, seeking clarification and concrete guidance.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50818064" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://www.daniellowengrub.com/blog/2026/11/29/vnp" target="_blank">Understanding the VP ≠ VNP Proof</a>
+        </h2>
+        <span class="article-meta">
+          36 points • by lowdanie • 4 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The post outlines a recent proof that VP ≠ VNP by linking arithmetic circuit complexity to a basic graph‑theoretic quantity. An arithmetic circuit over a field k computes a polynomial; its size L(f) is the minimal number of nodes. VP consists of polynomial families {fₙ} whose number of variables, degree, and circuit size grow polynomially in n, while VNP comprises families expressible as a sum over Boolean assignments of a VP family.  </p>
+<p>For any finite graph G and integer q, the “graph state sum” polynomial f_{G,q} is defined as<br>
+f_{G,q}(X)=∑<em>{ρ:E→{1,…,q}}∏</em>{v∈V}x_{v,ρ|<em>{E(v)}},<br>
+where X contains a variable for each vertex and each local edge‑coloring. The Balanced Cut Circuit Bound states that for connected G,<br>
+½√β(G)·log q&nbsp;–&nbsp;K_G&nbsp;≤&nbsp;log L(f</em>{G,q}),<br>
+with β(G) the minimum edge boundary size over all balanced cuts (|S| between |V|/3 and 2|V|/3).  </p>
+<p>Choosing Gₙ as the n×n grid graph, β(Gₙ) grows linearly with n, and the construction shows {f_{Gₙ,n}} lies in VNP (by encoding edge colors with O(log n) Boolean variables). The lower bound on L(f_{Gₙ,n}) therefore grows super‑polynomially, proving these polynomials are not in VP and establishing VP ≠ VNP.</p>
+          </div>
+          <a href="https://www.daniellowengrub.com/blog/2026/11/29/vnp" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments express cautious interest in the presented proof, noting its relative clarity while questioning why it does not directly resolve the classic P ≠ NP problem. Readers seek a clearer connection between the algebraic classes VP and VNP and their Boolean counterparts, suggesting that a restricted equivalence might bridge the gap. Additionally, there is mild criticism that the source material defines VP and VNP mathematically without explaining the meaning of the abbreviations, indicating a desire for more contextual clarification.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50774622" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://betterstack.com/blog/hetzner-locks-our-servers/" target="_blank">Hetzner threatened to lock out BetterStack</a>
+        </h2>
+        <span class="article-meta">
+          115 points • by Liriel • 19 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Better Stack began in 2021 as a small monitoring service (later expanded to full‑stack observability) and migrated from AWS credits to Hetzner for cost savings, eventually operating thousands of Hetzner Cloud, bare‑metal, and Dell servers with seven‑figure annual spend. Over time, frequent “fault report cloud node” emails and occasional “Cloud Leaf fault” incidents revealed systemic reliability limits, while Hetzner’s support model—self‑serve with limited weekend phone availability—proved insufficient for production workloads. In February 2026 Hetzner locked several servers, citing alleged network scans, and a network‑department decision to power down servers on a Friday evening triggered a critical outage, prompting Better Stack to abandon Hetzner.</p>
+<p>Since then Better Stack built its own cloud platform on enterprise Dell hardware in Tier 3 data centres, offering:
+- redundant power, NICs, fans, hot‑swappable drives, optional ECC RAM;
+- free Kubernetes control plane and managed databases from day 1;
+- transparent anti‑abuse policies, SLA‑backed phone/Slack support;
+- price‑to‑performance aimed to be lower than Hetzner, especially in US regions.</p>
+<p>The company positions the new service for production use, while suggesting Hetzner for low‑risk hobby workloads, noting its lack of fire‑suppression systems, non‑redundant server components, and limited US capacity. Migration away from Hetzner is ongoing.</p>
+          </div>
+          <a href="https://betterstack.com/blog/hetzner-locks-our-servers/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments express skepticism about BetterStack’s abuse‑response practices and marketing tone, arguing that the service should more proactively address and communicate abuse reports. They contrast this with experiences of Hetzner, noting both its low‑cost model and limited personalized support, while acknowledging its generally reliable infrastructure and effective incident handling. Several remarks emphasize that dedicated‑server users must handle monitoring themselves and that trade‑offs between price and support are expected across providers. Overall sentiment is cautious, highlighting responsibility and realistic expectations.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50823972" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://www.kodak.com/en/company/press-release/kodak-revives-microfilm-for-long-term-records-preservation/" target="_blank">Kodak Revives Microfilm for Long-Term Records Preservation</a>
+        </h2>
+        <span class="article-meta">
+          372 points • by datruck • 40 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Kodak announced a return to microfilm manufacturing, targeting organizations that employ hybrid analog‑digital record‑keeping to protect archives from cyber threats and data loss. The full product line, to launch globally in 2027 via UK‑based partner Genus, includes camera‑negative, duplicating, direct‑duplicating, and document‑archiving films. Kodak leverages its century‑long film expertise and a gelatin‑silver emulsion on an ESTAR® polyester base, rated for 500‑year archival stability when stored to standard conditions. The move expands Kodak’s industrial manufacturing portfolio amid tightened supply after the last major competitor exited in 2025. The company emphasizes microfilm’s permanence, immunity to software obsolescence, and lack of power requirements, positioning it as a complement to digital systems for long‑term preservation. Eight specific film formats are listed, ranging from 16 mm to 35 mm widths and lengths up to 900 ft.</p>
+          </div>
+          <a href="https://www.kodak.com/en/company/press-release/kodak-revives-microfilm-for-long-term-records-preservation/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The discussion centers on the challenges and nostalgia of microfilm as a long‑term archival medium. Many note the scarcity of functional readers and the difficulty of accessing legacy reels, while expressing a desire for renewed production of reliable equipment. Comparisons to digital storage highlight concerns about ongoing maintenance, data loss, and the need for active oversight, contrasted with microfilm’s passive durability. Participants also mention alternative preservation technologies, such as glass‑based storage and specialized film services, reflecting mixed optimism for future solutions but overall recognition of microfilm’s continued relevance.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50818663" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/" target="_blank">Nano Banana 3</a>
+        </h2>
+        <span class="article-meta">
+          1233 points • by ollin • 107 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Nano Banana 3 is an AI model designed specifically for creative professionals, offering spatial intelligence, native layering, and fine-grained brand control to support workflows in architecture, fashion, game design, typography, and related fields. The model is being integrated into existing design platforms—including Adobe, Figma Weave, Comfy, and Unreal Engine—to allow users to incorporate its capabilities without leaving their native environments. Development was guided by feedback from creators and designers, and the project includes collaborations with notable practitioners such as Zaha Hadid Architects and fashion designer Temi Coker, who are testing the model in real‑world projects. These partnerships aim to demonstrate practical applications and generate case studies for future releases. The rollout focuses on embedding Nano Banana 3 directly into tools where creative work is produced, facilitating more flexible and precise generation of visual content across multiple creative disciplines.</p>
+          </div>
+          <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments highlight that Nano Banana 3 generally outperforms 2.1 in head‑to‑head votes, offering faster latency, higher resolution, and transparent backgrounds while pricing stays comparable to 2.1 and cheaper than Pro. Users note improved diagram generation and integration with design tools, yet recurring quirks, confusing size specifications, and occasional hallucinations limit reliability for precise tasks. Overall sentiment is mixed: enthusiasm for workflow acceleration and new capabilities is balanced by concerns about quality limits, job impact, and artistic homogeneity.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50810966" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://fragcoord.xyz/t/tf1bv2g5" target="_blank">The 10 Levels of Shader Math</a>
+        </h2>
+        <span class="article-meta">
+          260 points • by azhenley • 24 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The supplied material consists solely of a heading reading “FragCoord.xyz.” No accompanying text, description, data, or technical details are provided. Consequently, the content conveys only the name of a site or project—“FragCoord.xyz”—without any further information about its purpose, scope, technology, or related concepts. No additional context, specifications, or substantive material can be summarized.</p>
+          </div>
+          <a href="https://fragcoord.xyz/t/tf1bv2g5" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments express overall enthusiasm for shader learning resources, praising tutorials, examples, and platforms that make shader concepts accessible. Readers appreciate clear explanations of fragment‑shader fundamentals such as line drawing and coordinate handling, while also noting persistent confusion around functions like dFdx/fwidth and basic variables. There is a recurring concern that AI‑generated shaders might diminish hands‑on understanding, though some see AI tools as potentially helpful for code comprehension. The discussion balances appreciation for existing educational material with a desire for deeper, clearer instruction.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50780575" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://newrepublic.com/article/218036/telephone-changed-world" target="_blank">How the Telephone Changed the World</a>
+        </h2>
+        <span class="article-meta">
+          14 points • by samclemens • 2 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The article recounts the early expectations and actual impact of the telephone. Inventors and the public initially envisioned the device as a broadcast medium, assuming that its ability to transmit sound could replace concerts, church sermons, and lectures by wiring venues directly to homes. Poor audio fidelity and the cumbersome equipment made such uses impractical, while the simplicity of two‑way voice communication proved far more valuable. Historical anecdotes illustrate how entrepreneurs exploited the network: a Hartford drugstore owner installed multiple lines to attract customers, farmers strung barbed wire for party‑line service, and patent bribes were common. Ultimately, the Bell System, under AT&amp;T, consolidated these disparate operations into a nationwide monopoly. An accompanying image depicts a row of pay phones, underscoring the telephone’s public accessibility.</p>
+          </div>
+          <a href="https://newrepublic.com/article/218036/telephone-changed-world" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The commentary emphasizes that the development of telephone communication was a pivotal factor in making skyscrapers viable, arguing that reliable vertical communication is essential for the practical operation of very tall buildings. It suggests that without the ability to coordinate and transmit information across many floors, such structures would have been impractical, positioning the telephone as a foundational technology for modern high‑rise architecture.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50814786" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end" target="_blank">On Donald Knuth’s lecture “Claude and The Art of Computer Programming”</a>
+        </h2>
+        <span class="article-meta">
+          1013 points • by encyclopedism • 59 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p><em>No summary available for this story.</em></p>
+          </div>
+          <a href="https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments show a largely respectful tone toward Donald Knuth, recalling personal encounters, his influence on programming education, and admiration for his work. Many note the shift toward AI‑driven coding, expressing both curiosity about formal‑specification tools and concern over reliance on large language models, error‑report overload, and control of AI outputs. Several remarks criticize the article’s sensational title and lack of substantive content, request the lecture video, and reflect nostalgia for earlier programming eras while debating whether AI signals an end, transformation, or continuation of the field.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50809071" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+    </div>
+
+    <div class="footer">
+      <p>This digest was generated automatically.</p>
+      
+    </div>
+  </div>
+</body>
+
+</html>
