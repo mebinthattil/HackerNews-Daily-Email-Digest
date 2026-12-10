@@ -1,0 +1,557 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HackerNews Digest</title>
+  <style>
+    /* HackerNews-inspired minimal digest email styles */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #f6f6ef; /* Classic HN background */
+  font-family: Verdana, Geneva, sans-serif; /* HN uses Verdana */
+  -webkit-font-smoothing: antialiased;
+  color: #000000;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.container {
+  max-width: 700px;
+  margin: 0 auto;
+  background-color: #f6f6ef;
+  padding: 10px;
+}
+
+.header {
+  background-color: #ff6600; /* Classic HN orange */
+  padding: 6px;
+  margin-bottom: 20px;
+}
+
+.header h1 {
+  margin: 0;
+  color: #000000;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 4px 8px;
+}
+
+.header .date {
+  margin: 0;
+  padding: 4px 8px;
+  color: #000000;
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.content-body {
+  background-color: #ffffff;
+  border: 1px solid #dddddd;
+  padding: 20px;
+}
+
+.article {
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.article:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.article-title {
+  margin: 0 0 4px 0;
+  font-size: 15px;
+  line-height: 1.3;
+  font-weight: normal;
+}
+
+.article-title a {
+  color: #000000;
+  text-decoration: none;
+}
+
+.article-title a:hover {
+  text-decoration: underline;
+}
+
+.article-meta {
+  font-size: 11px;
+  color: #828282; /* HN gray for metadata */
+  margin-bottom: 12px;
+  display: block;
+}
+
+.section {
+  margin-top: 12px;
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #828282;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 3px;
+}
+
+.summary-content {
+  font-size: 13px;
+  color: #000000;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+/* Summaries are rendered from markdown into sanitized HTML. Give the generated
+   block elements sensible spacing (no `white-space: pre-line` anymore). */
+.summary-content p {
+  margin: 0 0 10px 0;
+}
+
+.summary-content p:last-child {
+  margin-bottom: 0;
+}
+
+.summary-content ul,
+.summary-content ol {
+  margin: 0 0 10px 0;
+  padding-left: 22px;
+}
+
+.summary-content li {
+  margin-bottom: 4px;
+}
+
+.summary-content code {
+  background-color: #f0f0f0;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 12px;
+}
+
+.summary-content pre {
+  background-color: #f0f0f0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  border-radius: 3px;
+}
+
+.summary-content pre code {
+  background: none;
+  padding: 0;
+}
+
+.comments-box {
+  background-color: #f9f9f9;
+  border-left: 3px solid #ff6600;
+  padding: 10px 12px;
+  margin-top: 8px;
+}
+
+.comments-content {
+  font-size: 12px;
+  color: #333333;
+  line-height: 1.6;
+}
+
+.comments-content p {
+  margin: 0 0 8px 0;
+}
+
+.comments-content p:last-child {
+  margin-bottom: 0;
+}
+
+.read-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 11px;
+  color: #ff6600;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.read-link:hover {
+  text-decoration: underline;
+}
+
+.footer {
+  background-color: #f6f6ef;
+  padding: 16px 0;
+  text-align: center;
+  font-size: 11px;
+  color: #828282;
+  margin-top: 20px;
+}
+
+.footer p {
+  margin: 4px 0;
+}
+
+.footer a {
+  color: #000000;
+  text-decoration: underline;
+}
+
+.footer a:hover {
+  color: #ff6600;
+}
+
+/* Mobile responsive */
+@media only screen and (max-width: 600px) {
+  .container {
+    width: 100% !important;
+    padding: 5px;
+  }
+  
+  .content-body {
+    padding: 12px;
+  }
+  
+  .header {
+    padding: 4px;
+  }
+  
+  .header h1 {
+    font-size: 12px;
+    padding: 3px 6px;
+  }
+  
+  .article-title {
+    font-size: 14px;
+  }
+  
+  .summary-content {
+    font-size: 12px;
+  }
+  
+  .comments-content {
+    font-size: 11px;
+  }
+}
+
+/* Better rendering across email clients */
+table {
+  border-collapse: collapse;
+}
+
+a img {
+  border: none;
+}
+
+/* Ensure consistent box model */
+* {
+  box-sizing: border-box;
+}
+
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>HackerNews Digest</h1>
+      <p class="date">December 10, 2026</p>
+    </div>
+
+    <div class="content-body">
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/" target="_blank">Gemini Transcribe 1</a>
+        </h2>
+        <span class="article-meta">
+          153 points • by acossta • 21 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Gemini Transcribe Live 1 and Gemini Transcribe 1 are the first Gemini audio models using a new naming scheme. Both support up to 1,000 custom terms to boost domain‑specific recognition.</p>
+<ul>
+<li><strong>Gemini Transcribe Live 1</strong> – optimized for real‑time streaming (8 kHz telephony), short noisy utterances, and alphanumeric strings; targets cascaded voice agents and live phone calls.  </li>
+<li><strong>Gemini Transcribe 1</strong> – batch transcription for files up to 8 hours, providing word‑level timestamps and handling up to eight speakers in recordings under 15 minutes.</li>
+</ul>
+<p>Accuracy improvements over Gemini 3.5 models are shown on external benchmarks:<br>
+<em> Voice Arena streaming – Live 1 ranks #1 for word error rate (WER) and entity accuracy, #3 for pre‑recorded audio.<br>
+</em> Artificial Analysis – Live 1 achieves 2.6 % streaming WER (overall #3); Transcribe 1 reaches 2.2 % non‑streaming WER, down from 2.6 %.  </p>
+<p>Both models demonstrate enhanced noise robustness and accent handling.</p>
+          </div>
+          <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments emphasize cost concerns, noting Google’s Gemini Transcribe pricing is substantially higher than self‑hosted alternatives such as Parakeet or Cohere 2, which are viewed as more economical for large‑scale or long‑term use. Performance is praised for speed and accuracy on certain calls, yet latency issues and slower responses on the API are reported. Users cite documentation gaps, confusing naming conventions, limited support for live diarization, and challenges with tonal languages. Overall sentiment is cautious, weighing Gemini’s potential benefits against higher expense and usability obstacles.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50841026" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://www.berkeleyside.org/2026/12/07/private-equity-veterinarian-pet-care" target="_blank">Private equity is making pet care worse, vets and owners say</a>
+        </h2>
+        <span class="article-meta">
+          38 points • by anigbrowl • 7 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The article details how private‑equity ownership is affecting veterinary care in Berkeley. After his dachshund Pluto died at Berkeley Dog &amp; Cat Hospital, owner Francis Wong blamed systemic issues tied to the clinic’s acquisition by PetVet Care Centers, a KKR‑backed firm, and refused a refund conditioned on a nondisclosure agreement. The piece notes that corporate ownership of veterinary practices rose from 9 % in 2015 to an estimated 25 % in 2025, with over 75 % of specialty emergency clinics now owned by investors. Local clinics mentioned include Campus Veterinary Clinic (AmeriVet/A EA Investors), University Vet Hospital (VetCor/Harvest Partners), and PETS Referral Center (United Veterinary Care/Nordic Capital). Owners and former staff report higher prices, staff turnover, and a shift toward profit‑driven billing. Independent veterinarians have launched Shattuck Animal Care Clinic to preserve a “family feel.” Wong created the “Private Equity Vet” site mapping corporate‑owned clinics and a companion “Independent Vet” site to help pet owners locate non‑corporate practices. The FTC and legislative proposals are cited as potential checks on further consolidation.</p>
+          </div>
+          <a href="https://www.berkeleyside.org/2026/12/07/private-equity-veterinarian-pet-care" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments express strong disapproval of private‑equity ownership of veterinary practices, describing it as unsettling and detrimental to service quality. Contributors note that heavy regulation limits new entrants, allowing firms to consolidate the market and reduce competition, which they believe hampers innovation and worsens the client experience. Economic motives are acknowledged, but the prevailing view is that profit‑driven ownership prioritizes short‑term gains over animal care, prompting calls for legislative action to curb such acquisitions.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50842022" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://maccus.fr/en/theta-danish-social-network/" target="_blank">Danish nonprofit Facebook alternative passed its two-year user goal in two days</a>
+        </h2>
+        <span class="article-meta">
+          691 points • by qznc • 71 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Theta, a Danish nonprofit social network built by the cooperative Os &amp; Data as a Facebook alternative, launched its open beta on 6‑7 December 2026. Within two days the platform reported 86 000 accounts (Ritzau) and 98 000 accounts (AFP), roughly double its 2028 target of 50 000 users and 500 volunteer group admins. Funded by eight Danish foundations (including TrygFonden, Bikubenfonden, and CAISA) with a 25 million DKK (≈ 3.3 M EUR) budget for the first two years, Theta offers iOS, Android, and web apps, stores data in Denmark, and initially runs without advertising or data harvesting. Users must verify identity via MitID or video call; open groups are readable without verification. The service focuses on groups—48 000 Danish groups and 100 000 volunteer admins were mapped—and has attracted 40 civil‑society groups and nine media partners. A fake profile created with a non‑owner’s MitID prompted plans for optional name verification. Counts reflect created accounts only; active‑user data and migration tools for existing Facebook groups remain undeveloped. Theta’s official launch is scheduled for 11 December 2026.</p>
+          </div>
+          <a href="https://maccus.fr/en/theta-danish-social-network/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The discussion centers on Theta’s emphasis on verified, locally‑focused groups as a potential replacement for Facebook in Denmark and similar markets. Participants note the appeal of mandatory identity checks, nonprofit funding, and cooperative governance, while also raising doubts about long‑term financial sustainability, reliance on donations, and the difficulty of retaining users once network effects favor larger platforms. Concerns recur about data residency, limited accessibility outside Denmark, and the challenges of migrating existing community groups. Overall sentiment is cautiously optimistic but tempered by skepticism regarding scalability and durability.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50836606" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://github.com/QwenLM/Qwen-SVG" target="_blank">Qwen-SVG</a>
+        </h2>
+        <span class="article-meta">
+          448 points • by theanonymousone • 40 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Qwen‑SVG is a multimodal generation model that encodes visual, linguistic, and auditory content as a single SVG‑based code file. For vision, CodeImage builds objects from </p>
+          </div>
+          <a href="https://github.com/QwenLM/Qwen-SVG" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The discussion is largely enthusiastic about Qwen‑SVG’s ability to generate editable vector graphics and its potential for CAD, code‑driven design, and multimodal applications, with many noting its promising results compared to diffusion models. At the same time, commenters raise concerns about unclear release details, model size, documentation gaps, and whether SVG is the optimal intermediate format, while also pointing out copyright‑related imagery and questioning efficiency versus existing SVG generators. Overall, the consensus sees the approach as a noteworthy advance but acknowledges substantial technical and practical limitations that remain to be addressed.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50837516" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/" target="_blank">AlphaFold Kinome: Mapping the internal wiring of the cell</a>
+        </h2>
+        <span class="article-meta">
+          190 points • by acossta • 9 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The AlphaFold Kinome project presents a comprehensive computational mapping of human protein kinase–substrate interaction networks. Using AlphaFold predictions integrated with mass‑spectrometry data, the authors generated structural models for the entire kinome and evaluated interaction confidence via a site‑trust scoring system. Accuracy metrics show that higher trust scores markedly improve performance: the mean true kinase rank (MTKR) drops from ~50 to 5, while top‑10 accuracy (Acc@10) rises from 20 % to 80 % as trust increases from very low to very high. The resulting interaction maps are organized into six functional subnetworks covering stress response, nutrient sensing, mitotic entry, and related biological processes. The work was conducted by a multidisciplinary team at the Francis Crick Institute, DeepMind, and partner institutions, with experimental support from the institute’s proteomics platform and data hosting by EMBL‑EBI resources.</p>
+          </div>
+          <a href="https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments express strong support for DeepMind’s work, particularly the release of extensive phosphoproteome maps and AlphaFold‑derived protein structures, viewing them as valuable tools for narrowing research targets despite concerns about accuracy when applied directly. There is notable skepticism toward competing AI labs and commercial figures, with some describing their approaches as worrisome. Overall, the discussion highlights enthusiasm for the dataset’s potential in biology and neuroscience, while emphasizing the need for experimental validation and cautious interpretation.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50838361" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://hyperknot.com/blog/github-sponsors-fee-bug/" target="_blank">GitHub Sponsors took a $1k fee on a $1k donation</a>
+        </h2>
+        <span class="article-meta">
+          2503 points • by hyperknot • 147 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>OpenFreeMap, an open‑source mapping service with ≈219 M monthly unique visitors and ~2 PB of data served, uses GitHub Sponsors for donations. After two years of operation, the project’s owner discovered that all one‑time sponsorships were incorrectly processed: for organization donors GitHub applied a 6 % fee, paid the fee amount (~$60 on a $1 000 donation) to the project, and recorded the full $1 000 as “fees”. For personal donors the sponsorship amount was shown as $0, with the entire contribution listed as a fee (e.g., $200 fee, $0 amount). Exported transaction data confirmed that GitHub retained roughly $5.4 k in fees for OpenFreeMap, with none of the principal amounts reaching the project. The issue appears to have started with the first one‑time sponsorship in September 2024 and may affect other repositories. Monthly sponsorships continue to be paid correctly; the author asks other developers to audit their Sponsor Activity feeds and urges GitHub to investigate.</p>
+          </div>
+          <a href="https://hyperknot.com/blog/github-sponsors-fee-bug/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments express strong criticism of the discovered sponsorship‑payment bug, emphasizing that many contributors view the loss of funds as unacceptable and potentially fraudulent. Contributors repeatedly call for immediate remediation, transparent accounting, and restitution for affected projects, while also questioning GitHub’s internal testing and financial oversight. Several participants suggest legal or class‑action routes, propose alternative donation platforms, and note the broader implications for trust in Microsoft‑owned services. Overall, the discussion reflects widespread distrust, demand for accountability, and concern over the impact on open‑source funding.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50837118" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://blog.cloudflare.com/1111-withdrawal-from-belgium/" target="_blank">Cloudflare&#39;s forced withdrawal of 1.1.1.1 from Belgium</a>
+        </h2>
+        <span class="article-meta">
+          852 points • by janee • 111 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>On 2 January 2027 Cloudflare will cease answering DNS queries from IP addresses geolocated to Belgium on its public resolver 1.1.1.1. This follows a French‑speaking Commercial Court of Brussels order, requested by rightsholders DAZN and The 12th Player, requiring Cloudflare, Google and Cisco to block alleged infringing sites via their public DNS services, with penalties of €100 000 per day for non‑compliance. Cloudflare judges the technical changes needed to implement such blocks as unworkable; instead it opts to withdraw the resolver from Belgium while it appeals the order.</p>
+<p>The shutdown will return DNS errors for Belgian users, causing websites and applications to fail to load. The resolver is widely used across residential ISPs, government, hospitals, universities, banks and EU institutions, and some devices (routers, IoT, embedded systems) have the address hard‑coded, making migration difficult. Users can verify usage via one.one.one.one/help and should switch to an alternative DNS resolver, except for those using Cloudflare Zero Trust or WARP, which remain unaffected. Cloudflare has notified Belgian authorities and urges policymakers to reconsider DNS‑based content blocking.</p>
+          </div>
+          <a href="https://blog.cloudflare.com/1111-withdrawal-from-belgium/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments largely condemn the Belgian court order that forces Cloudflare’s 1.1.1.1 resolver to block domain queries, viewing it as an overreach that threatens net neutrality, fragments the internet, and sets a precedent for broader censorship. Many argue the technical justification is weak, cite alternative DNS services or VPNs, and express broader frustration with long‑duration copyright laws and sports‑streaming enforcement. While a few note the need for copyright reform, the dominant tone is critical of governmental interference and supportive of Cloudflare’s decision to withdraw.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50836021" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://blog.adafruit.com/2026/12/07/raspberry-pi-5-finally-sees-suspend-to-ram-support/" target="_blank">Raspberry Pi 5 sees suspend to RAM support</a>
+        </h2>
+        <span class="article-meta">
+          175 points • by ishikawa • 16 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p><em>No summary available for this story.</em></p>
+          </div>
+          <a href="https://blog.adafruit.com/2026/12/07/raspberry-pi-5-finally-sees-suspend-to-ram-support/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The reaction is mixed, combining enthusiasm for the new suspend‑to‑RAM capability with reservations about its practicality. Commenters note the feature’s potential value for portable projects and wish for broader support on other Raspberry Pi models and open‑source firmware. Repeated concerns focus on the relatively high sleep‑power draw, the absence of wake‑on‑LAN or USB wake, and limited usefulness without additional power‑saving mechanisms. Comparisons to other devices highlight a perceived gap between Raspberry Pi’s progress and existing solutions on PCs and embedded chips. Overall sentiment acknowledges the advance but questions its immediate utility.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50798046" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://www.latimes.com/business/lazarus/la-fi-lazarus-drug-names-20190719-story.html" target="_blank">Wonder where generic drug names come from? Two women in Chicago, that&#39;s where</a>
+        </h2>
+        <span class="article-meta">
+          144 points • by mooreds • 20 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Generic drug names in the United States are created by the United States Adopted Names (USAN) program, a quasi‑public unit of the American Medical Association.  The program is run by two staff members, Stephanie Shubat and Gail Karet, who evaluate roughly 200 new drug applications annually and forward recommendations to a five‑person USAN Council that meets twice a year, primarily via email.</p>
+<p>Names are built from standardized “stems” that indicate pharmacologic or chemical class (e.g., ‑azepam for benzodiazepines, ‑cort for cortisone derivatives).  A unique, pronounceable prefix is added, avoiding similarity to the brand name, offensive meanings, and the letters W, K, H, J, Y, which can cause confusion for non‑English speakers.  The process rejects proposals that echo brand names (e.g., celecoxib for Celebrex) to prevent market confusion after patent expiration.</p>
+<p>Because the pool of stems is finite, USAN faces a shortage of viable generic names, prompting creative sourcing such as license‑plate or pet‑name ideas.  The resulting generic names—rivaroxaban, adalimumab, empagliflozin, dulaglutide, palbociclib—are the “parentheses” names seen on prescriptions.</p>
+          </div>
+          <a href="https://www.latimes.com/business/lazarus/la-fi-lazarus-drug-names-20190719-story.html" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments highlight that drug naming follows systematic conventions—prefix stems reflect active ingredients, suffixes indicate molecular class, and guidelines aim to avoid brand‑name confusion, offensive meanings, and hard‑to‑pronounce letters. Many find the process intriguing and appreciate the logical structure, while others criticize the perceived randomness, the absence of classical Greek or Latin roots, and the often unattractive or poorly marketed brand names, especially for recent vaccines. Humor and cultural references appear throughout, and concerns about name squatting and marketing effectiveness are also noted.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50821619" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="" target="_blank">Does YC still accept non-AI startups since most of the hype is all about AI?</a>
+        </h2>
+        <span class="article-meta">
+          77 points • by ilyaster • 17 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p><em>No summary available for this story.</em></p>
+          </div>
+          <a href="" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments acknowledge that AI is becoming a universal component of startups, with most YC batches featuring AI‑enhanced products or workflows, yet a minority of companies still present themselves without explicit AI focus. Observers note YC’s emphasis on growth potential over technology type, while also recognizing investor hype and FOMO around AI. Advice stresses avoiding the “non‑AI” label, as AI use is likely inevitable across development, marketing, and operations. Humor and sarcasm appear regarding AI’s trendiness and the challenge of competing without it.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50840177" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+    </div>
+
+    <div class="footer">
+      <p>This digest was generated automatically.</p>
+      
+    </div>
+  </div>
+</body>
+
+</html>
