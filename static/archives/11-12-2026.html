@@ -1,0 +1,569 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HackerNews Digest</title>
+  <style>
+    /* HackerNews-inspired minimal digest email styles */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #f6f6ef; /* Classic HN background */
+  font-family: Verdana, Geneva, sans-serif; /* HN uses Verdana */
+  -webkit-font-smoothing: antialiased;
+  color: #000000;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.container {
+  max-width: 700px;
+  margin: 0 auto;
+  background-color: #f6f6ef;
+  padding: 10px;
+}
+
+.header {
+  background-color: #ff6600; /* Classic HN orange */
+  padding: 6px;
+  margin-bottom: 20px;
+}
+
+.header h1 {
+  margin: 0;
+  color: #000000;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 4px 8px;
+}
+
+.header .date {
+  margin: 0;
+  padding: 4px 8px;
+  color: #000000;
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.content-body {
+  background-color: #ffffff;
+  border: 1px solid #dddddd;
+  padding: 20px;
+}
+
+.article {
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.article:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.article-title {
+  margin: 0 0 4px 0;
+  font-size: 15px;
+  line-height: 1.3;
+  font-weight: normal;
+}
+
+.article-title a {
+  color: #000000;
+  text-decoration: none;
+}
+
+.article-title a:hover {
+  text-decoration: underline;
+}
+
+.article-meta {
+  font-size: 11px;
+  color: #828282; /* HN gray for metadata */
+  margin-bottom: 12px;
+  display: block;
+}
+
+.section {
+  margin-top: 12px;
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #828282;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 3px;
+}
+
+.summary-content {
+  font-size: 13px;
+  color: #000000;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+/* Summaries are rendered from markdown into sanitized HTML. Give the generated
+   block elements sensible spacing (no `white-space: pre-line` anymore). */
+.summary-content p {
+  margin: 0 0 10px 0;
+}
+
+.summary-content p:last-child {
+  margin-bottom: 0;
+}
+
+.summary-content ul,
+.summary-content ol {
+  margin: 0 0 10px 0;
+  padding-left: 22px;
+}
+
+.summary-content li {
+  margin-bottom: 4px;
+}
+
+.summary-content code {
+  background-color: #f0f0f0;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 12px;
+}
+
+.summary-content pre {
+  background-color: #f0f0f0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  border-radius: 3px;
+}
+
+.summary-content pre code {
+  background: none;
+  padding: 0;
+}
+
+.comments-box {
+  background-color: #f9f9f9;
+  border-left: 3px solid #ff6600;
+  padding: 10px 12px;
+  margin-top: 8px;
+}
+
+.comments-content {
+  font-size: 12px;
+  color: #333333;
+  line-height: 1.6;
+}
+
+.comments-content p {
+  margin: 0 0 8px 0;
+}
+
+.comments-content p:last-child {
+  margin-bottom: 0;
+}
+
+.read-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 11px;
+  color: #ff6600;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.read-link:hover {
+  text-decoration: underline;
+}
+
+.footer {
+  background-color: #f6f6ef;
+  padding: 16px 0;
+  text-align: center;
+  font-size: 11px;
+  color: #828282;
+  margin-top: 20px;
+}
+
+.footer p {
+  margin: 4px 0;
+}
+
+.footer a {
+  color: #000000;
+  text-decoration: underline;
+}
+
+.footer a:hover {
+  color: #ff6600;
+}
+
+/* Mobile responsive */
+@media only screen and (max-width: 600px) {
+  .container {
+    width: 100% !important;
+    padding: 5px;
+  }
+  
+  .content-body {
+    padding: 12px;
+  }
+  
+  .header {
+    padding: 4px;
+  }
+  
+  .header h1 {
+    font-size: 12px;
+    padding: 3px 6px;
+  }
+  
+  .article-title {
+    font-size: 14px;
+  }
+  
+  .summary-content {
+    font-size: 12px;
+  }
+  
+  .comments-content {
+    font-size: 11px;
+  }
+}
+
+/* Better rendering across email clients */
+table {
+  border-collapse: collapse;
+}
+
+a img {
+  border: none;
+}
+
+/* Ensure consistent box model */
+* {
+  box-sizing: border-box;
+}
+
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>HackerNews Digest</h1>
+      <p class="date">December 11, 2026</p>
+    </div>
+
+    <div class="content-body">
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank">GPT-6.3 Astra</a>
+        </h2>
+        <span class="article-meta">
+          390 points • by sfkgtbor • 61 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>GPT‑6.3 Astra, OpenAI’s latest flagship model, delivers higher accuracy and lower cost than competing models (Gemini 4 Neon, Claude Fable 5.2) on Terminal‑Bench 4.1 and medium‑effort benchmarks. Key technical advances include:</p>
+<ul>
+<li>Direct audio and video tokenization, enabling tone, background‑sound, and motion analysis; video compression via frame‑token encoding reduces processing cost. Demonstrated 3‑D ball‑trajectory reconstruction from a single‑camera tennis rally.</li>
+<li>Software/hardware engineering improvements: 89.6 % Vals AICode Migration score; superior frontend design preferences (≈80 % win rate); automated shader translation from DirectX/Vulkan to Apple Metal; enhanced 3‑D‑to‑2D drawing, circuit layout, and simulation‑driven design refinement.</li>
+<li>Persistent mode extends processing time (up to 24 h), raising performance on hard math problems (78.5 % vs 67.3 %) and KernelGen 1P kernel generation (76.5 % vs 60.8 %).</li>
+<li>Safety updates cover audio/video risk assessment; alignment metrics comparable to GPT‑6.2 with modest regressions in low‑severity behaviors.</li>
+<li>Availability: rolled out to ChatGPT Plus/Pro/Business/Edu/Enterprise and API as gpt‑6.3‑astra, pricing unchanged ($8 input, $0.40 cached input, $40 output per million tokens).</li>
+</ul>
+          </div>
+          <a href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments highlight a broadly mixed reaction to GPT‑6.3 Astra. Many note clear improvements in writing clarity, audiovisual handling, intent understanding, speed, and a new persistent mode, and cite strong benchmark results and increased usage limits as positive. At the same time, users express concerns over higher inference costs, inconsistent quality compared to earlier versions, lingering laziness, and occasional refusals, while questioning the model’s value versus competitors such as Gemini Neon and Anthropic’s Opus. Skepticism also appears regarding rollout timing, subscription pricing, and the overall strategic direction of OpenAI’s frontier releases.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50857431" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://zeteo.uk/p/revealed-how-uk-police-use-phone" target="_blank">Revealed: UK Police Are Using Phone-Extraction Technology Against Activists</a>
+        </h2>
+        <span class="article-meta">
+          276 points • by latein • 34 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Greater Manchester Police seized activist Lena’s devices in a 2025 raid and, after six months, returned them with no further action. Extracted data later appeared in another activist’s evidence file, revealing deleted Signal messages between Lena and Nara’s co‑defendant. Nara, previously raided in 2024 without charges, was raided again after Lena’s case; the recovered messages were used to investigate him, leading to four conspiracy‑to‑commit‑criminal‑damage charges pending trial. The data extraction was performed using Cellebrite forensic software, a product of the Israeli firm Cellebrite, under a £3.4 million, two‑year contract with Greater Manchester Police. Cellebrite’s tools can retrieve messages, photos, contacts, and location data from various devices, contingent on operating system and security settings, and are marketed for law‑enforcement investigations and public‑safety purposes.</p>
+          </div>
+          <a href="https://zeteo.uk/p/revealed-how-uk-police-use-phone" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments express widespread criticism of the police raid and the use of phone‑extraction tools, viewing them as disproportionate, intrusive and indicative of overly aggressive UK surveillance laws such as RIPA and the Investigatory Powers Act. Contributors highlight legal requirements for warrants, note the difficulty of resisting compulsory decryption, and advise technical safeguards like strong passwords, device shutdown, and privacy‑focused operating systems. While some acknowledge that supporting proscribed groups can lawfully trigger investigations, the prevailing view condemns the targeting of activists and questions the balance between security and civil liberties.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50856029" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://jank-lang.org/blog/2026-12-11-clojurenative/" target="_blank">Jank is being renamed to ClojureNative</a>
+        </h2>
+        <span class="article-meta">
+          69 points • by sourdecor • 4 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>jank is being renamed ClojureNative, with the change scheduled before the upcoming beta release. The decision followed a discussion with Rich Hickey at Clojure Conj 2026, where the Clojure name was offered to unify the project with the broader Clojure ecosystem. Migration steps include:</p>
+<ul>
+<li>Publishing the former <code>jank</code> package as <code>clojurenative</code> on Ubuntu, Homebrew, Nix, AUR, etc.  </li>
+<li>Replacing the <code>jank</code> binary with <code>cljn</code>.  </li>
+<li>Deprecating the <code>.jank</code> file extension and <code>:jankreader</code> conditional in favor of <code>.cljn</code> and <code>:cljn</code>.  </li>
+<li>Moving existing <code>lein-jank</code>, <code>jank‑commons</code>, and related packages to a new <code>clojurenative</code> GitHub organization.</li>
+</ul>
+<p>Legacy wrappers, extensions, and conditionals will be maintained temporarily to aid transition before eventual removal. The project aims to position ClojureNative as the native‑code dialect alongside CLJS (JavaScript), CLJR (CLR), and CLJD (Dart). Community channels include a low‑traffic mailing list, Slack/Discord, and GitHub for design discussions, tickets, sponsorship, and hiring opportunities.</p>
+          </div>
+          <a href="https://jank-lang.org/blog/2026-12-11-clojurenative/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments express strong enthusiasm and approval, celebrating the announcement with congratulations and describing it as exciting. There is collective optimism about how the development will progress and interest in seeing its future impact. Participants also note satisfaction that a previously confusing name has become clear, viewing that clarification as a positive outcome. Overall, the tone is upbeat and supportive, highlighting anticipation and approval of the advancement.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50857365" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://blog.projectnightcrawler.dev/posts/2026-12-10-yes-he-is-indeed-gone-and-it-is-difficult-to-process/" target="_blank">MSNightmare, researcher who disclosed 14 Windows zero days, reportedly dead</a>
+        </h2>
+        <span class="article-meta">
+          102 points • by g-b-r • 8 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p><em>No summary available for this story.</em></p>
+          </div>
+          <a href="https://blog.projectnightcrawler.dev/posts/2026-12-10-yes-he-is-indeed-gone-and-it-is-difficult-to-process/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The discussion blends cultural references, safety warnings, and grief, noting that a recent incident evokes plot elements from the film Antitrust, which some view as an allegory for corporate tech conflicts. Participants express sorrow for the hacking community’s loss while dismissing the “MSNightmare” narrative as irrational. A strong cautionary tone dominates regarding fentanyl’s pervasive presence in illicit drug supplies, urging testing and emphasizing the absence of safe usage. Overall, the comments convey somber reflection, skepticism toward conspiracy framing, and urgent public‑health advice.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50856761" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://www.swissre.com/reinsurance/insights/waymo-safety.html" target="_blank">What insurance claims say about Waymo safety</a>
+        </h2>
+        <span class="article-meta">
+          56 points • by Animats • 9 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Swiss Re’s third and largest analysis of Waymo’s autonomous‑driving performance examined third‑party auto liability claims over 220.7 million fully autonomous miles logged in five U.S. metropolitan areas (Atlanta, Austin, Los Angeles, Phoenix, and the San Francisco Bay Area). The study compares claim frequency against Swiss Re’s internal benchmark of over 300 billion insured miles, providing a statistically robust assessment of how Waymo’s fleet behaves as commercial operations expand into dense urban settings. Results focus on liability claim incidence as a primary motor‑insurance risk driver, offering quantitative insight into autonomous‑vehicle safety relative to conventional insured mileage baselines. No additional qualitative or anecdotal data are presented.</p>
+          </div>
+          <a href="https://www.swissre.com/reinsurance/insights/waymo-safety.html" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments highlight the reported 90‑plus percent reduction in property damage and bodily‑injury claims for Waymo as striking evidence of autonomous‑vehicle safety, with many expressing approval and seeing potential for broader regulatory acceptance and insurance incentives. Several remarks call for clarification on operational limits and request unadjusted comparative data, noting that driver‑risk demographics influence benchmarks. Skepticism about the methodology appears alongside optimism that the figures could shift public perception, influence policy, and eventually affect insurance pricing for human‑driven vehicles.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50857341" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://openface.co/" target="_blank">OpenFace – A permanent archive for open-source AI models</a>
+        </h2>
+        <span class="article-meta">
+          707 points • by RachelF • 31 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>OpenFace is an open‑source archive designed to preserve any public Hugging Face model or dataset. Users submit a repository URL, after which a network of workers streams each file directly in RAM—avoiding any disk writes—while computing SHA‑256 hashes to confirm integrity against the upstream values. Once verified, the files are cryptographically signed with an Ed25519 key and a canonical .torrent file is generated and published, enabling decentralized distribution. The service emphasizes zero‑storage processing, hash verification, and signed torrents to ensure authenticity and persistence of AI assets. An accompanying logo image is referenced in the documentation.</p>
+          </div>
+          <a href="https://openface.co/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments emphasize a strong demand for verifiable hashes, full training data, and code to ensure model authenticity and clarify the distinction between open‑weights and open‑source models. Users criticize insufficient transparency, anonymous project leadership, and limited licensing while urging decentralized distribution methods such as IPFS and BitTorrent to preserve model history against takedowns. There is disappointment over perceived bias and incomplete engineering, accompanied by calls for better documentation, identifiable contributors, and robust archiving solutions.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50850418" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://github.com/charmbracelet/crush/releases/tag/v1.0.0" target="_blank">Crush v1.0.0</a>
+        </h2>
+        <span class="article-meta">
+          67 points • by andreynering • 15 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <ul>
+<li>Crush reaches v1.0.0, now includes a dedicated documentation site (crush.charm.land) with source files in the repository.  </li>
+<li>Adds a real interactive terminal panel docked above the editor, supporting full‑screen TUIs, git commits, Python REPL, and auth flows; the panel can be read‑only or handed over to the user (Ctrl + T toggles control).  </li>
+<li>Introduces session compaction: recent conversation tokens are retained verbatim while earlier messages are summarized; compaction settings are configurable in <code>crushrc</code> (e.g., auto‑summarize‑threshold 90 %).  </li>
+<li>Provides a mode picker accessible via the badge or Alt + M, with keyboard shortcuts for default mode selection.  </li>
+<li>Enables Turtle coreutils (cp, mv, rm, mkdir, grep, sed, etc.) by default on all platforms; can be disabled via the coreutils setting.  </li>
+<li>Plans created in Plan mode are automatically saved as Markdown files under <code>.crush/plans/</code>.  </li>
+<li>Minor enhancements: clickable URLs, configurable timestamps, optional key‑glyph display, trimmed large tool outputs (&gt;256 KiB) saved to files, Alt + Enter for new lines, improved message deletion, UI interaction fixes, and provider routing header support.  </li>
+<li>Release assets can be verified with Cosign signatures and SHA‑256 checksums.</li>
+</ul>
+          </div>
+          <a href="https://github.com/charmbracelet/crush/releases/tag/v1.0.0" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The discussion centers on comparing Claude Code with alternatives such as Crush, Pi, and Earendil, with many commenters expressing curiosity about functional differences and practical advantages. Opinions are mixed: several appreciate the abundance of choices and the aesthetic branding of projects like Crush, while others criticize unclear documentation, confusing UI elements, and perceived heaviness. A recurring request is for concise explanations of each tool’s purpose and capabilities. Overall sentiment reflects both enthusiasm for experimentation and frustration over usability and lack of straightforward information.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50856699" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://arxiv.org/abs/2509.24372" target="_blank">We May Not Need Backpropagation to Fine-Tune LLMs Anymore</a>
+        </h2>
+        <span class="article-meta">
+          68 points • by mrkn1 • 8 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The paper “Evolution Strategies at Scale: LLM Fine-Tuning Beyond Reinforcement Learning” (arXiv:2509.24372) presents the first successful use of evolution strategies (ES) for full‑parameter fine‑tuning of large language models (LLMs) with billions of parameters, without any dimensionality reduction. The authors demonstrate that ES can efficiently search extremely high‑dimensional parameter spaces and surpass contemporary reinforcement learning (RL) approaches on several fronts: higher tolerance to long‑horizon and delayed rewards, greater robustness across different base LLM architectures, reduced vulnerability to reward‑hacking, and improved training stability. These results position ES as a backpropagation‑free, post‑training paradigm that offers a distinct and potentially superior alternative to RL for LLM fine‑tuning. The work was submitted on 29 Sep 2025 and revised twice, most recently on 14 Jul 2026 (v3).</p>
+          </div>
+          <a href="https://arxiv.org/abs/2509.24372" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments show cautious interest in using evolutionary strategies (ES) alongside reinforcement learning for model training, noting potential advantages in parallelism, lower interconnect demand, and reduced VRAM compared to back‑propagation, especially for fine‑tuning. However, reviewers repeatedly criticize the lack of hardware specifications, missing runtime comparisons, and unclear scalability, questioning whether ES can handle the billions of parameters typical of large language models. Overall, the consensus acknowledges the conceptual novelty but doubts practical viability at current model sizes without further empirical evidence.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50855968" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://riscv.org/blog/riscv-isa-iso-iec-26791-international-standard/" target="_blank">RISC-V ISA Manuals Ratified as ISO/IEC 26791 International Standards</a>
+        </h2>
+        <span class="article-meta">
+          22 points • by thebeardisred • 2 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>RISC‑V International’s ISA manuals have been ratified by ISO/IEC JTC 1 as International Standards 26791‑1 (Unprivileged Architecture) and 26791‑2 (Privileged Architecture). After being accepted as a Recognized Submitter in October 2025, the manuals passed both ballots with 100 % approval and no comments, making RISC‑V the only ISA with ISO/IEC status. The standards remain freely accessible, preserving open‑source availability while granting institutional permanence. Formal ISO/IEC designation provides strategic advantages: it satisfies public‑sector and regulated procurement requirements, de‑risks long‑life investments in automotive, aerospace, medical and industrial domains, prevents fragmentation by defining a single compliant ISA, and ensures multi‑source supply‑chain resilience. RISC‑V International will list the standards on the ISO website, begin official translations (starting with Chinese), and continue integrating approved architectural extensions through the JTC 1 process. Ongoing development of extensions and profiles proceeds within RISC‑V technical working groups.</p>
+          </div>
+          <a href="https://riscv.org/blog/riscv-isa-iso-iec-26791-international-standard/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Please provide the comments you’d like summarized so I can generate the requested overview.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50856949" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://galileo-unbound.blog/2026/12/02/secret-squares-why-do-quadratic-forms-rule-physics/" target="_blank">Secret Squares: Why Do Quadratic Forms Rule Physics?</a>
+        </h2>
+        <span class="article-meta">
+          36 points • by ibobev • 4 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Quadratic forms pervade physics because they arise naturally from symmetry, interaction, and metric structure. A scalar built from velocity must be invariant under time‑reversal; the term (v^{2}) satisfies this, yielding kinetic energy. Work, expressed as the bilinear product (F\,dx), integrates to (\tfrac12 kx^{2}) for a spring, converting the bilinear interaction into a quadratic potential. Riemann’s definition of distance uses the metric tensor (g_{ij}) in the bilinear form (ds^{2}=g_{ij}\,dx^{i}dx^{j}), which reduces to the Euclidean Pythagorean theorem and underlies inner products in quantum mechanics, Minkowski spacetime, and Einstein’s field equations—all rank‑two tensor (quadratic) constructions. Physical systems also obey minimum‑principle variational laws; near an extremum the first derivative vanishes and the lowest non‑zero term in a Taylor expansion is quadratic, governing small‑oscillation dynamics, the wave equation, and the Gaussian probability distribution derived via the central limit theorem. Consequently, squares encode the simplest, direction‑independent, metric‑consistent quantities that describe motion, energy, and interactions across classical and modern physics.</p>
+          </div>
+          <a href="https://galileo-unbound.blog/2026/12/02/secret-squares-why-do-quadratic-forms-rule-physics/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments critique the blog’s oversimplifications and factual errors regarding quadratic actions, the constancy of c in E=mc², and the treatment of differential forms, while acknowledging that quadratic terms dominate low‑energy physics due to renormalization‑group suppression of higher‑order contributions and symmetry constraints. Contributors note that this prevalence stems from solvable models and dimensional considerations, reference string‑theory’s quadratic Polyakov action, and express curiosity about how physical laws might differ in higher or multiple‑time dimensions, suggesting further exploratory modeling.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50856305" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+    </div>
+
+    <div class="footer">
+      <p>This digest was generated automatically.</p>
+      
+    </div>
+  </div>
+</body>
+
+</html>
