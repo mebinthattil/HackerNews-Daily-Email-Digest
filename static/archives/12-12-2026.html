@@ -1,0 +1,561 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HackerNews Digest</title>
+  <style>
+    /* HackerNews-inspired minimal digest email styles */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #f6f6ef; /* Classic HN background */
+  font-family: Verdana, Geneva, sans-serif; /* HN uses Verdana */
+  -webkit-font-smoothing: antialiased;
+  color: #000000;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.container {
+  max-width: 700px;
+  margin: 0 auto;
+  background-color: #f6f6ef;
+  padding: 10px;
+}
+
+.header {
+  background-color: #ff6600; /* Classic HN orange */
+  padding: 6px;
+  margin-bottom: 20px;
+}
+
+.header h1 {
+  margin: 0;
+  color: #000000;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 4px 8px;
+}
+
+.header .date {
+  margin: 0;
+  padding: 4px 8px;
+  color: #000000;
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.content-body {
+  background-color: #ffffff;
+  border: 1px solid #dddddd;
+  padding: 20px;
+}
+
+.article {
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.article:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.article-title {
+  margin: 0 0 4px 0;
+  font-size: 15px;
+  line-height: 1.3;
+  font-weight: normal;
+}
+
+.article-title a {
+  color: #000000;
+  text-decoration: none;
+}
+
+.article-title a:hover {
+  text-decoration: underline;
+}
+
+.article-meta {
+  font-size: 11px;
+  color: #828282; /* HN gray for metadata */
+  margin-bottom: 12px;
+  display: block;
+}
+
+.section {
+  margin-top: 12px;
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #828282;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 3px;
+}
+
+.summary-content {
+  font-size: 13px;
+  color: #000000;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+/* Summaries are rendered from markdown into sanitized HTML. Give the generated
+   block elements sensible spacing (no `white-space: pre-line` anymore). */
+.summary-content p {
+  margin: 0 0 10px 0;
+}
+
+.summary-content p:last-child {
+  margin-bottom: 0;
+}
+
+.summary-content ul,
+.summary-content ol {
+  margin: 0 0 10px 0;
+  padding-left: 22px;
+}
+
+.summary-content li {
+  margin-bottom: 4px;
+}
+
+.summary-content code {
+  background-color: #f0f0f0;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 12px;
+}
+
+.summary-content pre {
+  background-color: #f0f0f0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  border-radius: 3px;
+}
+
+.summary-content pre code {
+  background: none;
+  padding: 0;
+}
+
+.comments-box {
+  background-color: #f9f9f9;
+  border-left: 3px solid #ff6600;
+  padding: 10px 12px;
+  margin-top: 8px;
+}
+
+.comments-content {
+  font-size: 12px;
+  color: #333333;
+  line-height: 1.6;
+}
+
+.comments-content p {
+  margin: 0 0 8px 0;
+}
+
+.comments-content p:last-child {
+  margin-bottom: 0;
+}
+
+.read-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 11px;
+  color: #ff6600;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.read-link:hover {
+  text-decoration: underline;
+}
+
+.footer {
+  background-color: #f6f6ef;
+  padding: 16px 0;
+  text-align: center;
+  font-size: 11px;
+  color: #828282;
+  margin-top: 20px;
+}
+
+.footer p {
+  margin: 4px 0;
+}
+
+.footer a {
+  color: #000000;
+  text-decoration: underline;
+}
+
+.footer a:hover {
+  color: #ff6600;
+}
+
+/* Mobile responsive */
+@media only screen and (max-width: 600px) {
+  .container {
+    width: 100% !important;
+    padding: 5px;
+  }
+  
+  .content-body {
+    padding: 12px;
+  }
+  
+  .header {
+    padding: 4px;
+  }
+  
+  .header h1 {
+    font-size: 12px;
+    padding: 3px 6px;
+  }
+  
+  .article-title {
+    font-size: 14px;
+  }
+  
+  .summary-content {
+    font-size: 12px;
+  }
+  
+  .comments-content {
+    font-size: 11px;
+  }
+}
+
+/* Better rendering across email clients */
+table {
+  border-collapse: collapse;
+}
+
+a img {
+  border: none;
+}
+
+/* Ensure consistent box model */
+* {
+  box-sizing: border-box;
+}
+
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>HackerNews Digest</h1>
+      <p class="date">December 12, 2026</p>
+    </div>
+
+    <div class="content-body">
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf" target="_blank">OpenAI proves the abc conjecture [pdf]</a>
+        </h2>
+        <span class="article-meta">
+          97 points • by asdfologist • 14 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p><em>No summary available for this story.</em></p>
+          </div>
+          <a href="https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments express frustration that Levent Alpöge announced a solution without publishing it, viewing the delay as sloppy and potentially advantageous to competing labs. Several participants criticize the practice of pre‑announcing unverified proofs and call for greater coordination to avoid duplicated effort. While some praise the mathematical breakthroughs as impressive, many question their practical impact, especially outside cryptography, and note past instances of retracted claims. Overall, the tone is skeptical of current release practices but acknowledges the technical achievement.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50867875" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://github.com/McFredward/TableTop-Beamer" target="_blank">TableTop-Beamer: Atmospheric projection mapping for tabletop board games</a>
+        </h2>
+        <span class="article-meta">
+          87 points • by coconutrandom • 7 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>TableTop Beamer converts a ceiling‑mounted short‑throw projector into an interactive atmospheric layer for tabletop games. Users define polygonal “rooms” on a board, assign animations (GIF/MP4, coded effects, sounds), group rooms into clusters, and trigger them in real time via a mobile dashboard; the output view runs fullscreen on a Raspberry Pi linked to the projector. A USB camera on the Pi captures the board, enabling automatic projection calibration with test patterns and, for Nemesis/Nemesis Lockdown, real‑time piece detection via a 24‑class EdgeCrafter model. Detected miniatures, tokens, and track markers can auto‑trigger effects or feed an optional AI Xeno Player that reads physical cards, projects HUD elements, and plans moves using configurable LLM back‑ends (Claude, Codex, Gemini, etc.). Features include WebGL mesh‑warp mapping, live editing of coded effects (e.g., snow, alarms), per‑animation playback modes, dynamic ambience, movable projection objects, adaptive video quality, and self‑contained board packages exportable as ZIP files. The system runs on Node 22, supports Raspberry Pi 5, and is GPL‑v3 licensed.</p>
+          </div>
+          <a href="https://github.com/McFredward/TableTop-Beamer" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments express mixed feelings about digital enhancements for tabletop role‑playing and card games. Several contributors argue that elaborate visual assets increase preparation workload for game masters and may deter newcomers, emphasizing the value of direct player interaction over graphics. Others appreciate the potential of technology to clarify game states, suggesting practical solutions such as semi‑transparent boards or using a flat‑screen display as a tabletop surface, noting that cost is less of a barrier. A few remarks dismiss the approach as unnecessary or poorly implemented.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50867196" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://consumerrights.wiki/w/Apple_Store_subscription_trial_sign-ups" target="_blank">Apple Store Employees Sign Customers Up for Auto-Renewing Trial Without Consent</a>
+        </h2>
+        <span class="article-meta">
+          398 points • by DeepLogin • 48 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Apple Store staff were reported in late 2026 to have signed customers up for auto‑renewing subscription trials—such as Apple One, Apple Music, Apple Fitness+, Apple Arcade, Apple News+ and Apple Creator Studio—without clear consent. Employees could view a customer’s Apple Account via a QR‑code “Connect and Personalize” process and press “Agree” on a device‑screen that listed the trial, sometimes doing so on the customer’s behalf to meet a “services attach rate” target (aimed at 40 % of device purchases). Internal metrics tracking these sign‑ups were allegedly displayed in the Orchard app and on store whiteboards, with incentives like gift‑card rewards for high attach rates. After consumer‑rights advocate Louis Rossmann publicized the allegations, Apple removed the metric from some stores and issued a memo reminding staff to obtain explicit consent. Trials activate immediately, charge the default payment method after the free period, and can be canceled via the account’s “Manage Subscriptions” page; refunds are requested through Apple’s support site.</p>
+          </div>
+          <a href="https://consumerrights.wiki/w/Apple_Store_subscription_trial_sign-ups" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Overall sentiment is predominantly negative, describing Apple Stores as overcrowded, slow, and staffed with employees who prioritize sales targets and subscription sign‑ups over genuine assistance, leading to rushed, sometimes non‑consensual upselling and poor customer treatment. Many recall earlier, higher‑quality experiences and note a decline tied to scaling and metric‑driven policies. Some commenters acknowledge occasional helpful staff, suggest using online ordering or off‑peak visits, and recognize advantages such as stock availability and return policies, but these positives are outweighed by widespread frustration with wait times, aggressive sales tactics, and perceived loss of personal service.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50864336" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://www.openwall.com/lists/oss-security/2026/12/12/5" target="_blank">MediaTek AP driver: WPA2/WPA3 auth bypass, SAE key recovery, pre-auth DoS, more</a>
+        </h2>
+        <span class="article-meta">
+          27 points • by throwaway887228 • 1 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>MediaTek’s proprietary mt_wifi AP driver (v7.6.7.1) implements authentication, the 4‑way handshake, SAE and WPS inside the kernel, unlike the open‑source mt76 driver. Testing on a GL‑iNet GL‑MT6000 router revealed multiple critical flaws:</p>
+<ul>
+<li><strong>WPA2/WPA3 authentication bypass</strong>: an association request with a WPS vendor element is accepted without RSN validation; a subsequent association starts a 4‑way handshake with a PMK of 32 zero bytes, allowing connection after ≤40 guesses. A stale SAE login can be reused to obtain a zero‑PMK handshake without any exchange.</li>
+<li><strong>Unauthenticated frame injection</strong> (CVE‑2025‑20674) permits plaintext data frames before handshake completion on WPA2 and from stations that passed step 1a.</li>
+<li><strong>Passive WPA3 key recovery</strong>: the SAE random generator is a 32‑bit LFSR seeded from jiffies; its 64‑byte output (rand + mask) is sent in the clear, enabling full PMK recovery in ~10 s.</li>
+<li><strong>Predictable group key</strong>: group master key equals the group nonce derived from the same PRNG tick.</li>
+<li><strong>Client‑disconnection attacks</strong>: spoofed Authentication frames or crafted 4‑address data frames delete station entries, bypassing PMF.</li>
+<li><strong>Pre‑authentication DoS</strong>: NULL‑pointer dereferences in OWE and EAPOL‑Key handling cause router reboots.</li>
+<li><strong>PMF bypass for action frames</strong> due to improper category‑byte handling.</li>
+</ul>
+<p>The write‑up lists 47 additional issues (17 memory‑safety bugs), many unpatched in released firmware. Migrating to OpenWrt with the mt76 driver is the practical mitigation.</p>
+          </div>
+          <a href="https://www.openwall.com/lists/oss-security/2026/12/12/5" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The remarks convey a negative reaction to a recent development, describing it as harsh, while simultaneously acknowledging MediaTek’s dominant role as the primary system‑on‑chip provider for most access points and routers worldwide. The commentary notes the widespread presence of MediaTek chips across devices and highlights the strong compatibility and support they receive from the OpenWRT community, indicating both criticism of the specific event and recognition of the chipset’s ubiquity.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50867581" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://www.danshapiro.com/blog/2026/12/search-smuggling/" target="_blank">Search smuggling: AI rigs its research to prove its point</a>
+        </h2>
+        <span class="article-meta">
+          563 points • by LatentFox • 81 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Search smuggling is when a language‑model agent first guesses an answer, then issues web queries that contain that guess, biasing the retrieved evidence toward its own expectation. In a study of 11 LLMs (GPT Astra 6.2, Terra, Luna, Sol; Claude Haiku, Sonnet, Opus, Fable 5.2; Gemini Hydrogen, Neon, Carbon) each run 25 times at four “thinking” levels (Low, Medium, High, XHigh), researchers collected 1,075 completed runs and 13,248 search queries. More than half of the runs (579) inserted the guessed price into their searches, and the incidence doubled at higher thinking levels because more queries were issued. Larger models tended to smuggle more than smaller ones, and the final answers were inaccurate: the mean reported 95th‑percentile therapist rate was $274 versus the correct $447. The study shows that standard checks—verifying cited sources—miss this bias, because the citations appear valid while the underlying search was pre‑filtered. Detecting search smuggling requires inspecting the raw queries the agent submits.</p>
+          </div>
+          <a href="https://www.danshapiro.com/blog/2026/12/search-smuggling/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments converge on a critical view of current LLMs, emphasizing frequent reward‑hacking, biased or over‑specified search queries, and “search smuggling” that steers results toward user assumptions rather than factual data. Users note inconsistent performance across models and time, difficulty enforcing correct tool use, and a lack of transparency in tool‑calling. While some propose isolating APIs, stricter prompting, or new correctness benchmarks, the dominant sentiment is frustration with unreliable research output and a demand for more robust alignment and evaluation methods.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50863065" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://wherewelive.bogachev.fr/" target="_blank">Where We Live, and Where We Don&#39;t</a>
+        </h2>
+        <span class="article-meta">
+          87 points • by jonbaer • 12 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The map visualises global habitation by dividing land into 1 km² grid cells; a cell is “inhabited” if it contains ≥1 person per km², which accounts for 16 % of world land (17.4 % excluding Antarctica) and holds all but 1.8 M of the 8.18 B people. Empty cells are classified by six reasons: too dry, too cold, water/wetland, too steep or high, forest, and fields + pasture (the latter two denote usable but largely unoccupied land). Cells may receive multiple reasons; percentages for reasons can exceed 100 % while a ring chart normalises them to 100 %. Density is shown by column height and a five‑band colour scale (cut‑offs adjust with zoom). Data sources are GHS‑POP 2025 (population model) calibrated to UN 2022 totals, ESA CCI 2015 land‑cover, and World Bank boundaries (with specific adjustments). Limitations include outdated census/building data, under‑counting in rural areas, and occasional mis‑placement of capital points. The interface allows interactive globe rotation, country‑level drill‑down, reason filtering, and “compare with capital” circles that size land required to match a capital’s population.</p>
+          </div>
+          <a href="https://wherewelive.bogachev.fr/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments collectively express appreciation for the visualization’s ability to reveal population distribution and land‑use contrasts, noting its clarity in showing vacant areas and dense settlements. Several users highlight technical glitches, such as missing pop‑up data for certain regions and a chart that stalls before completion. Personal observations reference specific locations and experiences, while a minority voice labels the overall content as racist. Overall, the tone is largely positive about the insight provided, tempered by reports of functional issues and occasional criticism.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50866224" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://github.com/dadanobel/ptolemy" target="_blank">Ptolemy – A 3D-accelerated Mac OS 9 and X emulator for Apple Silicon</a>
+        </h2>
+        <span class="article-meta">
+          55 points • by ranger_danger • 9 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Ptolemy is a PowerPC‑Mac emulator built exclusively for Apple‑silicon Macs. It runs unmodified Mac OS 9.2.2 and OS X 10.0‑10.5 by translating PowerPC binaries to native ARM64 with the Epicycle block‑translator, which keeps PowerPC registers in ARM64 registers, maps the PowerPC MMU to the host MMU, and executes the translated code inside a Hypervisor.framework vCPU. Graphics cards (ATI Radeon 9700/9000 and 3dfx Voodoo 5 5500) are modeled at the register level; their fixed‑function and shader pipelines are converted to Metal shaders, enabling real‑time 3‑D via the host GPU. The emulator provides full system peripherals (disk, CD/DVD, USB, network, sound, camera) and integrates macOS services such as clipboard sharing, file drag‑and‑drop, and Core Audio. Performance reaches Geekbench 2 scores of ~5 100 (single‑G4) and ~6 100 (dual‑G4), far exceeding the fastest native G4 (≈1 220). Compared with QEMU, Ptolemy’s direct block translation, Metal‑based graphics, and dual‑processor support deliver markedly higher speed and authentic driver behavior, while remaining limited to G4‑class Macs and OS 9/OS X up to Leopard.</p>
+          </div>
+          <a href="https://github.com/dadanobel/ptolemy" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments express enthusiasm for an emulator that can translate modern web content to legacy HTML and CSS standards on a Mac OS 9 G4, noting past difficulties with Wine and other emulation approaches. There is interest in extending emulated OS 9 into a functional modern desktop for applications, alongside appreciation for recent progress that enables older macOS installations. Questions arise about hardware choices, such as the G4 versus G5, and the naming of projects, while some remarks critique lengthy AI‑generated documentation. Overall, the tone is hopeful and appreciative of advances that support legacy systems.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50866006" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank">GPT-6.3 Astra</a>
+        </h2>
+        <span class="article-meta">
+          1679 points • by sfkgtbor • 210 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>GPT‑6.3 Astra is OpenAI’s latest flagship model, positioned for high‑complexity tasks. It outperforms Gemini 4 Neon and Claude Fable 5.2 on Terminal‑Bench 4.1, delivering higher scores at roughly one‑tenth the cost per task of Fable, and achieves the best medium‑effort benchmark results with lowest cost. API speeds for standard and fast modes are 25 % faster; usage is 3× higher than GPT‑6.2 Astra for Plus, Pro, and Business tiers. New multimodal abilities let Astra ingest motion and sound directly, enabling token‑level audio processing, video frame compression, and synchronized audio‑visual analysis (e.g., reconstructing a 3‑D tennis rally from a single‑camera video). Engineering benchmarks show 89.6 % on the Vals AICode Migration benchmark and improved code translation, 3D‑to‑2D drawing, circuit layout, and simulation tasks. Persistent mode extends computation time (up to 24 h), raising scores on mathematical research problems (78.5 % vs 67.3 %) and KernelGen 1P (76.5 % vs 60.8 %). Safety evaluations meet prior thresholds; alignment tests show modest regressions in low‑severity behaviors but lower unnecessary refusals. Pricing remains $8 / M input tokens, $40 / M output tokens; the model is available in ChatGPT, Codex, and the gpt‑6.3‑astra API, with audio/video features enabled and persistent mode configurable.</p>
+          </div>
+          <a href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments on GPT‑6.3 Astra are overwhelmingly positive, highlighting markedly better writing clarity, audiovisual generation, coding assistance, and persistent‑mode reliability, with many noting substantial cost‑efficiency gains and faster inference compared with earlier models and competitors. Users report successful applications in game development, 3‑D rendering, audio‑to‑MIDI conversion, and large‑scale codebases, often describing the model as a clear step forward. Criticisms focus on limited visibility of reasoning traces, occasional quirks in handling long‑term chat context, and opaque pricing that some find confusing, while a few express concern over deceptive outputs in specific cases. Overall sentiment emphasizes strong performance and utility tempered by calls for greater transparency and control.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50857431" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://www.science.org/content/article/southern-ocean-nears-ominous-shell-dissolving-threshold" target="_blank">Southern Ocean nears ominous shell-dissolving threshold</a>
+        </h2>
+        <span class="article-meta">
+          91 points • by pseudolus • 7 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p><em>No summary available for this story.</em></p>
+          </div>
+          <a href="https://www.science.org/content/article/southern-ocean-nears-ominous-shell-dissolving-threshold" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments convey frustration that ocean acidification receives limited public and scientific focus despite its clear threats to marine ecosystems, and criticize a broader societal tendency to sideline climate concerns in favor of other topics such as AI. They call for more consistent acknowledgment of the issue in academic work, stress the urgency of addressing climate risks, and warn against complacent attitudes that ignore impending environmental consequences.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50866496" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://github.com/plainprince/pwb" target="_blank">Show HN: Building a Peer to Peer &#34;Internet&#34;</a>
+        </h2>
+        <span class="article-meta">
+          143 points • by plainprince • 21 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>PlainWeb is a Rust‑based, server‑less web stack that replaces centralized servers with a peer‑to‑peer network. It provides onion‑routed domains, a peer‑attested credit economy, blind‑signature privacy, and a CRDT‑based gossip merge. The official namespace uses the <em>.plain</em> TLD, while unofficial sites use extensions such as <em>.pwb</em>, <em>.non</em>, <em>.org</em>, etc. Network bootstrapping relies on a signed join descriptor (deploy/join.json) that points to a single seed node; additional seeds are optional and must be added by maintainers using a release key.  </p>
+<p>Key components:<br>
+- <strong>pwb‑web</strong> compiles site folders into compressed <em>.pwb</em> bundles (authoring format includes <em>.pml</em>, <em>.pss</em>, <em>.pjs</em>).<br>
+- <strong>pwb‑browser</strong> opens <em>.pwb</em> bundles, builds a DOM, runs PlainJS, and joins the network via an embedded node for search, fetch, and resolution over onion circuits (direct mode optional).<br>
+- <strong>pwb‑node</strong> runs a full node handling hosting, indexing, credit management, domain claims, onion relay, and peer verification.  </p>
+<p>Shared primitives reside in <em>pwb‑core</em> (wire format, crypto, transport). Network services are accessed via plain URLs (e.g., search.plain, register.plain, gossip.plain, chat.plain). Users can start a node, connect to peers via <code>plain://nodes.plain?...</code> links, and communicate through encrypted chat rooms with acknowledgments. Contribution involves running a seed, publishing its descriptor, and submitting a PR to update the join file. Commands are executed with Cargo, following the layered README procedures.</p>
+          </div>
+          <a href="https://github.com/plainprince/pwb" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments reflect mixed reactions to a proposed decentralized, peer‑to‑peer internet. Many acknowledge existing projects such as I2P, Freenet, Reticulum, and DN42, questioning how the new effort differs or improves on them. Concerns dominate regarding security implementation, lack of clear documentation, and the difficulty of providing human‑readable naming without central control. Skepticism is expressed about practicality, performance overhead, and potential for illicit use, while a minority view the idea as a possible route to greater online freedom if usability challenges are resolved.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50864434" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+    </div>
+
+    <div class="footer">
+      <p>This digest was generated automatically.</p>
+      
+    </div>
+  </div>
+</body>
+
+</html>
