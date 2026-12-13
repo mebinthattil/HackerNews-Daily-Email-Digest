@@ -1,0 +1,582 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HackerNews Digest</title>
+  <style>
+    /* HackerNews-inspired minimal digest email styles */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #f6f6ef; /* Classic HN background */
+  font-family: Verdana, Geneva, sans-serif; /* HN uses Verdana */
+  -webkit-font-smoothing: antialiased;
+  color: #000000;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.container {
+  max-width: 700px;
+  margin: 0 auto;
+  background-color: #f6f6ef;
+  padding: 10px;
+}
+
+.header {
+  background-color: #ff6600; /* Classic HN orange */
+  padding: 6px;
+  margin-bottom: 20px;
+}
+
+.header h1 {
+  margin: 0;
+  color: #000000;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 4px 8px;
+}
+
+.header .date {
+  margin: 0;
+  padding: 4px 8px;
+  color: #000000;
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.content-body {
+  background-color: #ffffff;
+  border: 1px solid #dddddd;
+  padding: 20px;
+}
+
+.article {
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.article:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.article-title {
+  margin: 0 0 4px 0;
+  font-size: 15px;
+  line-height: 1.3;
+  font-weight: normal;
+}
+
+.article-title a {
+  color: #000000;
+  text-decoration: none;
+}
+
+.article-title a:hover {
+  text-decoration: underline;
+}
+
+.article-meta {
+  font-size: 11px;
+  color: #828282; /* HN gray for metadata */
+  margin-bottom: 12px;
+  display: block;
+}
+
+.section {
+  margin-top: 12px;
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #828282;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 3px;
+}
+
+.summary-content {
+  font-size: 13px;
+  color: #000000;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+/* Summaries are rendered from markdown into sanitized HTML. Give the generated
+   block elements sensible spacing (no `white-space: pre-line` anymore). */
+.summary-content p {
+  margin: 0 0 10px 0;
+}
+
+.summary-content p:last-child {
+  margin-bottom: 0;
+}
+
+.summary-content ul,
+.summary-content ol {
+  margin: 0 0 10px 0;
+  padding-left: 22px;
+}
+
+.summary-content li {
+  margin-bottom: 4px;
+}
+
+.summary-content code {
+  background-color: #f0f0f0;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 12px;
+}
+
+.summary-content pre {
+  background-color: #f0f0f0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  border-radius: 3px;
+}
+
+.summary-content pre code {
+  background: none;
+  padding: 0;
+}
+
+.comments-box {
+  background-color: #f9f9f9;
+  border-left: 3px solid #ff6600;
+  padding: 10px 12px;
+  margin-top: 8px;
+}
+
+.comments-content {
+  font-size: 12px;
+  color: #333333;
+  line-height: 1.6;
+}
+
+.comments-content p {
+  margin: 0 0 8px 0;
+}
+
+.comments-content p:last-child {
+  margin-bottom: 0;
+}
+
+.read-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 11px;
+  color: #ff6600;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.read-link:hover {
+  text-decoration: underline;
+}
+
+.footer {
+  background-color: #f6f6ef;
+  padding: 16px 0;
+  text-align: center;
+  font-size: 11px;
+  color: #828282;
+  margin-top: 20px;
+}
+
+.footer p {
+  margin: 4px 0;
+}
+
+.footer a {
+  color: #000000;
+  text-decoration: underline;
+}
+
+.footer a:hover {
+  color: #ff6600;
+}
+
+/* Mobile responsive */
+@media only screen and (max-width: 600px) {
+  .container {
+    width: 100% !important;
+    padding: 5px;
+  }
+  
+  .content-body {
+    padding: 12px;
+  }
+  
+  .header {
+    padding: 4px;
+  }
+  
+  .header h1 {
+    font-size: 12px;
+    padding: 3px 6px;
+  }
+  
+  .article-title {
+    font-size: 14px;
+  }
+  
+  .summary-content {
+    font-size: 12px;
+  }
+  
+  .comments-content {
+    font-size: 11px;
+  }
+}
+
+/* Better rendering across email clients */
+table {
+  border-collapse: collapse;
+}
+
+a img {
+  border: none;
+}
+
+/* Ensure consistent box model */
+* {
+  box-sizing: border-box;
+}
+
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>HackerNews Digest</h1>
+      <p class="date">December 13, 2026</p>
+    </div>
+
+    <div class="content-body">
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://iforgot.apple.com/" target="_blank">Apple&#39;s password reset is offline with error 503</a>
+        </h2>
+        <span class="article-meta">
+          264 points • by sandebert • 28 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p><em>No summary available for this story.</em></p>
+          </div>
+          <a href="https://iforgot.apple.com/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments collectively portray Apple’s account and iCloud systems as unreliable and difficult to use, highlighting frequent service outages, error messages, and lock‑outs that impede access to personal and developer resources. Users describe phishing incidents that exploit weak verification, a recovery process that often fails without in‑person proof of purchase, and limited support responsiveness. The reliance on multiple Apple devices for authentication, lack of alternative verification methods, and comparable frustrations with Google are repeatedly noted, leading to overall negative sentiment toward Apple’s security and usability practices.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50875702" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://quesma.com/blog/i-talked-my-hometown-into-a-3d-game-with-an-old-echo-dot/" target="_blank">I turned my hometown into a 144 km² open world by talking to an old Echo Dot</a>
+        </h2>
+        <span class="article-meta">
+          163 points • by kotrys_bartas • 17 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>A 144 km² open‑world replica of Kudowa‑Zdrój was generated in three weeks using voice‑controlled AI tools. The author refurbished an Echo Dot, created a custom Alexa skill (“Jarvis”), and linked it via Cloudflare Tunnel to a Mac Studio. Jarvis managed project state in Markdown and delegated code generation to OpenAI Codex (Fast mode). Geographic data were sourced from OpenStreetMap, Polish county lidar scans, and public procurement blueprints; Python scripts (referred to as “Astra”) stitched the data, generated Blender models, and exported them to Three.js for browser rendering. Iterative prompting added missing structures, bike physics, and refined character movement. Automated playtesting by Astra logged ≈ 30 hours across tasks (building, vehicle simulation, performance, collision checks). Cost was ≈ $100 for a Codex Pro month; token usage (7.54 B total, 7.41 B cached) translates to an estimated $2,791 for the two‑week period. Over 1,000 local users accessed the game in the first week, demonstrating a low‑cost, AI‑driven pipeline for city‑scale virtual environments.</p>
+          </div>
+          <a href="https://quesma.com/blog/i-talked-my-hometown-into-a-3d-game-with-an-old-echo-dot/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments show overall enthusiasm for the project while raising practical concerns. Contributors express interest in allowing community‑driven improvements but note the need for moderation and potential griefing. Cost efficiency and token usage are frequently compared, with many pointing out high expenses for large‑scale modeling and questioning sustainability. Technical challenges such as performance optimization, electricity consumption, and compatibility issues are mentioned alongside ideas for monetization through subscription‑based shaping. Some participants also caution that rapid development could erode local culture and community identity.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50876644" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://david.alvarezrosa.com/posts/first-steps-on-a-new-server/" target="_blank">First Steps on a New Server</a>
+        </h2>
+        <span class="article-meta">
+          190 points • by dalvrosa • 49 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The guide outlines a repeatable workflow for provisioning a fresh Debian‑based server. After installing the OS with a single root partition (and swap), configure DNS by adding A and AAAA records for the domain. Log in as root, change the password, run <code>apt update &amp;&amp; apt full-upgrade</code>, then create a sudo‑enabled user (e.g., <code>useradd --create-home --groups sudo david</code>). Switch to that account for ongoing work.</p>
+<p>Initialize dotfiles as a Git repository in the home directory, fetch from GitHub, and set Zsh with the Starship prompt (<code>apt install zsh starship &amp;&amp; chsh -s $(which zsh)</code>). Deploy SSH keys using <code>ssh-keygen</code> and <code>ssh-copy-id</code>; install the key for root if needed and disable password authentication.</p>
+<p>Set timezone (<code>timedatectl set-timezone Europe/Madrid</code>), locale (<code>locale-gen en_US.UTF-8</code>), and hostname (<code>hostnamectl set-hostname homelab</code>). Install and configure UFW to deny all inbound traffic except required ports (e.g., 22, 80, 443). Enable unattended security upgrades (<code>apt install unattended-upgrades</code> and <code>dpkg-reconfigure</code>). Deploy fail2ban (<code>apt install fail2ban &amp;&amp; systemctl enable --now fail2ban</code>). Install Nginx, allow HTTP/HTTPS through the firewall, and obtain TLS certificates with Certbot (<code>apt install certbot python3‑certbot‑nginx &amp;&amp; certbot</code>). The result is a secured, up‑to‑date server ready for further services.</p>
+          </div>
+          <a href="https://david.alvarezrosa.com/posts/first-steps-on-a-new-server/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments largely endorse the guide’s emphasis on minimal, secure server setup, adding numerous complementary practices such as using UTC, WireGuard/Tailscale, SSH key‑only authentication, firewall rules via ufw or nftables, and automation tools like Ansible, cloud‑init, or NixOS. Contributors share scripts, partitioning advice, and monitoring ideas while warning about potential pitfalls of password logins, unattended upgrades, and provider access to disks. Opinions diverge on the necessity of Fail2Ban and the choice of distribution, but consensus stresses automation, hardening, and limiting exposed services.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50876802" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://www.kaust.edu.sa/en/news/engineered-fabric-cools-skin-by-up-to-12-degrees-celsius-in-extreme-heat" target="_blank">Engineered fabric cools skin by up to 12°C in extreme heat</a>
+        </h2>
+        <span class="article-meta">
+          161 points • by giuliomagnifico • 15 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Researchers at KAUST created “Anti‑B,” an all‑polymer photonic fiber textile that cools skin up to 12 °C below cotton and 6 °C below conventional protective fabric without electricity. The fabric combines biomass‑derived chitosan (antibacterial) with polyoxymethylene (water‑repellent) via hydrogen bonding, forming a roll‑to‑roll electrospun sheet. In outdoor tests under hot, humid conditions, simulated skin under Anti‑B remained up to 12.3 °C cooler than cotton; a T‑shirt panel kept real skin 5.1 °C cooler than a commercial cooling fabric. The material reflects sunlight, allows moisture vapor transmission, and repels liquid water. After 60 days of rooftop exposure and accelerated UV aging equivalent to one year of Saudi sun, cooling performance showed no significant degradation. Laboratory assays showed up to 7.6‑fold reduction in bacterial growth (including E. coli and S. aureus) versus cotton, retaining activity after 12 h in warm water. Future work will target knit/woven structures, improved moisture management, and broader applications such as medical garments, food packaging, and building exteriors.</p>
+          </div>
+          <a href="https://www.kaust.edu.sa/en/news/engineered-fabric-cools-skin-by-up-to-12-degrees-celsius-in-extreme-heat" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments show strong interest in radiative‑cooling fabrics, noting their substantial temperature‑reduction claims and potential market appeal, especially for users who experience heat discomfort. Enthusiasm is tempered by concerns about material safety, such as UV‑induced degradation, formaldehyde release, and general mistrust of new skin‑contact substances, with calls for regulatory review. Some remarks criticize reliance on protective clothing as a substitute for broader climate action, while others express willingness to pay premium prices if the technology proves effective and safe. Overall sentiment blends curiosity and optimism with caution and skepticism.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50875205" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://github.com/pirateface/pirateface_cli/blob/main/docs/PACKING_SPEC.md" target="_blank">Deterministic BitTorrent Infohashes for Open-Weight Models</a>
+        </h2>
+        <span class="article-meta">
+          96 points • by thepirateface • 10 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The Canonical Packing Standard (v1) defines a deterministic method for creating hybrid BitTorrent v1 + v2 torrents from a model folder so that any compliant tool produces identical info‑hashes. Key specifications:  </p>
+<ul>
+<li>Always use a multi‑file hybrid torrent (meta version 2) with a root name equal to the folder basename.  </li>
+<li>File paths are sorted byte‑wise per UTF‑8 component; empty directories are omitted, symlinks are dereferenced.  </li>
+<li>Piece length is derived solely from total unpadded size via an exponential algorithm bounded between 256 KiB and 256 MiB, targeting 2 000–57 000 pieces.  </li>
+<li>With ≥ 2 files, BEP 47 zero‑padding aligns each file to a piece edge; pad files are named either “.pad/&gt;” (reference convention) or “.pad/”.  </li>
+<li>For v2, each non‑empty file receives a BEP 52 Merkle root built from 16 KiB SHA‑256 block hashes, padded to power‑of‑two trees.  </li>
+<li>The info dictionary contains exactly six keys (file tree, files, meta version, name, piece length, pieces) sorted lexicographically; it is bencoded per strict rules and hashed with SHA‑1 (btih) and SHA‑256 (btmh).  </li>
+</ul>
+<p>An example “golden” torrent (files a/b = 16385 bytes, a.txt = 5 bytes, root name “golden”) yields a 442‑byte info block with btih d43217e5af66216a8e48ce8c10d05fd9d2aa1909 and btmh d32a8c1e6387e894af6f1edea849b007500cd690e549a847f52abc1355b2df98.</p>
+          </div>
+          <a href="https://github.com/pirateface/pirateface_cli/blob/main/docs/PACKING_SPEC.md" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments show mixed reactions, combining enthusiasm for the concept with several practical concerns. Users question how single files should be handled, asking for clarification on folder naming and processing steps. The documentation, especially READMEs, is criticized for poor rendering and incomplete information, prompting calls for polish. There are requests to rename the site to avoid a criminal implication and to emphasize anti‑censorship goals. Additionally, the included script is judged low‑quality and overly simplistic, with suggestions for more robust implementation.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50876782" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="" target="_blank">Ask HN: What are you optimistic about?</a>
+        </h2>
+        <span class="article-meta">
+          466 points • by joddystreet • 202 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p><em>No summary available for this story.</em></p>
+          </div>
+          <a href="" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments express a broadly optimistic outlook, emphasizing how accelerating advances in artificial intelligence, renewable energy, robotics, space technology and biotechnology are expected to expand accessibility, boost scientific breakthroughs, improve health outcomes and enable new forms of work, creativity and community. Many cite reduced hardware costs, open‑source tools and AI‑assisted engineering as catalysts for faster progress and wider participation. At the same time, several notes acknowledge persistent risks such as unequal benefit distribution, existing geopolitical and environmental threats, and the need for thoughtful governance to ensure the gains are shared.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50872798" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="http://funcall.blogspot.com/2026/12/lap-lisp-assembly-program.html" target="_blank">Lap: A Lisp Assembly Program for x86-64</a>
+        </h2>
+        <span class="article-meta">
+          26 points • by nemoniac • 1 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>LAP (Lisp Assembly Program) is a portable Common Lisp implementation of an x86‑64 assembler, disassembler, and linker that operates entirely within the Lisp image, requiring no external tools. It represents machine instructions as S‑expressions, using keywords for registers (e.g., :RAX), intrinsic or explicit size specifiers, and an @‑list operator for effective‑address calculations (base + (index × scale) + displacement). The toolchain, distributed as a single ASDF system, supports full‑spectrum encoding and decoding of legacy prefixes, modern 64‑bit opcodes, VEX, and EVEX (AVX‑512) instructions, with assembler tables derived from the disassembler specifications to ensure bidirectional consistency. LAP includes a Lisp‑native peephole optimizer that performs pattern‑matching rewrites with liveness analysis, and it can generate COFF/PE32+ executables by constructing sections, relocation tables, and Import Address Tables directly. Use cases highlighted are JIT and dynamic code generation, whole‑program inspection, and eliminating external toolchain dependencies for Lisp environments such as SBCL or CCL. The project is MIT‑licensed and hosted on GitHub.</p>
+          </div>
+          <a href="http://funcall.blogspot.com/2026/12/lap-lisp-assembly-program.html" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments express a strong endorsement of Lisp as the preferred programming language, asserting that it represents the future of development. Writers criticize the continued use of languages such as JavaScript, Python, Rust, and C++, questioning their relevance when Lisp is available. The overall tone is dismissive of mainstream languages and emphasizes a belief that adopting Lisp is the logical choice for modern software creation.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50839509" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://www.adriankrebs.ch/blog/white-christmas/" target="_blank">Disappearing White Christmas</a>
+        </h2>
+        <span class="article-meta">
+          269 points • by hubraumhugo • 38 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The analysis tracks white Christmases (≥1 in snow depth on Christmas morning) from 1951 to 2025 across 28 U.S. metros, 22 German‑Austria‑Swiss cities, and 14 Polish‑Czech locations. NOAA defines the U.S. threshold (1 in), while European stations use 3 cm. Each city contributes equally when it reports snow depth; stations required ≥20 readings in both 1951‑1980 and 1996‑2025. Data gaps excluded many large U.S. metros (19 recorded no white Christmas in either period; five omitted for gaps). A pronounced 2010 spike reflects Germany’s coldest December since 1969, with 18 of 22 Central European cities recording white Christmases; the subsequent year fell to one, and the five‑year average dropped sharply in 2015. Maps employ Copernicus ERA5 snow estimates adjusted for elevation using 5,861 stations. Overall trends show a marked decline in white‑Christmas frequency, especially in Central Europe, indicating warming winter conditions.</p>
+          </div>
+          <a href="https://www.adriankrebs.ch/blog/white-christmas/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments collectively note a marked decline in seasonal snow cover and white‑Christmas occurrences across Europe, North America, and parts of Canada, with many recalling frequent deep snow in earlier decades and observing much lighter or absent snowfall in recent years. The majority link this change to broader warming trends and express concern, while some suggest mitigation ideas such as tree planting, geoengineering, or policy shifts. A minority voice skepticism, jokes, or off‑topic remarks about website design and data visualization, but overall the discussion underscores widespread perception of diminishing winter snowfall and its perceived link to climate change.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50874752" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://garo-lang.interjectedfuture.com/" target="_blank">Show HN: A mashup between array-oriented lang and Korean Hangul</a>
+        </h2>
+        <span class="article-meta">
+          68 points • by iamwil • 9 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Garo is an array‑oriented programming language that organizes its primitives into three operator categories—<strong>family</strong>, <strong>flow</strong>, and <strong>final</strong>—each describing a specific class of array manipulation.</p>
+<ul>
+<li>
+<p><strong>Family (top consonant)</strong> operators work on whole arrays or sub‑arrays:<br>
+  – <em>reduce</em> collapses a dimension,<br>
+  – <em>scan</em> performs running aggregates,<br>
+  – <em>local</em> applies a sliding‑window computation,<br>
+  – <em>orders</em> provides sorting, reversing, and grading,<br>
+  – <em>map</em> transforms each unit,<br>
+  – <em>select</em> filters elements,<br>
+  – <em>generate</em> creates new arrays, and<br>
+  – <em>count</em> produces a tally.</p>
+</li>
+<li>
+<p><strong>Flow (vowel)</strong> operators specify the axis or traversal mode:<br>
+  – <em>along rows</em> (last axis),<br>
+  – <em>along columns</em> (first axis),<br>
+  – <em>the whole array</em> (flattened), and<br>
+  – <em>each item</em> (one‑at‑a‑time).</p>
+</li>
+<li>
+<p><strong>Final (bottom consonant)</strong> operators define the result form:<br>
+  – <em>sum</em>, <em>max</em>, <em>ascending</em>, <em>descending</em>, <em>positions</em>, <em>present</em> (display), and <em>count up</em>.</p>
+</li>
+</ul>
+<p>These composable primitives enable concise, high‑level array transformations in Garo.</p>
+          </div>
+          <a href="https://garo-lang.interjectedfuture.com/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments show strong enthusiasm for the language’s novel use of Hangul glyphs, with many praising its aesthetic appeal, originality, and potential as a DSL that could be embedded in other languages. Several users note similar experiments using other Unicode scripts and highlight the creative possibilities of Unicode‑based programming. Criticism centers on readability issues—particularly on mobile devices—and on whether repurposing phonemic characters is appropriate, with some finding the documentation confusing or the concept off‑putting. Overall, the response is a mix of admiration for the inventive approach and concerns about usability and clarity.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50809004" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://science.caseyhandmer.com/alzheimers/" target="_blank">I found re-used images in Alzheimer&#39;s papers</a>
+        </h2>
+        <span class="article-meta">
+          657 points • by momentmaker • 56 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>A computational audit of Alzheimer’s research identified widespread image reuse. Using a GPU‑based matcher on ~86 000 open‑access figure images from 28 000 PubMed‑Central papers (≈14 700 with figures) authored by the 200 most‑cited wet‑lab groups, 1 306 candidate duplicate pairs were flagged; after visual review, 17 groups showed clear image recycling that altered experimental claims. Cases include confocal fields reused across different disease models (Isidro Ferrer), brain sections presented as both post‑mortem tissue and cell culture (Walter Lukiw), dendrite images relabeled for mutant amyloid‑β treatment (Tackenberg/Nitsch), Western‑blot strips relabeled for different inhibitors (Golde/Ran), and identical behavioral curves duplicated across pharmacology studies (Kim/Park). The field contains ~260 000 PubMed records, a retraction rate of 0.16 % (twice the overall average), and 421 retractions. Prior scandals involve eight senior researchers with multiple retractions or misconduct findings. The audit cost ≈$100 in token usage, demonstrating that AI‑driven image comparison can uncover latent data integrity issues far cheaper than current NIH spending on Alzheimer’s research.</p>
+          </div>
+          <a href="https://science.caseyhandmer.com/alzheimers/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments acknowledge that image‑reuse detection has uncovered a modest amount of fraud in Alzheimer’s research, viewing it as serious but not catastrophic, and call for broader, low‑cost AI screening and immutable preservation of figures. Opinions diverge on the amyloid hypothesis: some cite extensive supporting evidence and recent therapeutic advances, while others label the evidence weak and attribute stalled progress to fraudulent work. Caregiver perspectives note limited drug benefit and highlight blood‑test diagnostics, and many voices stress the need for systematic auditing, accountability, and improved methodological oversight across the field.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50870018" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+    </div>
+
+    <div class="footer">
+      <p>This digest was generated automatically.</p>
+      
+    </div>
+  </div>
+</body>
+
+</html>
