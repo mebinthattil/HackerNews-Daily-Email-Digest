@@ -1,0 +1,571 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HackerNews Digest</title>
+  <style>
+    /* HackerNews-inspired minimal digest email styles */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #f6f6ef; /* Classic HN background */
+  font-family: Verdana, Geneva, sans-serif; /* HN uses Verdana */
+  -webkit-font-smoothing: antialiased;
+  color: #000000;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.container {
+  max-width: 700px;
+  margin: 0 auto;
+  background-color: #f6f6ef;
+  padding: 10px;
+}
+
+.header {
+  background-color: #ff6600; /* Classic HN orange */
+  padding: 6px;
+  margin-bottom: 20px;
+}
+
+.header h1 {
+  margin: 0;
+  color: #000000;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 4px 8px;
+}
+
+.header .date {
+  margin: 0;
+  padding: 4px 8px;
+  color: #000000;
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.content-body {
+  background-color: #ffffff;
+  border: 1px solid #dddddd;
+  padding: 20px;
+}
+
+.article {
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.article:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.article-title {
+  margin: 0 0 4px 0;
+  font-size: 15px;
+  line-height: 1.3;
+  font-weight: normal;
+}
+
+.article-title a {
+  color: #000000;
+  text-decoration: none;
+}
+
+.article-title a:hover {
+  text-decoration: underline;
+}
+
+.article-meta {
+  font-size: 11px;
+  color: #828282; /* HN gray for metadata */
+  margin-bottom: 12px;
+  display: block;
+}
+
+.section {
+  margin-top: 12px;
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #828282;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 3px;
+}
+
+.summary-content {
+  font-size: 13px;
+  color: #000000;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+/* Summaries are rendered from markdown into sanitized HTML. Give the generated
+   block elements sensible spacing (no `white-space: pre-line` anymore). */
+.summary-content p {
+  margin: 0 0 10px 0;
+}
+
+.summary-content p:last-child {
+  margin-bottom: 0;
+}
+
+.summary-content ul,
+.summary-content ol {
+  margin: 0 0 10px 0;
+  padding-left: 22px;
+}
+
+.summary-content li {
+  margin-bottom: 4px;
+}
+
+.summary-content code {
+  background-color: #f0f0f0;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 12px;
+}
+
+.summary-content pre {
+  background-color: #f0f0f0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  border-radius: 3px;
+}
+
+.summary-content pre code {
+  background: none;
+  padding: 0;
+}
+
+.comments-box {
+  background-color: #f9f9f9;
+  border-left: 3px solid #ff6600;
+  padding: 10px 12px;
+  margin-top: 8px;
+}
+
+.comments-content {
+  font-size: 12px;
+  color: #333333;
+  line-height: 1.6;
+}
+
+.comments-content p {
+  margin: 0 0 8px 0;
+}
+
+.comments-content p:last-child {
+  margin-bottom: 0;
+}
+
+.read-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 11px;
+  color: #ff6600;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.read-link:hover {
+  text-decoration: underline;
+}
+
+.footer {
+  background-color: #f6f6ef;
+  padding: 16px 0;
+  text-align: center;
+  font-size: 11px;
+  color: #828282;
+  margin-top: 20px;
+}
+
+.footer p {
+  margin: 4px 0;
+}
+
+.footer a {
+  color: #000000;
+  text-decoration: underline;
+}
+
+.footer a:hover {
+  color: #ff6600;
+}
+
+/* Mobile responsive */
+@media only screen and (max-width: 600px) {
+  .container {
+    width: 100% !important;
+    padding: 5px;
+  }
+  
+  .content-body {
+    padding: 12px;
+  }
+  
+  .header {
+    padding: 4px;
+  }
+  
+  .header h1 {
+    font-size: 12px;
+    padding: 3px 6px;
+  }
+  
+  .article-title {
+    font-size: 14px;
+  }
+  
+  .summary-content {
+    font-size: 12px;
+  }
+  
+  .comments-content {
+    font-size: 11px;
+  }
+}
+
+/* Better rendering across email clients */
+table {
+  border-collapse: collapse;
+}
+
+a img {
+  border: none;
+}
+
+/* Ensure consistent box model */
+* {
+  box-sizing: border-box;
+}
+
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>HackerNews Digest</h1>
+      <p class="date">December 14, 2026</p>
+    </div>
+
+    <div class="content-body">
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://openai.com/index/meet-skydive/" target="_blank">Skydive</a>
+        </h2>
+        <span class="article-meta">
+          249 points • by amima • 91 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Skydive is a new computer‑use interface integrated into the ChatGPT desktop app for macOS. It lets users issue spoken or typed commands that the GPT‑6 model family executes on the desktop, controlling mouse clicks, typing, and navigation in real time. By streaming a live video feed of the screen and continuous audio tokens to the model, Skydive eliminates the screenshot‑loop used in earlier versions, achieving 17× faster response on the Default tier and 26× on the Fastest tier. Benchmarks on OSWorld 2.1 show task completion in ~2 minutes versus ~11 minutes previously, with accuracy comparable to GPT‑6.1 Terra. Users can see on‑screen overlays with text, drawings, and annotations, adjust cursor speed, and interrupt the agent at any time. Safety checks run in real time, blocking unsafe actions; screen images and microphone audio are not stored, though prompts, a screen‑summary, and flagged actions may be retained. Rollout began for Pro users (excluding the EEA, UK, and Switzerland) and Business Premium users worldwide, with plans for Windows support. Usage limits vary by subscription tier (e.g., Pro 500 Default ≈ 25 hours/week).</p>
+          </div>
+          <a href="https://openai.com/index/meet-skydive/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments show strong interest in the hands‑free, video‑aware AI assistant as a notable technical advance and a potential boost for accessibility, while many see it as a step toward more integrated, voice‑driven computing. Recurrent concerns focus on privacy, the reliance on cloud models, high token‑based costs, and limited platform availability. Skepticism appears about its practical speed and usefulness for typical workflows, especially for users comfortable with keyboards, and doubts are expressed about its impact on existing operating‑system ecosystems. Overall sentiment mixes enthusiasm for the innovation with caution regarding adoption barriers.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50895017" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://api-docs.deepseek.com/zh-cn/updates/" target="_blank">DeepSeek-v4.1-Flash-1214</a>
+        </h2>
+        <span class="article-meta">
+          1484 points • by dares2573 • 109 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>DeepSeek released three model and API updates between October 2026 and December 2026.  </p>
+<ul>
+<li>
+<p><strong>DeepSeek‑V4.1‑Flash‑1214 (2026‑12‑14)</strong> replaces the prior version on web, app and API, keeping the same pricing. Benchmarks show strong gains (Terminal‑Bench 4.1 61.1, OSWorld V2.1 83.3*, THU‑ResearchMath 65.7). The coding agent now matches Claude Code performance, and the model’s CUA (Computer Use Ability) can be combined with DeepSeek Harness, Codex, Claude Code, and OpenCode for automated multi‑step tasks, including 3‑D scene construction and multimedia generation.  </p>
+</li>
+<li>
+<p><strong>API enhancements (2026‑11‑13)</strong> added optional network web‑search, deep‑search, file ingestion (PDF, Office, image), URL reading, and a safety toggle. These capabilities are exposed through <code>deepseek_web_search</code>, <code>deepseek_read_url</code>, and support for Search, Fetch, OCR, ASR, and TTS.  </p>
+</li>
+<li>
+<p><strong>Self‑search API (2026‑10‑17)</strong> opened a dedicated AI‑generated web‑search engine, providing multilingual, real‑time, high‑relevance results with SEO, GEO and AIGC filters, and strict safety checks.  </p>
+</li>
+<li>
+<p><strong>DeepSeek‑V4.1‑Flash‑1017 (earlier 2026)</strong> achieved benchmark scores such as HLE 42.6, Terminal‑Bench 4.0 42.3, DeepSWE 77.0, Chartography 83.0, BabyVision 92.5, demonstrating progressive model improvements.</p>
+</li>
+</ul>
+          </div>
+          <a href="https://api-docs.deepseek.com/zh-cn/updates/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments are overwhelmingly positive about DeepSeek Flash V4.1, highlighting substantial speed, cost‑efficiency and performance gains over previous releases and many competing models, especially in coding and vision tasks. Users appreciate the open‑weight nature, ease of self‑hosting, and the ability to run the model on existing hardware, while noting hardware limits for larger setups and seeking clearer pricing and version naming. A minority raise concerns about benchmark relevance, occasional hallucinations, and the need for broader evaluation, but overall the sentiment favors the model’s rapid progress and affordability.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50889013" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://arm.jonpalmisc.com/?date=20261214" target="_blank">Permission received from Arm to keep running this site</a>
+        </h2>
+        <span class="article-meta">
+          349 points • by tech234a • 16 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Jon's Arm® Instruction Set Architecture Reference is a community‑maintained site offering searchable documentation for the Armv8‑A and Armv9‑A architectures. The original Arm documentation is linked separately. Users can locate any instruction or system register via a search field present on each page, or navigate the full listings manually. A notice explains that the site remained online after a takedown attempt, having secured permission from Arm to continue operating. The page also warns that the search field requires WebAssembly support; browsers lacking this capability (or with it disabled, e.g., Apple’s Lockdown Mode) will not display the search interface.</p>
+          </div>
+          <a href="https://arm.jonpalmisc.com/?date=20261214" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments express overall approval of the recent resolution with ARM, highlighting that a modest legal disclaimer allowed the site to remain operational. Contributors note the distinction between trademark and copyright concerns, criticize past heavy‑handed enforcement, and appreciate the willingness of ARM’s legal team to negotiate. There is a shared desire for more insight into ARM’s internal decision‑making, while optimism remains that the compromise benefits both the community and the company.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50894458" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://gemini.google/overview/agent/" target="_blank">Gemini Agent</a>
+        </h2>
+        <span class="article-meta">
+          162 points • by asdfologist • 42 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The New Gemini agent is a proactive AI chat assistant that integrates directly with Google Workspace applications—Gmail, Google Calendar, and Drive—without requiring external services. In the United States, Canada, and Australia, the agent can place calls to local businesses, and U.S. users can complete purchases using Google Pay. The accompanying visual assets consist of a series of country‑flag images, indicating the service’s global presence across regions in North America, South America, Europe, Africa, the Middle East, Asia, and Oceania. These visuals suggest that while core interactive features (business calls, Google Pay) are limited to the three listed markets, the Gemini agent itself is displayed as available or recognized in a broad international set of jurisdictions.</p>
+          </div>
+          <a href="https://gemini.google/overview/agent/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments emphasize limited regional availability, with users outside the United States, Canada, Australia and South Korea expressing frustration over the lack of access and unclear sign‑up procedures. Many voice concerns about Google’s frequent rebranding, potential account lockouts, data‑privacy risks, and vendor lock‑in, preferring alternatives such as Claude, OpenAI or self‑hosted agents. Positive remarks note the agent’s proactive assistance and integration with Google services, but overall sentiment leans toward skepticism about reliability, security, and the long‑term stability of Google’s AI offerings.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50893169" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://www.lighthousereports.com/investigation/hidden-exploits/" target="_blank">US cybersecurity firm Kryptos Logic provided code which powered Predator spyware</a>
+        </h2>
+        <span class="article-meta">
+          123 points • by bhrlady • 5 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The 2017 WannaCry ransomware was halted by a “kill switch” discovered by Kryptos Logic, a Los Angeles‑based cybersecurity firm founded by Salim Neino. After the attack, Kryptos Logic shifted into the zero‑day market, supplying previously unknown iOS and Android vulnerabilities to Intellexa—a spyware firm linked to the Predator platform. Court filings and internal records show that in early 2020 Intellexa entered a long‑term revenue‑sharing agreement with Kryptos Logic, acquiring exploits codenamed Smack, Crank, Molly and Yaba, which kept Predator functional despite frequent vendor patches. Predator was used to infiltrate phones in Egypt, Greece, Sudan, Kazakhstan, Vietnam, Saudi Arabia, Mozambique and other countries, targeting politicians, journalists and activists. While the U.S. Commerce Department placed Intellexa on an entity list (2023) and the Treasury sanctioned its leadership (2024), Kryptos Logic asserted it had ceased cooperation; technical analysis confirms it continued providing exploits through at least 2024. The report highlights a small, lucrative global market for zero‑days—estimated at ~400 capable researchers—served by brokers such as Zerodium and Maor Shwartz, and notes that current voluntary industry codes remain inadequate for curbing the spyware crisis.</p>
+          </div>
+          <a href="https://www.lighthousereports.com/investigation/hidden-exploits/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments focus on the growing visibility of a market for zero‑day exploits, noting that U.S. export‑control rules exist but enforcement appears limited and under‑resourced, creating a perceived regulatory gap. Contributors express concern that exploit tools are becoming more widely accessible, with the rise of AI intensifying potential impact. There is criticism of the alignment between profit‑driven software development, intelligence agencies, and the continued availability of vulnerabilities, while recent ownership changes involving a U.S. investment group and political figures are seen as potentially extending influence over controversial surveillance firms.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50893491" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://ethanmarcotte.com/wrote/no-home/" target="_blank">No home</a>
+        </h2>
+        <span class="article-meta">
+          82 points • by mikhael • 13 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Ethan Marcotte describes encountering an unexpected microphone icon and permission prompt while working in a design application. The modal, titled “What are you trying to do?”, offered options such as “Create variants” and “Make an alternate color scheme” and displayed a blue microphone icon that, when clicked, triggered macOS’s microphone‑access dialog. Marcotte declined the request, confirming the app was not actively recording. He uses the incident to illustrate broader concerns about product decisions that embed surveillance‑related features, questioning whether teams consider privacy implications and how trade‑offs are prioritized during development. The piece also critiques the proliferation of permission prompts across operating systems and applications, the difficulty of interpreting end‑user license agreements and privacy policies, and the perceived erosion of user control over data collection. Marcotte calls for a tech industry that avoids embedding audio‑surveillance capabilities in routine software tools.</p>
+          </div>
+          <a href="https://ethanmarcotte.com/wrote/no-home/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments convey a strong, unified frustration with intrusive and focus‑stealing interfaces, mandatory pop‑ups, and opaque privacy prompts that disrupt workflow and erode trust. Users repeatedly cite examples such as forced notification sounds, AI‑driven suggestion dialogs, and automatic changelog tabs, describing them as excessive, time‑consuming, and often unnecessary. There is a consensus that developers should prioritize clear consent, respect user choices, and avoid measuring misleading engagement metrics, while also calling for more accountability—preferably by naming specific applications that consistently exhibit these user‑hostile behaviors.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50894248" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://nee.lv/2021/02/28/How-I-cut-GTA-Online-loading-times-by-70/" target="_blank">I cut GTA Online loading times by 70% (2021)</a>
+        </h2>
+        <span class="article-meta">
+          88 points • by ohy • 10 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The author measured GTA Online’s loading time (~6 min on a 2015‑era PC) and found the bottleneck was not disk or network but a single‑core CPU task that ran for several minutes. Using a stack‑sampling profiler, two hotspots were identified:</p>
+<p>1. Parsing a ~10 MB JSON “net‑shop catalog” with <code>sscanf</code>/<code>strlen</code>, which scans the string byte‑by‑byte.
+2. Inserting each of the ~63 k catalog items into a custom array that performs a full linear search for duplicate hashes before every insertion, resulting in an ≈ O(n²) ≈ 2 × 10⁹ comparisons despite all hashes being unique.</p>
+<p>The author implemented DLL hooks that cached <code>strlen</code> results and bypassed the duplicate‑check, inserting items directly. After applying both patches the load time fell to ~1 min 50 s (≈ 70 % reduction). Rockstar later confirmed the issue and released a fix that eliminated the slow JSON parsing and de‑duplication code.</p>
+          </div>
+          <a href="https://nee.lv/2021/02/28/How-I-cut-GTA-Online-loading-times-by-70/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments collectively praise the technical achievement and view the post as a standout example of deep performance analysis, often recalling similar personal experiences with low‑level optimization. Many express frustration with large‑company development practices, noting that siloed teams and lack of cross‑functional oversight can let obvious problems persist despite being widely known. There is speculation that insufficient familiarity with the game mode and internal priorities contributed to the delay in fixing the slow JSON parser, alongside a call for dedicated roles to review end‑to‑end product performance.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50893962" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://status.cloud.microsoft/#2026-12-14" target="_blank">Service Degradation on Microsoft 365</a>
+        </h2>
+        <span class="article-meta">
+          197 points • by rmedaer • 37 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The input consists solely of the heading “Microsoft service health status” and contains no additional text, data, or description. Consequently, there are no details about service categories, incident reports, outage timelines, performance metrics, or operational insights to extract. No status indicators, technical specifications, or actionable information are present in the excerpt. The summary therefore acknowledges only the presence of the title and the absence of substantive content beyond it.</p>
+          </div>
+          <a href="https://status.cloud.microsoft/#2026-12-14" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments convey a predominantly negative view of the recent Microsoft 365 disruption, describing it as a significant reliability failure affecting many users in Europe. Contributors point to network‑level problems in Azure services, cite high error rates, and note that other platforms (e.g., OpenAI) experienced similar issues, suggesting shared infrastructure faults. There is widespread criticism of Microsoft’s reliance on AI and perceived management decisions, along with calls for more resilient or federated email options and alternative solutions. Minor acknowledgment that Outlook remained functional appears.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50891222" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://status.hashicorp.com" target="_blank">HashiCorp HCP Terraform is still down after the weekend</a>
+        </h2>
+        <span class="article-meta">
+          412 points • by Atreiden • 41 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The page titled “HashiCorp Services Status” presents information related to HashiCorp’s Private Container Registry service. It contains a primary heading identifying the Private Container Registry, repeated for emphasis. An “Images and Visual Content” section follows, referencing a single visual element labeled “Image 1” with the alt‑text description “HashiCorp Services.” No further textual details, status indicators, metrics, or operational updates are provided beyond these headings and the image reference. The layout consists solely of the title, repeated service name, and the image placeholder, indicating a minimalistic status page structure without substantive content.</p>
+          </div>
+          <a href="https://status.hashicorp.com" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments collectively express strong criticism of HashiCorp’s recent service outage and perceived mishandling of a security incident, attributing blame to IBM’s acquisition and communication failures. Users report loss of trust, concerns over exposed secrets, and a push to migrate off Terraform Cloud to self‑hosted or alternative solutions such as Atlantis, alchemy.run, or GPT‑driven tools. There is also emphasis on maintaining manual deployment capabilities, improving documentation, and questioning the reliability of large SaaS infrastructure providers. Overall sentiment is negative and focused on seeking more resilient, transparent options.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50889233" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://peachsim.com/why" target="_blank">Simulating iOS and Android</a>
+        </h2>
+        <span class="article-meta">
+          33 points • by nwienert • 2 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Peach’s rendering stack isolates per‑frame native code (layout, text, painting, scrolling, gestures, animation clocks, compositor, system chrome) from higher‑level JavaScript, which is limited to the app and its framework. The codebase is split into four language boundaries:  </p>
+<ul>
+<li><strong>C++</strong> implements the engine core (scene, layout, Liquid Glass, input, animation, compositor) compiled to WebAssembly for browsers or a static library for native hosts.  </li>
+<li><strong>Swift</strong> wraps Apple frameworks (Foundation, UIKit, SwiftUI, Core Data, SceneKit) and commits scene nodes directly to the core without JavaScript mediation.  </li>
+<li><strong>Objective‑C++</strong> provides host glue on Apple platforms (Metal surfaces, display link, runtime).  </li>
+<li><strong>TypeScript</strong> handles boot, page workers, and one‑off services (clipboard, permissions, networking) kept off the frame path.  </li>
+</ul>
+<p>The frame loop shares a single frame number and timestamp across subsystems, draining input, waking the app, stepping animations, performing layout, painting, and presenting in strict order; missed deadlines increment a counter rather than dropping frames. In browsers, workers communicate via shared memory; on macOS the core runs in a single process driven by the display link.  </p>
+<p>Peach employs model/presentation layers to separate target positions from current visual states, allowing native springs to continue smoothly even when JavaScript is blocked. Retained‑layer rendering caches rasterized views, reducing GPU work and improving latency (e.g., glass‑menu animation from 30 ms to ~10 ms). Text measurement matches React Native’s padding quirks and uses Core Text metrics with fractional glyph advances for precise layout.</p>
+          </div>
+          <a href="https://peachsim.com/why" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments express cautious interest in the product’s potential but highlight significant concerns. Viewers note that the homepage demo runs slowly with low frame rates and exhibits bugs, suggesting performance problems. Pricing uncertainty is raised, with references to pay‑as‑you‑go and enterprise options, leading some to view cost as possibly prohibitive. Additionally, perceived lack of transparency from the company is cited as a trust issue, prompting a few respondents to reject the product outright despite its intriguing features.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50894740" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+    </div>
+
+    <div class="footer">
+      <p>This digest was generated automatically.</p>
+      
+    </div>
+  </div>
+</body>
+
+</html>
