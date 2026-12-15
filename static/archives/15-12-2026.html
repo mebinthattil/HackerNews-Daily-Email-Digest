@@ -1,0 +1,573 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HackerNews Digest</title>
+  <style>
+    /* HackerNews-inspired minimal digest email styles */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #f6f6ef; /* Classic HN background */
+  font-family: Verdana, Geneva, sans-serif; /* HN uses Verdana */
+  -webkit-font-smoothing: antialiased;
+  color: #000000;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.container {
+  max-width: 700px;
+  margin: 0 auto;
+  background-color: #f6f6ef;
+  padding: 10px;
+}
+
+.header {
+  background-color: #ff6600; /* Classic HN orange */
+  padding: 6px;
+  margin-bottom: 20px;
+}
+
+.header h1 {
+  margin: 0;
+  color: #000000;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 4px 8px;
+}
+
+.header .date {
+  margin: 0;
+  padding: 4px 8px;
+  color: #000000;
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.content-body {
+  background-color: #ffffff;
+  border: 1px solid #dddddd;
+  padding: 20px;
+}
+
+.article {
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.article:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.article-title {
+  margin: 0 0 4px 0;
+  font-size: 15px;
+  line-height: 1.3;
+  font-weight: normal;
+}
+
+.article-title a {
+  color: #000000;
+  text-decoration: none;
+}
+
+.article-title a:hover {
+  text-decoration: underline;
+}
+
+.article-meta {
+  font-size: 11px;
+  color: #828282; /* HN gray for metadata */
+  margin-bottom: 12px;
+  display: block;
+}
+
+.section {
+  margin-top: 12px;
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #828282;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 3px;
+}
+
+.summary-content {
+  font-size: 13px;
+  color: #000000;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+/* Summaries are rendered from markdown into sanitized HTML. Give the generated
+   block elements sensible spacing (no `white-space: pre-line` anymore). */
+.summary-content p {
+  margin: 0 0 10px 0;
+}
+
+.summary-content p:last-child {
+  margin-bottom: 0;
+}
+
+.summary-content ul,
+.summary-content ol {
+  margin: 0 0 10px 0;
+  padding-left: 22px;
+}
+
+.summary-content li {
+  margin-bottom: 4px;
+}
+
+.summary-content code {
+  background-color: #f0f0f0;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 12px;
+}
+
+.summary-content pre {
+  background-color: #f0f0f0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  border-radius: 3px;
+}
+
+.summary-content pre code {
+  background: none;
+  padding: 0;
+}
+
+.comments-box {
+  background-color: #f9f9f9;
+  border-left: 3px solid #ff6600;
+  padding: 10px 12px;
+  margin-top: 8px;
+}
+
+.comments-content {
+  font-size: 12px;
+  color: #333333;
+  line-height: 1.6;
+}
+
+.comments-content p {
+  margin: 0 0 8px 0;
+}
+
+.comments-content p:last-child {
+  margin-bottom: 0;
+}
+
+.read-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 11px;
+  color: #ff6600;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.read-link:hover {
+  text-decoration: underline;
+}
+
+.footer {
+  background-color: #f6f6ef;
+  padding: 16px 0;
+  text-align: center;
+  font-size: 11px;
+  color: #828282;
+  margin-top: 20px;
+}
+
+.footer p {
+  margin: 4px 0;
+}
+
+.footer a {
+  color: #000000;
+  text-decoration: underline;
+}
+
+.footer a:hover {
+  color: #ff6600;
+}
+
+/* Mobile responsive */
+@media only screen and (max-width: 600px) {
+  .container {
+    width: 100% !important;
+    padding: 5px;
+  }
+  
+  .content-body {
+    padding: 12px;
+  }
+  
+  .header {
+    padding: 4px;
+  }
+  
+  .header h1 {
+    font-size: 12px;
+    padding: 3px 6px;
+  }
+  
+  .article-title {
+    font-size: 14px;
+  }
+  
+  .summary-content {
+    font-size: 12px;
+  }
+  
+  .comments-content {
+    font-size: 11px;
+  }
+}
+
+/* Better rendering across email clients */
+table {
+  border-collapse: collapse;
+}
+
+a img {
+  border: none;
+}
+
+/* Ensure consistent box model */
+* {
+  box-sizing: border-box;
+}
+
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>HackerNews Digest</h1>
+      <p class="date">December 15, 2026</p>
+    </div>
+
+    <div class="content-body">
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://github.com/lostfnm/hotd0g" target="_blank">Researcher releases iOS zero-day after no response from Apple</a>
+        </h2>
+        <span class="article-meta">
+          1594 points • by edent • 88 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Hotd0g is a sandbox‑escape exploit for iOS 15.0‑27.3 (RC) that grants read/write access to /private/var/mobile/Containers, /Media, and /Library (excluding Keychain, TCC, and live Health). The attack chains two components:</p>
+<ul>
+<li>
+<p><strong>siriactionsd</strong> exposes the XPC service com.apple.siri.VoiceShortcuts.xpc. Its method <code>-[VCVoiceShortcutManagerAccessWrapper resolveBookmarkData:completion:]</code> resolves arbitrary bookmark data without checking the <code>allowFileBookmarksAccess</code> flag that protects other similar APIs. The bookmark format (<code>fp:/&lt;blob&gt;/&lt;provider&gt;/&lt;domain&gt;/&lt;item&gt;</code>) includes a provider field that can be forged.</p>
+</li>
+<li>
+<p>By supplying a forged bookmark with the provider set to <strong>PhotosFileProvider</strong> and the item set to a traversal path (e.g., <code>../../../../Data/Application</code>), the exploit obtains a sandbox extension that traverses out of the provider’s tree into the system containers. The same technique works with LocalStorage by resolving an inode (<code>fid=&lt;inode&gt;</code>) via <code>fsgetpath</code> to reach /Library.</p>
+</li>
+</ul>
+<p>The author reported the vulnerability on 24 July 2026, received no response, and consequently disclosed it as a 0‑day.</p>
+          </div>
+          <a href="https://github.com/lostfnm/hotd0g" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments largely criticize Apple’s handling of the reported zero‑day, describing a prolonged, opaque response that leaves researchers feeling forced to disclose publicly. Reviewers note the company’s limited QA, slow bug‑bounty communication, and resource allocation choices as contributors to the problem, while also citing the surge in AI‑generated reports that overwhelm security teams. Some suggest possible internal prioritization or external exploitation as reasons for delay. A minority acknowledge Apple’s financial capacity and occasional rapid fixes, but overall sentiment calls for improved transparency, faster remediation, and better support for security researchers.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50906571" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://www.health100.com/phr_privacy_policy" target="_blank">CVS&#39;s Mandatory Prescription App Trains AI/sells ads based on your health info</a>
+        </h2>
+        <span class="article-meta">
+          211 points • by sklargh • 17 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The provided input contains only a title, “Health100 – Reimagining Healthcare,” and no additional content to summarize.</p>
+          </div>
+          <a href="https://www.health100.com/phr_privacy_policy" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments express confusion and skepticism about the CVS Health/Health100 app’s status, with most users concluding it remains optional despite occasional prompts suggesting otherwise. The removal of a “fast lane” and the introduction of kiosks are seen as inconvenient, and the app’s usability is widely criticized for technical glitches. Privacy concerns dominate, focusing on data sharing for advertising and AI training and questioning HIPAA compliance. Overall sentiment is distrustful of corporate motives and dissatisfied with the user experience, while acknowledging that traditional prescription channels still exist.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50910525" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://blog.comma.ai/openpilot1.0/" target="_blank">OpenPilot 1.0</a>
+        </h2>
+        <span class="article-meta">
+          464 points • by aghuang • 44 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>openpilot 1.0 is an end‑to‑end driver assistance system that learns steering and acceleration from 10 million minutes of human driving video, without explicit rule programming. It includes a vision‑based driver‑monitoring unit that detects inattentiveness and sleep, operating continuously even when disengaged. The software supports 335 models from 26 manufacturers (e.g., Toyota, Hyundai, Ford, Rivian) and installs via the comma four hardware in roughly five minutes, effectively upgrading factory cruise control. openpilot’s research, datasets, and code are publicly available and free to use, fork, or ship. It became the first real‑world deployed end‑to‑end policy, adding steering in 2021, acceleration beta in 2022, and full combined control in version 1.0. On NVIDIA’s driving benchmark, it attains state‑of‑the‑art performance relative to open‑source models such as NVIDIA Alpamayo and Qwen‑Drive.</p>
+          </div>
+          <a href="https://blog.comma.ai/openpilot1.0/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments show strong appreciation for the system’s ability to reduce driver fatigue and improve daily commutes, with many users reporting noticeable convenience and long‑term satisfaction. At the same time, concerns recur about safety, limited training data, edge‑case handling, and the reliance on a single front‑facing camera that may miss surrounding traffic. Users note compatibility restrictions, legal and liability uncertainties, and privacy considerations, while expressing mixed feelings toward the founder’s persona and the feasibility of full autonomy. Overall, enthusiasm is tempered by calls for more data, broader support, and rigorous safety validation.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50909348" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" target="_blank">Gemini Decision 2</a>
+        </h2>
+        <span class="article-meta">
+          63 points • by ravenical • 8 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Gemini Decision 2 is the newest decision‑model offering from Google AI, positioned at the top of the Artificial Analysis Decision Index (score 79). It improves multimodal and long‑context (up to 256 K tokens) accuracy, especially on multi‑step reasoning, rubric scoring, and multilingual tasks, while reducing API latency to 120–170 ms—faster than Gemini Decision 1. Unlike generative models, the decision model ingests text, images, audio, video, or PDFs together with fixed questions and returns probability scores for each option in a single pass, enabling hundreds of yes/no, multiple‑choice, or rubric queries per input within milliseconds. The service is available via the Gemini Decisions API in Google AI Studio and in public preview for Gemini for Business, priced at $0.10 per 1 M input tokens with no output‑token charge. Since its launch last month, over 30 billion decisions have been processed by internal and external teams.</p>
+          </div>
+          <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments show mixed reactions to the new decision‑model releases. Users note curiosity about whether the updates will improve determinism and reliability, especially for lower‑cost models that currently lag behind larger providers. Some express confusion over staggered beta releases and perceive possible hype. Positive remarks highlight Google’s progress and enjoyment of Gemini’s capabilities, while others point out functional gaps, such as the need for additional agents to generate opinions. Overall sentiment balances cautious optimism about practical verification uses with skepticism about rollout timing and completeness.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50911482" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="" target="_blank">Show HN: Dedalus Machines – Putting the E back in EC2</a>
+        </h2>
+        <span class="article-meta">
+          71 points • by windsor • 14 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p><em>No summary available for this story.</em></p>
+          </div>
+          <a href="" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The responses convey cautious enthusiasm for the elastic compute approach, noting its appealing “scale‑to‑zero” model and potential to simplify environment management. Repeated concerns focus on pricing competitiveness, possible performance bottlenecks from object‑storage‑backed filesystems, reliability of automatic sleep during active workloads, and the handling of writes and checkpoints. Questions also arise about underlying infrastructure, required learning, GPU support, prepaid billing options, and how the offering differs from existing sandbox or serverless platforms. Overall sentiment is intrigued but seeks clarification on cost, stability, and practical limitations.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50905886" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="" target="_blank">Ask HN: How do I stop getting dumber</a>
+        </h2>
+        <span class="article-meta">
+          528 points • by akapadia4 • 210 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p><em>No summary available for this story.</em></p>
+          </div>
+          <a href="" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments converge on a cautious optimism: AI is valuable for accelerating learning and handling repetitive tasks, but developers should retain hands‑on coding, architecture, and review work to preserve deep understanding. Many stress personal or side projects, manual practice, and Socratic use of AI to avoid skill atrophy and repay cognitive debt. Emphasis is placed on staying curious, exploring non‑programming interests, and maintaining responsibility for design choices. Overall, the consensus advises balancing AI assistance with active, low‑level work to ensure continued growth and expertise.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50906074" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://github.com/rfgplk/fibmalloc" target="_blank">Fibmalloc, the new fastest general-purpose memory allocator</a>
+        </h2>
+        <span class="article-meta">
+          131 points • by rfgplk • 10 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>fibmalloc is a header‑only C++23 memory allocator designed for low‑latency workloads such as game engines and servers. It replaces abcmalloc’s TLSF + binary‑buddy scheme with per‑worker size‑class runs for small objects and a Fibonacci buddy allocator for page‑sized blocks, adding guard pages and out‑of‑band metadata. Key features include per‑worker arenas with inbox/bitmap overflow for cross‑thread frees, write‑prefaulted windows provisioned by byte budget or class demand, and temporal allocation controls (launder, retire, freeze_sheet). The API mirrors abc::alloc/dealloc and provides C symbols (malloc, free, aligned_alloc, etc.) plus extensions for aligned, temporal, and inspection operations. Build steps involve cloning the repo, running scripts/standalone.py to produce libfibmalloc.{so,a} and the header, with optional --headers‑only or custom prefixes. Configuration macros (e.g., FIBMALLOC_BYTES_PER_WORKER, FIBMALLOC_RUN_BATCH) control window size, retention budget, and hint tables. Benchmarks on x86‑64 show fibmalloc achieving lower latency than glibc, mimalloc, jemalloc, TCMalloc, and oneTBB across 18 request sizes, with higher RSS efficiency and reduced fragmentation. Supports freestanding builds on amd64, i386, ARMv7, and AArch64.</p>
+          </div>
+          <a href="https://github.com/rfgplk/fibmalloc" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments focus on the trade‑off between allocation speed and memory fragmentation, noting that fast allocators often increase waste but are acceptable for short‑lived allocations. Multiple users reference specific allocators—jemalloc, Hoard, talloc, TCMalloc, mimalloc, rpmalloc—and compare their performance, with several citing mimalloc’s strong results for long‑running services and minimal overhead. There is a recurring request for quantitative metrics such as wastage percentages across allocation‑size distributions. Additionally, the README’s length and format receive criticism for being overly dense, while a custom allocator example is mentioned as a successful niche solution.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50907779" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://go.dev/blog/llm-era" target="_blank">Go Contributions in the LLM Era</a>
+        </h2>
+        <span class="article-meta">
+          284 points • by technics256 • 18 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Early 2026 saw generative AI capable of expert‑level code creation, leading to a surge in LLM‑generated contributions across open‑source projects. In the Go project, total change lists have more than doubled over the past three months, “casual” contributions have tripled, and their acceptance rate has fallen to ~30 %. Because LLM output can be produced with minimal project knowledge, maintainers now face a disproportionate review workload, threatening Go’s core values of simplicity, legibility, and long‑term maintainability.</p>
+<p>The Go project therefore mandates that contributors:</p>
+<ul>
+<li>Self‑review all code, documentation, and bug reports, curating any LLM‑generated material.</li>
+<li>Ensure compliance with Go’s style and be able to explain every changed line.</li>
+<li>List only human authors; AI tools cannot be co‑authors or sign the CLA.</li>
+<li>Provide concise, hand‑written CL descriptions and clearly state the impact of bugs or fixes.</li>
+<li>Mark unfinished LLM drafts (e.g., “WIP”) appropriately.</li>
+</ul>
+<p>Non‑compliant submissions may be closed, and repeat offenders can be banned. The project is exploring technical aids such as an AGENTS.md file and self‑attestation mechanisms, aligning its policy with similar AI‑use guidelines in Flutter, LLVM, and the Bytecode Alliance.</p>
+          </div>
+          <a href="https://go.dev/blog/llm-era" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments express cautious optimism about integrating LLM‑generated code into open‑source projects, emphasizing that human review and deep understanding remain essential, especially for safety‑critical software. Contributors favor a balanced approach that leverages AI assistance while requiring self‑review, concise hand‑written summaries, and accountability mechanisms such as reputation or mentorship. There is disagreement about strict bans versus permissive policies, and a perception of a split between foundational infrastructure, which demands rigorous scrutiny, and user‑facing applications that tolerate more automated contributions. Overall, the consensus leans toward combining AI efficiency with disciplined human oversight.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50905666" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://jo3-l.dev/posts/chonky-sdk/" target="_blank">The Anthropic and OpenAI SDKs blew up my Go binary size by 75 MB</a>
+        </h2>
+        <span class="article-meta">
+          147 points • by jo3_l • 33 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The author’s Go project, which makes simple LLM API calls, produced a binary &gt;100 MB; ~75 MB originated from the Anthropic and OpenAI SDKs. The size increase is caused by two factors:</p>
+<ul>
+<li>
+<p><strong>Go linker limitation</strong> – any use of runtime reflection disables dead‑code elimination (DCE). The project includes the standard <code>html/template</code> package, which relies on reflection to access fields and methods of values such as <code>openai.Client</code> and <code>anthropic.Client</code>. This forces the linker to retain all exported methods of those clients, inflating the binary (≈500 service methods).</p>
+</li>
+<li>
+<p><strong>SDK design choices</strong> – both SDKs generate large codebases and register union‑type discriminators via <code>init</code> functions. These initializers reference all response variants (e.g., <code>AudioVoiceNewParams</code>) even when unused, preventing DCE from removing them.</p>
+</li>
+</ul>
+<p>Removing <code>html/template</code> reduced SDK contributions (Anthropic 8 MB, OpenAI 25 MB) but substantial size remained due to the SDKs’ initialization patterns. Direct HTTP calls bypassed the SDKs, restoring a small binary. The author argues that SDK maintainers should address these issues to avoid unnecessary bloat.</p>
+          </div>
+          <a href="https://jo3-l.dev/posts/chonky-sdk/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments converge on criticism of AI SDKs for excessive binary size and resource consumption, with many developers favoring direct HTTP calls or minimal wrappers to avoid bloat. While a few acknowledge SDKs’ usefulness for handling complex streaming, multipart requests, and type safety, the prevailing view stresses the need for slimmer packages, better dead‑code elimination, and open API specifications rather than heavyweight vendor libraries. Suggestions include endpoint‑only SDKs, pluggable frameworks, and community tools that replace large SDKs with lightweight, provider‑agnostic code.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50906767" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://www.sarsen.org/2026/09/historic-englands-photos-didnt-vanish.html" target="_blank">Historic England&#39;s Vanishing Archive</a>
+        </h2>
+        <span class="article-meta">
+          24 points • by e5jh • 1 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p><em>No summary available for this story.</em></p>
+          </div>
+          <a href="https://www.sarsen.org/2026/09/historic-englands-photos-didnt-vanish.html" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The sole entry consists only of a bracketed term without any explanatory text, providing no discernible sentiment, topic, or viewpoint. Because it lacks substantive language, it does not convey opinions, arguments, or emotions that could be aggregated or contrasted. Consequently, there are no identifiable themes, patterns, or consensus to report from the comments.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50870960" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+    </div>
+
+    <div class="footer">
+      <p>This digest was generated automatically.</p>
+      
+    </div>
+  </div>
+</body>
+
+</html>
