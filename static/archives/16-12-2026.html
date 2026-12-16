@@ -1,0 +1,552 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HackerNews Digest</title>
+  <style>
+    /* HackerNews-inspired minimal digest email styles */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #f6f6ef; /* Classic HN background */
+  font-family: Verdana, Geneva, sans-serif; /* HN uses Verdana */
+  -webkit-font-smoothing: antialiased;
+  color: #000000;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.container {
+  max-width: 700px;
+  margin: 0 auto;
+  background-color: #f6f6ef;
+  padding: 10px;
+}
+
+.header {
+  background-color: #ff6600; /* Classic HN orange */
+  padding: 6px;
+  margin-bottom: 20px;
+}
+
+.header h1 {
+  margin: 0;
+  color: #000000;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 4px 8px;
+}
+
+.header .date {
+  margin: 0;
+  padding: 4px 8px;
+  color: #000000;
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.content-body {
+  background-color: #ffffff;
+  border: 1px solid #dddddd;
+  padding: 20px;
+}
+
+.article {
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.article:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.article-title {
+  margin: 0 0 4px 0;
+  font-size: 15px;
+  line-height: 1.3;
+  font-weight: normal;
+}
+
+.article-title a {
+  color: #000000;
+  text-decoration: none;
+}
+
+.article-title a:hover {
+  text-decoration: underline;
+}
+
+.article-meta {
+  font-size: 11px;
+  color: #828282; /* HN gray for metadata */
+  margin-bottom: 12px;
+  display: block;
+}
+
+.section {
+  margin-top: 12px;
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #828282;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 3px;
+}
+
+.summary-content {
+  font-size: 13px;
+  color: #000000;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+/* Summaries are rendered from markdown into sanitized HTML. Give the generated
+   block elements sensible spacing (no `white-space: pre-line` anymore). */
+.summary-content p {
+  margin: 0 0 10px 0;
+}
+
+.summary-content p:last-child {
+  margin-bottom: 0;
+}
+
+.summary-content ul,
+.summary-content ol {
+  margin: 0 0 10px 0;
+  padding-left: 22px;
+}
+
+.summary-content li {
+  margin-bottom: 4px;
+}
+
+.summary-content code {
+  background-color: #f0f0f0;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 12px;
+}
+
+.summary-content pre {
+  background-color: #f0f0f0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  border-radius: 3px;
+}
+
+.summary-content pre code {
+  background: none;
+  padding: 0;
+}
+
+.comments-box {
+  background-color: #f9f9f9;
+  border-left: 3px solid #ff6600;
+  padding: 10px 12px;
+  margin-top: 8px;
+}
+
+.comments-content {
+  font-size: 12px;
+  color: #333333;
+  line-height: 1.6;
+}
+
+.comments-content p {
+  margin: 0 0 8px 0;
+}
+
+.comments-content p:last-child {
+  margin-bottom: 0;
+}
+
+.read-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 11px;
+  color: #ff6600;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.read-link:hover {
+  text-decoration: underline;
+}
+
+.footer {
+  background-color: #f6f6ef;
+  padding: 16px 0;
+  text-align: center;
+  font-size: 11px;
+  color: #828282;
+  margin-top: 20px;
+}
+
+.footer p {
+  margin: 4px 0;
+}
+
+.footer a {
+  color: #000000;
+  text-decoration: underline;
+}
+
+.footer a:hover {
+  color: #ff6600;
+}
+
+/* Mobile responsive */
+@media only screen and (max-width: 600px) {
+  .container {
+    width: 100% !important;
+    padding: 5px;
+  }
+  
+  .content-body {
+    padding: 12px;
+  }
+  
+  .header {
+    padding: 4px;
+  }
+  
+  .header h1 {
+    font-size: 12px;
+    padding: 3px 6px;
+  }
+  
+  .article-title {
+    font-size: 14px;
+  }
+  
+  .summary-content {
+    font-size: 12px;
+  }
+  
+  .comments-content {
+    font-size: 11px;
+  }
+}
+
+/* Better rendering across email clients */
+table {
+  border-collapse: collapse;
+}
+
+a img {
+  border: none;
+}
+
+/* Ensure consistent box model */
+* {
+  box-sizing: border-box;
+}
+
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>HackerNews Digest</h1>
+      <p class="date">December 16, 2026</p>
+    </div>
+
+    <div class="content-body">
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://cloud-lab-lovis.vercel.app" target="_blank">Volumetric clouds in WebGL 2, rendered in real time in the browser</a>
+        </h2>
+        <span class="article-meta">
+          250 points • by Ericuka • 29 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The page introduces a “Cloud Lab” focused on creating volumetric sky environments. It indicates a loading phase labeled “Preparing the sky…” and references a set of “Flight controls,” suggesting interactive tools for navigating or manipulating the generated sky. No further technical details are provided.</p>
+          </div>
+          <a href="https://cloud-lab-lovis.vercel.app" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments collectively express strong admiration for the visual quality and detail of the cloud rendering, noting its impressive lighting, scattering, and overall aesthetics. Several contributors request deeper technical insight, asking about the rendering methods, noise algorithms, and why WebGL 2 was chosen over WebGPU, while others point out missing physical realism such as thermal dynamics and condensation. A few users report practical issues, including GPU‑related jitter on Windows and limited mobile support. Additional remarks touch on hosting choices and unrelated observations.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50917360" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://blog.ui.com/article/introducing-unifi-remote" target="_blank">Ubiquiti Introduces UniFi Remote and Hardware KVM</a>
+        </h2>
+        <span class="article-meta">
+          76 points • by reimertz • 11 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>UniFi Remote is a PoE‑powered hardware KVM that provides remote access at the BIOS level, supporting 4K video output via HDMI and USB‑C. It enables keyboard, mouse, and USB disk interaction even when the host computer cannot fully boot. Optional accessories add remote power control, serial console connectivity, and USB file sharing. The system scales to an eight‑unit rackmount configuration, allowing multiple users to share remote access to critical machines. Key features include: • 4K remote video over HDMI/USB‑C • BIOS‑level KVM with USB storage support • Expandable power and serial modules • Multi‑user capability • Rackmount scalability up to eight units.</p>
+          </div>
+          <a href="https://blog.ui.com/article/introducing-unifi-remote" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments show mixed reactions to the JetKVM Mini. Reviewers appreciate its low price, functionality, polished design and open‑source nature, noting it meets basic KVM needs and fits well with home setups such as Mac minis. However, many express reservations about relying on Ubiquiti‑based solutions, citing concerns over vendor lock‑in, infrequent security updates and outdated components, and they favor fully open‑source hardware alternatives like ESPKVM. Overall, the device is viewed as a capable, affordable option, but its integration with Ubiquiti raises security and support doubts.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50918356" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://arxiv.org/abs/2612.23815" target="_blank">Decoupling the Unix Dynamic Linker from the C Library</a>
+        </h2>
+        <span class="article-meta">
+          24 points • by mfrw • 3 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The provided material consists of a research paper identified by the arXiv identifier 2612.23815, titled “Decoupling the Unix Dynamic Linker from the C Library.” The document includes four visual elements: an archive‑type image, a license‑icon graphic, a BibSonomy reference image, and a Reddit logo. No additional textual content, abstract, methodology, results, or conclusions are supplied in the excerpt, limiting the summary to the title’s focus on separating the Unix dynamic linker functionality from the standard C library and the presence of the four referenced images.</p>
+          </div>
+          <a href="https://arxiv.org/abs/2612.23815" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The discussion highlights technical concerns about TLS breakage caused by changes in ld.so’s handling of malloc for dlopen, and proposes exposing a hook in the new interface to address it. It also notes recent progress in linker technology, praising the creator of mold and mentioning interest in experimenting with the wild linker for WebAssembly. Overall, the tone is constructive and optimistic, focusing on potential solutions and acknowledging broader innovation in linking tools.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50919789" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://www.youtube.com/watch?v=1Lka-hNXP74" target="_blank">Rtings discovers TV firmware mentioning their name, used to cheat during testing [video]</a>
+        </h2>
+        <span class="article-meta">
+          845 points • by zdw • 34 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p><em>No summary available for this story.</em></p>
+          </div>
+          <a href="https://www.youtube.com/watch?v=1Lka-hNXP74" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments convey widespread skepticism that LG and other manufacturers may be tailoring firmware to pass specific benchmark tests, with many likening the practice to “Dieselgate” and labeling it as potentially fraudulent. At the same time, several contributors explain that dedicated code branches for test‑related issues are common in large‑scale development and that updates can legitimately address real‑world problems. Overall, the discussion balances criticism of perceived test‑gaming and lack of transparency against recognition that complex software maintenance often results in similar code artifacts, leading to mixed but largely cautious sentiment.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50912948" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://github.com/lostfnm/hotd0g" target="_blank">Researcher releases iOS zero-day after no response from Apple</a>
+        </h2>
+        <span class="article-meta">
+          2356 points • by edent • 128 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Hotd0g is a sandbox‑escape exploit for iOS 15.0‑27.3 (RC) that grants read/write access to /private/var/mobile/Containers, /private/var/mobile/Media, and /private/var/mobile/Library (excluding Keychain, TCC, and live Health data). The attack leverages the siriactionsd daemon, which exposes the XPC service com.apple.siri.VoiceShortcuts.xpc. Its method ‑[VCVoiceShortcutManagerAccessWrapper resolveBookmarkData:completion:] resolves arbitrary bookmark data without checking the allowFileBookmarksAccess gate that protects other similar APIs. By supplying a crafted bookmark that specifies the PhotosFileProvider and a path‑traversal item (e.g., ../../../../Data/Application), the exploit obtains sandbox extensions for any app’s container and media directories. A secondary technique uses the LocalStorage provider with inode‑based resolution (via fsgetpath) to reach /private/var/mobile/Library. Combining these flaws yields unrestricted file‑system access across apps. The vulnerability was reported on 24 July 2026, remained unpatched for five months, and is now disclosed as a 0‑day.</p>
+          </div>
+          <a href="https://github.com/lostfnm/hotd0g" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The discussion is largely critical of Apple’s handling of a reported iOS zero‑day, describing the five‑month silence as unacceptable given the company’s resources and the severity of an exploit that can read user data without permissions. Commenters condemn the lack of communication and bug‑bounty payouts, argue the researcher acted responsibly by disclosing publicly, and call for stronger triage, clearer policies, and faster fixes. Some express disappointment in Apple’s overall security practices, suggest alternatives such as switching platforms, and note that AI‑driven report volumes may further strain response capacities.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50906571" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/" target="_blank">AI attack tools are making margin calls on tech debt</a>
+        </h2>
+        <span class="article-meta">
+          338 points • by notfried • 32 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>AI‑driven autonomous attack platforms such as ARTEX, CyberStrikeAI and Cairn have rapidly spread after the original ARTEX code was removed from GitHub. These tools connect to large‑language‑model APIs (often Chinese providers with lax guardrails) and, via natural‑language prompts, launch multiple AI agents that automatically enumerate misconfigurations, exposed credentials, unpatched vulnerabilities and peripheral systems (partner portals, legacy services, third‑party integrations). The FBI reports a surge in automated attacks using these frameworks, which require minimal technical skill beyond LLM access.</p>
+<p>Key observations:
+- ARTEX‑derived variants have been forked dozens of times and are openly hosted, allowing diverse threat actors to share attack “projects” and results.
+- Attacks are exceptionally fast and noisy, executing hundreds of commands within minutes and exploiting newly patched flaws such as CVE‑2026‑142748 on Microsoft servers; Censys found ~1.5 million Internet‑facing Microsoft hosts still vulnerable after the patch.
+- Tech debt—outdated infrastructure, hidden assets and poorly scoped API keys—provides the low‑level footholds these tools chain together, especially in post‑acquisition environments.
+- Detection relies on behavioral indicators (burst activity, password‑spraying, disabled security tools) rather than traditional IOCs.
+- Incident‑response firms are overwhelmed, and a White House AI‑security directive urges agencies to inventory and eliminate unnecessary Internet exposure.</p>
+          </div>
+          <a href="https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments convey a broadly critical and uneasy view of AI’s impact on cybersecurity, noting that generative models accelerate vulnerability discovery and exploit creation while defensive tools remain largely manual and underdeveloped. Concerns include growing technical debt, insufficient incentives for robust security practices, and the ease with which automated attacks can target even small organizations. While AI can speed up known‑CVE remediation, respondents doubt its ability to address zero‑day threats, emphasizing the need for deeper defense layers, stricter segmentation, and more proactive investment in security infrastructure.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50914441" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://plus.maths.org/myths-maths-golden-ratio" target="_blank">Myths of Maths: The Golden Ratio</a>
+        </h2>
+        <span class="article-meta">
+          110 points • by vismit2000 • 13 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p><em>No summary available for this story.</em></p>
+          </div>
+          <a href="https://plus.maths.org/myths-maths-golden-ratio" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments acknowledge the golden ratio’s historical presence in art, design, and algorithmic applications while questioning the extent of its claimed significance. Contributors note its practical use in geometry, hashing, and visual composition, cite related concepts such as the root‑rectangle series and Fibonacci numbers, and debate its relevance in music versus the twelfth‑root‑of‑2 system. Overall the tone is appreciative of the article’s breadth and clarity, yet critical of exaggerated claims and eager to explore adjacent mathematical patterns.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50873515" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://blog.comma.ai/openpilot1.0/" target="_blank">OpenPilot 1.0</a>
+        </h2>
+        <span class="article-meta">
+          984 points • by aghuang • 74 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>openpilot 1.0 is an end‑to‑end driver assistance system that learns steering and acceleration from 10 million minutes of human driving video, without explicit rule programming for traffic signals, lane keeping, or curve handling. It operates with an attentive driver, employing a vision‑based driver‑monitoring system that continuously detects eye closure and sleep, functioning even when the system is disengaged. The software is compatible with 335 vehicle models from 26 manufacturers—including Toyota, Hyundai, Ford, and Rivian—and can be installed in approximately five minutes using the comma four hardware platform. openpilot’s code, datasets, and research are open source and free to use or modify. The system now provides both steering and acceleration control (steering released in 2021, acceleration beta in 2022). On NVIDIA’s driving benchmark, openpilot achieves state‑of‑the‑art performance, surpassing comparable open‑source models such as NVIDIA Alpamayo and Qwen‑Drive.</p>
+          </div>
+          <a href="https://blog.comma.ai/openpilot1.0/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments show strong appreciation for Comma/OpenPilot’s practical benefits, with many users reporting reduced fatigue, smoother highway cruising and praising the engineering effort and open‑weights model. At the same time, there is notable skepticism about safety, citing crashes, limited training data, edge‑case handling, and legal or insurance implications. Concerns also arise over compatibility restrictions, privacy/data collection, and reliance on a single front‑facing camera. Overall sentiment is mixed: users value the current functionality but call for broader data, better validation, clearer liability guidance, and expanded regional support.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50909348" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://www.troyhunt.com/introducing-pwned-rewind-your-data-breach-history-in-review/" target="_blank">Pwned Rewind: Your Data Breach History in Review</a>
+        </h2>
+        <span class="article-meta">
+          56 points • by meysamazad • 8 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Troy Hunt announced “Pwned Rewind,” an interactive visualization of a user’s data‑breach history built on the Have I Been Pwned (HIBP) service. Users generate a shareable URL that encodes the list of breaches affecting their email as partial hashes, base‑64‑encoded and placed in the URL fragment, ensuring no personal data is transmitted to the server. The static site, hosted on Cloudflare Pages, fetches the full breach list from the HIBP API client‑side, matches it against the encoded hashes, and renders a timeline of incidents. Sensitive breaches are excluded from public results and filtered out even if manually added to the URL. The project is open‑source on GitHub, created with GitHub Copilot on Astra 6.3, and invites community contributions via issues and pull requests.</p>
+          </div>
+          <a href="https://www.troyhunt.com/introducing-pwned-rewind-your-data-breach-history-in-review/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments convey a predominantly skeptical tone toward recent data‑breach visualisations and new “rewind” features, viewing them as corporate self‑promotion that highlights ongoing privacy risks. Users express disappointment with the degraded performance and reliability of the Have I Been Pwned service, noting crashes and inaccurate results. While some find the dystopian framing amusing and suggest additional functionalities, the overall consensus emphasizes fatigue with recurring breaches, concern over exposure of personal data, and criticism of the product’s direction.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50917420" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://radaibench.org/articles/why-impressive-radiology-ai-scores-fall-apart-on-real-ct-reports/" target="_blank">10 years after &#34;stop training radiologists&#34;, AI fails 81-93% of full CT reports</a>
+        </h2>
+        <span class="article-meta">
+          525 points • by mbekhit • 64 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The article presents RadAIBench, a blinded benchmark evaluating eight frontier and medical AI models on 356 imaging studies (X‑ray, CT, MRI) and radiology dictation. Models excel on narrow binary tasks—e.g., detecting fractures (≈90% sensitivity) and obvious CT findings such as pleural effusion—but struggle with full‑report generation. When tasked with writing complete CT reports from 48‑slice contact sheets (or full 3D volumes for NVIDIA’s NV‑Reason‑CT), only 5‑13 of 70 reports per model contained no major clinical error, meaning 81‑96% had at least one actionable mistake. Errors averaged 1.4‑1.9 missed findings and 0.9‑2.1 false findings per scan. Higher reasoning effort produced minimal improvement. Independent audits (e.g., Stanford’s Merlin model) similarly found ≥60% error rates. Speech‑to‑text engines showed low word‑error rates on synthetic audio but 10‑20× higher clinical errors on real dictations. The author concludes that while AI is strong in text‑based medical tasks, reliable autonomous imaging interpretation remains far from clinical readiness.</p>
+          </div>
+          <a href="https://radaibench.org/articles/why-impressive-radiology-ai-scores-fall-apart-on-real-ct-reports/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments show a mixed view of AI in radiology. Participants acknowledge noticeable advances in large language models’ ability to generate reports and identify certain findings, yet they emphasize persistent errors, limited sensitivity for many conditions, and the importance of clinical context, prior images, and reports that current tests often omit. Several remarks critique benchmark methodology, point out human inter‑rater variability, and stress the need for specialized, trained models, liability frameworks, and reliable data access before AI could reliably replace radiologists. Overall sentiment is cautiously optimistic but highlights significant gaps.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50917761" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+    </div>
+
+    <div class="footer">
+      <p>This digest was generated automatically.</p>
+      
+    </div>
+  </div>
+</body>
+
+</html>
