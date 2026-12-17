@@ -1,0 +1,548 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HackerNews Digest</title>
+  <style>
+    /* HackerNews-inspired minimal digest email styles */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #f6f6ef; /* Classic HN background */
+  font-family: Verdana, Geneva, sans-serif; /* HN uses Verdana */
+  -webkit-font-smoothing: antialiased;
+  color: #000000;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.container {
+  max-width: 700px;
+  margin: 0 auto;
+  background-color: #f6f6ef;
+  padding: 10px;
+}
+
+.header {
+  background-color: #ff6600; /* Classic HN orange */
+  padding: 6px;
+  margin-bottom: 20px;
+}
+
+.header h1 {
+  margin: 0;
+  color: #000000;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 4px 8px;
+}
+
+.header .date {
+  margin: 0;
+  padding: 4px 8px;
+  color: #000000;
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.content-body {
+  background-color: #ffffff;
+  border: 1px solid #dddddd;
+  padding: 20px;
+}
+
+.article {
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.article:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.article-title {
+  margin: 0 0 4px 0;
+  font-size: 15px;
+  line-height: 1.3;
+  font-weight: normal;
+}
+
+.article-title a {
+  color: #000000;
+  text-decoration: none;
+}
+
+.article-title a:hover {
+  text-decoration: underline;
+}
+
+.article-meta {
+  font-size: 11px;
+  color: #828282; /* HN gray for metadata */
+  margin-bottom: 12px;
+  display: block;
+}
+
+.section {
+  margin-top: 12px;
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #828282;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 3px;
+}
+
+.summary-content {
+  font-size: 13px;
+  color: #000000;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+/* Summaries are rendered from markdown into sanitized HTML. Give the generated
+   block elements sensible spacing (no `white-space: pre-line` anymore). */
+.summary-content p {
+  margin: 0 0 10px 0;
+}
+
+.summary-content p:last-child {
+  margin-bottom: 0;
+}
+
+.summary-content ul,
+.summary-content ol {
+  margin: 0 0 10px 0;
+  padding-left: 22px;
+}
+
+.summary-content li {
+  margin-bottom: 4px;
+}
+
+.summary-content code {
+  background-color: #f0f0f0;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 12px;
+}
+
+.summary-content pre {
+  background-color: #f0f0f0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  border-radius: 3px;
+}
+
+.summary-content pre code {
+  background: none;
+  padding: 0;
+}
+
+.comments-box {
+  background-color: #f9f9f9;
+  border-left: 3px solid #ff6600;
+  padding: 10px 12px;
+  margin-top: 8px;
+}
+
+.comments-content {
+  font-size: 12px;
+  color: #333333;
+  line-height: 1.6;
+}
+
+.comments-content p {
+  margin: 0 0 8px 0;
+}
+
+.comments-content p:last-child {
+  margin-bottom: 0;
+}
+
+.read-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 11px;
+  color: #ff6600;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.read-link:hover {
+  text-decoration: underline;
+}
+
+.footer {
+  background-color: #f6f6ef;
+  padding: 16px 0;
+  text-align: center;
+  font-size: 11px;
+  color: #828282;
+  margin-top: 20px;
+}
+
+.footer p {
+  margin: 4px 0;
+}
+
+.footer a {
+  color: #000000;
+  text-decoration: underline;
+}
+
+.footer a:hover {
+  color: #ff6600;
+}
+
+/* Mobile responsive */
+@media only screen and (max-width: 600px) {
+  .container {
+    width: 100% !important;
+    padding: 5px;
+  }
+  
+  .content-body {
+    padding: 12px;
+  }
+  
+  .header {
+    padding: 4px;
+  }
+  
+  .header h1 {
+    font-size: 12px;
+    padding: 3px 6px;
+  }
+  
+  .article-title {
+    font-size: 14px;
+  }
+  
+  .summary-content {
+    font-size: 12px;
+  }
+  
+  .comments-content {
+    font-size: 11px;
+  }
+}
+
+/* Better rendering across email clients */
+table {
+  border-collapse: collapse;
+}
+
+a img {
+  border: none;
+}
+
+/* Ensure consistent box model */
+* {
+  box-sizing: border-box;
+}
+
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>HackerNews Digest</h1>
+      <p class="date">December 17, 2026</p>
+    </div>
+
+    <div class="content-body">
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="" target="_blank">Tell HN: Canada just passed privacy-destroying Bill C-22, companies are leaving</a>
+        </h2>
+        <span class="article-meta">
+          1578 points • by slopinthebag • 123 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p><em>No summary available for this story.</em></p>
+          </div>
+          <a href="" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments convey broad alarm over Bill C‑22, viewing it as a significant intrusion on privacy and civil liberties that could compel companies to retain extensive personal data and create backdoors. Contributors emphasize the need for public awareness, urging contact with representatives and voting against such measures, while also questioning the bill’s specific provisions and legal footing. Comparisons to similar legislation in other nations, concerns about corporate departures, and uncertainty about enforcement dominate the discussion, alongside occasional skepticism about the efficacy of protest and the legislative process.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50927980" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://annas-archive.gl/" target="_blank">The end of Anna&#39;s Archive</a>
+        </h2>
+        <span class="article-meta">
+          3223 points • by jarboot • 208 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Anna’s Archive announces that an enforcement action has blocked access to its servers, effectively ending its operations. The volunteer team remains intact, and most data have been backed up by volunteers and a few companies; the team will seek long‑term preservation solutions. Monthly donations, which barely covered server costs, are also inaccessible, and the organization cannot issue refunds, though it may honor existing memberships if service resumes. A PGP public key is provided for future official communications, and a chain of attestations links various domain names to this key. The last full Git repository snapshot is available at http://179.43.143.162/annas-archive-repo-2026-12-16.zip. The team requests that any future use of the name “Anna’s Archive” be avoided unless signed by the provided key, and thanks supporters for their contributions to preserving humanity’s legacy.</p>
+          </div>
+          <a href="https://annas-archive.gl/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments convey a collective sense of disappointment and loss, emphasizing Anna’s Archive’s vital role in providing free access to scientific, educational, and cultural materials for researchers, students, and underserved communities. Many note personal reliance on the service and fear that its disappearance will hinder academic work and health information. Discussions highlight existing backups, alternative platforms such as LibGen, Z‑Library, and WeLib, and proposals for more resilient, decentralized distribution methods. Critics also link the shutdown to broader copyright enforcement pressures and argue for systemic change.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50924202" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://www.worksinprogress.news/p/will-we-ever-love-modern-architecture" target="_blank">Our buildings have grown uglier</a>
+        </h2>
+        <span class="article-meta">
+          53 points • by ersinesen • 15 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The article surveys historical and contemporary attitudes toward architecture to evaluate whether modern buildings are objectively uglier or merely judged harsher by fashion cycles. Nineteenth‑century critics (Pugin, Ruskin, Morris) condemned recent styles while idealising medieval or classical forms; earlier writers (Vasari, Evelyn, Wren) similarly dismissed Gothic architecture. Yet elite writers of each era typically praised their own contemporary building practices, showing optimism rather than persistent declinism. Visual‑preference surveys today indicate a strong lay bias toward pre‑1914 structures, but this “cycles of taste” explanation is challenged by price evidence. Housing data reveal that, after accounting for location and size, pre‑war buildings command substantial premiums (≈10‑20 % in Britain, up to 73 % in Chicago) despite higher depreciation costs, whereas modern houses depreciate steadily. Historically, most pre‑modern cities systematically demolished older stock, with only a few collector‑type survivors, implying past preferences favored new construction. The author concludes that contemporary lay preference for older architecture is a novel phenomenon, not merely a nostalgic illusion.</p>
+          </div>
+          <a href="https://www.worksinprogress.news/p/will-we-ever-love-modern-architecture" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments converge on the view that historic buildings appear more aesthetic largely because past societies could afford abundant cheap labor, elaborate craftsmanship and fewer regulatory constraints, while today high material costs, labor wages, strict building codes and environmental regulations make such construction impractical for most. Many express nostalgia for the character and scale of older architecture and disappointment with the uniform, characterless appearance of many modern structures, yet acknowledge that historic designs often sacrificed energy efficiency and practicality. Optimism appears in hopes that automation or new technologies might restore some of the lost craftsmanship.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50932572" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://www.ownyourphone.org/" target="_blank">Own Your Phone</a>
+        </h2>
+        <span class="article-meta">
+          1248 points • by todsacerdoti • 60 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The page warns that banks, public‑service platforms and identity‑verification apps are increasingly rejecting devices that run non‑factory (i.e., custom or open‑source) operating systems, thereby limiting users’ ability to employ their own phones for essential services. “Own Your Phone” positions itself as a response to this trend, urging collective action to preserve user control over mobile hardware and software. Supporting graphics reference related initiatives: the Own Your Phone logo, KDE Eco, the Murena smartphone project, the E Foundation, and Repair Cafe, all of which promote open, repairable, and user‑owned mobile technologies. The overall message stresses the need to resist vendor‑imposed restrictions and to maintain open, interoperable phone ecosystems.</p>
+          </div>
+          <a href="https://www.ownyourphone.org/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments show strong enthusiasm for greater user control over smartphones, especially through open‑source OSes, unlocked bootloaders and the ability to install custom software, with many seeing this as a way to counter rising device costs and planned obsolescence. At the same time, participants express practical concerns: financing models that prevent full ownership, loss of app compatibility—particularly for banking, payments and other essential services—due to security attestations, and the difficulty of ensuring reliable updates without manufacturer support. Opinions diverge on whether regulation or community‑driven funding can overcome these barriers, with some doubting the feasibility of achieving meaningful change within the existing Apple/Google duopoly.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50925154" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://community.wolfram.com/t/2027-is-prime-year/28811" target="_blank">2027 is prime year</a>
+        </h2>
+        <span class="article-meta">
+          95 points • by antononcube • 8 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The Wolfram Community entry titled “2027 is prime year!” was highlighted by the Editorial Board and added to the Staff Picks collection, granting the author the Featured Author status and a Staff‑Pick badge on their profile. The post references a related Raku‑centric article (link not reproduced) and notes that the content has attracted more than 80 upvotes and approximately 33 000 views on Reddit. Interaction metrics include two additional “likes” on the community page. The entry includes three visual elements: an image described as “Raku‑advent‑2026‑Escher‑butterflies‑mosaic,” a screenshot labeled with a timestamp (2026‑12‑14 at 11.22.08 AM), and a headline graphic titled “2027‑is‑Prime‑Year‑Wolfram‑Community‑headline‑image.”</p>
+          </div>
+          <a href="https://community.wolfram.com/t/2027-is-prime-year/28811" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The discussion centers on the year 2025, emphasizing its multiple mathematical coincidences such as being a perfect square, the sum of the first nine cubes, and related identities, which are presented as reasons it cannot be surpassed. The subsequent mention of 2027 describes it as a simple and “super prime” year, followed by a brief, unrelated note about generating root certificates and private keys. Overall the tone is appreciative of the numerical curiosities and neutral toward the technical aside.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50877720" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://seclists.org/oss-sec/2026/q4/1214" target="_blank">Linux privilege escalation on every kernel from v4.20</a>
+        </h2>
+        <span class="article-meta">
+          431 points • by MarcScott • 31 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>CVE‑2026‑145930, dubbed “Dirty Wrap,” is a privilege‑escalation flaw in the Linux kernel’s kTLS (TLS) module. It allows any unprivileged user to overwrite the page cache of a readable file by manipulating the ring‑buffer bookkeeping used for send() after a splice(), causing writes to wrap into the spliced file’s pages. Exploits can replace /bin/su (or similar set‑uid binaries) with attacker‑controlled code, granting root on the host; container‑to‑host escalation and lateral movement are also possible (e.g., Ubuntu 22.04/24.04, SLES 16.1 on AWS). The bug was introduced in kernel 4.20 (23 Dec 2018) and fixed in v7.4‑rc6 (6 Dec 2026); patches are back‑ported to stable releases 6.1.195, 6.6.165, 6.12.122, 6.18.68, and 7.3.9. Mitigation until update: prevent loading the tls module (<code>install tls /bin/false</code> in /etc/modprobe.d, <code>modprobe -r bonding tls</code>). The exploit is deterministic on mainline v6.5+, race‑based but winnable before v6.5. Discovery credited to Kyle Zeng, Eddy Tsalolikhin, and Juan Agustín Niccolini; fix merged by Niccolini with review by Willem de Bruijn.</p>
+          </div>
+          <a href="https://seclists.org/oss-sec/2026/q4/1214" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments acknowledge the vulnerability as a serious local‑privilege escalation that can break out of minimal Docker containers and affect many recent Linux kernels, prompting swift patches in distributions such as Fedora. Users discuss the underlying issue of exposing kernel memory through the TLS module, criticize the large default kernel surface and module loading practices, and propose mitigations like disabling the module or compiling minimal kernels. Opinions diverge between frustration with upstream design choices and confidence that timely updates, custom builds, or alternative OSes can reduce exposure.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50928210" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://windscribe.com/blog/windscribe-is-leaving-canada/" target="_blank">Windscribe Is Leaving Canada</a>
+        </h2>
+        <span class="article-meta">
+          458 points • by sdko • 15 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Windscribe announced it will relocate its headquarters out of Canada after Bill C‑22 (the Lawful Access Act) became law on 16 December 2026. The statute permits the Canadian government to compel VPN providers to retain up to six months of user metadata and to prohibit disclosure of such collection. Windscribe, which has operated a no‑logs service for 11 years and has responded to 671 law‑enforcement data requests with “no data,” says compliance would breach its privacy model. The company plans to move to a jurisdiction without mandatory VPN logging requirements; specific relocation dates are not yet disclosed. It asserts that the change will not affect existing service quality or the no‑logs policy for current users. The announcement also references other recent Canadian bills (C‑8, C‑9, C‑34, S‑209) that expand data collection and content restrictions, urging Canadians to stay informed.</p>
+          </div>
+          <a href="https://windscribe.com/blog/windscribe-is-leaving-canada/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments largely criticize the new privacy legislation, expressing concern that it forces companies to retain data they previously did not collect and undermines established privacy practices. Many question whether corporate threats to relocate or exit will materialize, noting past promises that were not kept, while others speculate about jurisdictional options for preserving anonymity. A minority voice defends the law as a necessary response to under‑age social‑media harms. Overall, the discussion reflects skepticism about the law’s impact on privacy and its practical enforcement.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50926931" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://fontsinuse.com/uses/28760/neon-genesis-evangelion" target="_blank">Typography of Neon Genesis Evangelion (2019)</a>
+        </h2>
+        <span class="article-meta">
+          79 points • by Ariarule • 2 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Neon Genesis Evangelion (1995‑present) is a Japanese franchise whose visual identity is defined by the display‑serif typeface Matisse EB, a Mincho‑style font selected by director Hideaki Anno for its bold weight and extreme stroke contrast. Matisse EB appears in title cards, NERV HUDs, and flash‑only frames, often mechanically compressed to fit interlocking compositions—a technique that became a signature visual motif. English episode titles use a mix of Helvetica (sans‑serif) and bootleg Century/Schoolbook variants, while occasional Latin glyphs employ Matisse EB. For the Rebuild of Evangelion films, Fontworks re‑engineered the family as Matisse Pro EB, conforming to the Adobe‑Japan standard and released in OpenType; compression is now applied via CSS transforms. The films pair Matisse Pro EB with Neue Helvetica (regular and condensed) and occasionally Futura, Eurostile, or Gill Sans for UI and promotional graphics. The font’s consistent use has extended to merchandise, collector’s CD‑ROMs, and fan creations, cementing it as “EVA Ultra Bold Mincho” and a core element of the franchise’s typographic identity.</p>
+          </div>
+          <a href="https://fontsinuse.com/uses/28760/neon-genesis-evangelion" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>A summary cannot be generated because no comments were provided to analyze.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50866380" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://www.freebsd.org/releases/15.2R/relnotes/" target="_blank">FreeBSD 15.2</a>
+        </h2>
+        <span class="article-meta">
+          106 points • by kev009 • 6 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>FreeBSD 15.2‑RELEASE release notes are presented, accompanied by a FreeBSD logo image. The document outlines the changes, enhancements, and fixes included in this version of the FreeBSD operating system. (No additional technical details are provided in the extracted content.)</p>
+          </div>
+          <a href="https://www.freebsd.org/releases/15.2R/relnotes/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The discussion emphasizes strong preference for FreeBSD when deploying large‑scale ZFS storage, citing its deep integration, stable OS updates, and ease of maintenance compared to Linux ZFS implementations that require synchronization after kernel changes. Users highlight successful use in HPC environments with snapshots, compression, and quotas, and recommend it for similar workloads. Interest is expressed in FreeBSD’s newer laptop/desktop mode and curiosity about recent base system packaging changes, while noting the OpenSSH 10.6 update.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50900902" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://www.pgbouncer.org/changelog.html#pgbouncer-126x" target="_blank">PgBouncer 1.26.2 fixes 10 CVEs, including login with the password &#39;MD5&#39;</a>
+        </h2>
+        <span class="article-meta">
+          194 points • by wondersky • 20 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>PgBouncer 1.26.2 (2026‑12‑15) focuses on extensive security hardening. It patches CVE‑2026‑145678 through CVE‑2026‑145687, addressing auth_query handling of NULL passwords, HBA rule mis‑selection for replication, acceptance of empty SCRAM passwords, double‑free of prepared‑statement data, privilege escalation when auth_query resumes login early, cross‑pool packet leakage in transaction/statement mode, use‑after‑free on killed databases, a residual SCRAM‑nonce overflow (CVE‑2026‑6665), over‑long clear‑text passwords causing denial‑of‑service, and oversized StartupMessage usernames with log_connections enabled.  </p>
+<p>The prior 1.26.1 release (2026‑10‑14) fixed CVE‑2026‑107350 (second StartupMessage during SCRAM), CVE‑2026‑107349 (CPU‑spin via empty startup option), and CVE‑2026‑107348 (packet‑buffer integer overflow).  </p>
+<p>Version 1.26.0 (2026‑09‑23) introduced new features: full tracking of PostgreSQL parameters (e.g., search_path, default_transaction_read_only), pool_idle_timeout, per‑user/database query_wait_timeout, client_login_count stat, PgBouncer‑specific ParameterStatus messages, login_notify_message, Meson build support (including Windows), and a logo. It also removed deprecated online‑restart commands, raised max password length to 65 KB, treated NULL usernames from auth_query as no rows, accepted extra_float_digits on admin DB, and added clearer eviction reasons.</p>
+          </div>
+          <a href="https://www.pgbouncer.org/changelog.html#pgbouncer-126x" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments express mixed reactions to a long‑standing PgBouncer vulnerability, with users questioning its practical exploitability given typical deployment practices and seeking detailed security analysis or write‑ups. Several participants note the difficulty of locating clear information about PgBouncer’s purpose and functionality, while others share personal experience of having previously removed the issue from their stacks. Interest is also shown in real‑world usage of related tools such as pgdog.dev, alongside occasional sarcasm or dismissive remarks about the issue’s relevance.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50928992" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+    </div>
+
+    <div class="footer">
+      <p>This digest was generated automatically.</p>
+      
+    </div>
+  </div>
+</body>
+
+</html>
