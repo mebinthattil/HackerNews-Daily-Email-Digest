@@ -1,0 +1,554 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HackerNews Digest</title>
+  <style>
+    /* HackerNews-inspired minimal digest email styles */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #f6f6ef; /* Classic HN background */
+  font-family: Verdana, Geneva, sans-serif; /* HN uses Verdana */
+  -webkit-font-smoothing: antialiased;
+  color: #000000;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.container {
+  max-width: 700px;
+  margin: 0 auto;
+  background-color: #f6f6ef;
+  padding: 10px;
+}
+
+.header {
+  background-color: #ff6600; /* Classic HN orange */
+  padding: 6px;
+  margin-bottom: 20px;
+}
+
+.header h1 {
+  margin: 0;
+  color: #000000;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 4px 8px;
+}
+
+.header .date {
+  margin: 0;
+  padding: 4px 8px;
+  color: #000000;
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.content-body {
+  background-color: #ffffff;
+  border: 1px solid #dddddd;
+  padding: 20px;
+}
+
+.article {
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.article:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.article-title {
+  margin: 0 0 4px 0;
+  font-size: 15px;
+  line-height: 1.3;
+  font-weight: normal;
+}
+
+.article-title a {
+  color: #000000;
+  text-decoration: none;
+}
+
+.article-title a:hover {
+  text-decoration: underline;
+}
+
+.article-meta {
+  font-size: 11px;
+  color: #828282; /* HN gray for metadata */
+  margin-bottom: 12px;
+  display: block;
+}
+
+.section {
+  margin-top: 12px;
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #828282;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 3px;
+}
+
+.summary-content {
+  font-size: 13px;
+  color: #000000;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+/* Summaries are rendered from markdown into sanitized HTML. Give the generated
+   block elements sensible spacing (no `white-space: pre-line` anymore). */
+.summary-content p {
+  margin: 0 0 10px 0;
+}
+
+.summary-content p:last-child {
+  margin-bottom: 0;
+}
+
+.summary-content ul,
+.summary-content ol {
+  margin: 0 0 10px 0;
+  padding-left: 22px;
+}
+
+.summary-content li {
+  margin-bottom: 4px;
+}
+
+.summary-content code {
+  background-color: #f0f0f0;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 12px;
+}
+
+.summary-content pre {
+  background-color: #f0f0f0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  border-radius: 3px;
+}
+
+.summary-content pre code {
+  background: none;
+  padding: 0;
+}
+
+.comments-box {
+  background-color: #f9f9f9;
+  border-left: 3px solid #ff6600;
+  padding: 10px 12px;
+  margin-top: 8px;
+}
+
+.comments-content {
+  font-size: 12px;
+  color: #333333;
+  line-height: 1.6;
+}
+
+.comments-content p {
+  margin: 0 0 8px 0;
+}
+
+.comments-content p:last-child {
+  margin-bottom: 0;
+}
+
+.read-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 11px;
+  color: #ff6600;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.read-link:hover {
+  text-decoration: underline;
+}
+
+.footer {
+  background-color: #f6f6ef;
+  padding: 16px 0;
+  text-align: center;
+  font-size: 11px;
+  color: #828282;
+  margin-top: 20px;
+}
+
+.footer p {
+  margin: 4px 0;
+}
+
+.footer a {
+  color: #000000;
+  text-decoration: underline;
+}
+
+.footer a:hover {
+  color: #ff6600;
+}
+
+/* Mobile responsive */
+@media only screen and (max-width: 600px) {
+  .container {
+    width: 100% !important;
+    padding: 5px;
+  }
+  
+  .content-body {
+    padding: 12px;
+  }
+  
+  .header {
+    padding: 4px;
+  }
+  
+  .header h1 {
+    font-size: 12px;
+    padding: 3px 6px;
+  }
+  
+  .article-title {
+    font-size: 14px;
+  }
+  
+  .summary-content {
+    font-size: 12px;
+  }
+  
+  .comments-content {
+    font-size: 11px;
+  }
+}
+
+/* Better rendering across email clients */
+table {
+  border-collapse: collapse;
+}
+
+a img {
+  border: none;
+}
+
+/* Ensure consistent box model */
+* {
+  box-sizing: border-box;
+}
+
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>HackerNews Digest</h1>
+      <p class="date">December 18, 2026</p>
+    </div>
+
+    <div class="content-body">
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://meet.hn" target="_blank">The Hacker News community in your city</a>
+        </h2>
+        <span class="article-meta">
+          353 points • by so-cal-schemer • 55 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The “meet.hn” site provides a geographic interface for the Hacker News community, allowing users to select city icons on a map to view lists of local members. It encourages offline gatherings and offers a method for participants to share photographs of meet‑ups on Twitter by tagging the @meet_hn account, which the site operator will retweet. The page includes a logo image representing the service. The platform’s purpose is to facilitate regional connections among Hacker News users and promote visibility of real‑world events through social‑media amplification.</p>
+          </div>
+          <a href="https://meet.hn" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments show overall enthusiasm for a Hacker News‑focused meetup platform, with many users expressing interest in local, city‑based gatherings and seeing potential for community building, especially in larger metros. Frequent suggestions include adding structured topics, interest‑matching, multi‑location support, richer contact options (e.g., XMPP/Matrix), and reducing reliance on bio validation. Users also report technical bugs such as case‑sensitive usernames and broken social links. Some participants doubt the appeal of random meetups, worry about spam, and note isolation in smaller locales.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50947153" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://github.com/jonathanmuller/NoModem" target="_blank">NoModem – LTE on a $5 ESP32-S3: no modem chip, no SIM card</a>
+        </h2>
+        <span class="article-meta">
+          209 points • by goodburb • 20 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The project repurposes an ESP32‑S3’s Wi‑Fi radio as a software‑defined radio (SDR) to implement a complete LTE‑UE stack in software, using parts of srsRAN. Raw I/Q samples are captured and transmitted, enabling the chip to act as a 4G phone without a dedicated modem or physical SIM. Authentication is performed with a SoftSIM profile (e.g., Monogoto or Onomondo) loaded into RAM. The firmware provides a receive‑only cell scanner that reports LTE‑cell parameters (frequency, PCI, signal, SNR) and calibrates the crystal offset. In a controlled lab with a licensed test cell, the board can transmit, obtain an IP address, and exchange DNS, UDP, and TCP traffic via standard ESP‑IDF sockets. Transmission is disabled by default; only lab‑authorized setups may enable it. Supported bands include 1, 3, 7 and others up to 2690 MHz; bandwidths of 10 MHz (standard) and experimental 20 MHz are available. The radio occupies CPU core 1, leaving core 0 for user tasks, and requires ~80‑byte MTU. The code is AGPL‑3.0 with GPL‑3.0 components.</p>
+          </div>
+          <a href="https://github.com/jonathanmuller/NoModem" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The discussion highlights enthusiasm for repurposing low‑cost radio hardware to implement LTE‑type communication, noting the technical curiosity of handling signal processing in firmware and the potential for location tracking and anonymous devices. Participants raise practical concerns about regulatory compliance, laboratory testing costs, frequency band limitations, and real‑world carrier compatibility, especially regarding TDD versus FDD LTE bands. Opinions also note the project’s cleverness and similarity to prior SDR hacks while warning about licensing, documentation quality, and the need for additional components for full operation.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50947421" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://mistral.ai/news/mistral-5/" target="_blank">Mistral 5 Nano and Flash</a>
+        </h2>
+        <span class="article-meta">
+          1363 points • by terramex • 73 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Mistral 5 introduces two open‑weight models—Nano (95 B total, 7 B active) and Flash (422 B total, 24 B active)—co‑developed with NVIDIA on the DSX AI Factory Platform and the Nemotron Coalition. Nano runs on a single NVIDIA Hopper GPU, offering frontier‑class intelligence at roughly one‑tenth the parameter count of typical large models; Flash matches the performance of leading proprietary models (DeepSeek, GLM, Qwen) while remaining significantly smaller. Both models rank in the top‑five on the Artificial Analysis Intelligence Index, with Flash scoring 40.4 and achieving strong results on agentic coding, frontend, scientific, and CAD benchmarks, often surpassing larger open‑weight or closed models. Pricing (preview) is $0.105 / M input, $0.0125 / M cached input, $0.30 / M output for Nano; $0.21 / M input, $0.025 / M cached input, $0.60 / M output for Flash. They are released under a modified MIT “Open‑Weight 5” license, free for most uses except large commercial exploitation. Safety testing shows the highest refusal rates on malicious cyber requests among open models, and a Cyber Program will grant vetted offensive‑security access. Models are downloadable from Hugging Face and usable via OpenRouter or Mistral’s platform.</p>
+          </div>
+          <a href="https://mistral.ai/news/mistral-5/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments emphasize that Mistral 5 Flash and Nano are viewed as strong new entries, offering competitive benchmark scores, high parameter efficiency, and low inference costs that make them attractive for local deployment and specific tasks such as cybersecurity scanning and coding assistance. Several users note favorable comparisons to DeepSeek, Qwen, and other leading models, while also highlighting concerns about restrictive licensing, limited public benchmark transparency, pricing structures, and privacy policy clarity. Overall sentiment balances enthusiasm for the technical advances with caution regarding practical accessibility and openness.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50940325" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://openmedia.org/press/item/bill-c-22s-passage-is-a-generational-mistake" target="_blank">Bill C-22&#39;s passage is a generational mistake</a>
+        </h2>
+        <span class="article-meta">
+          1490 points • by laurex • 77 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Bill C‑22, the Lawful Access Act, was approved by the House of Commons on 9 December 2026 and is expected to receive royal assent after a brief Senate review. The legislation grants the Minister of Public Safety broad authority to issue secret, renewable orders that compel digital service providers to embed surveillance capabilities and retain user metadata for up to six months, regardless of suspicion of wrongdoing. Key Senate‑proposed safeguards—an explicit ban on orders that weaken encryption, a “necessary and proportionate” test, and annual public reporting—were rejected. One amendment survived, permitting providers to refuse orders that would compromise the security of their services, though it is not binding. The bill leaves no public registry of orders, creating a permanent, opaque surveillance infrastructure. Canadian courts have previously recognized metadata as private information, suggesting a likely Charter challenge. OpenMedia and over 13 000 community members, together with 26 organizations, have publicly opposed the bill, urging parliamentary withdrawal or amendment.</p>
+          </div>
+          <a href="https://openmedia.org/press/item/bill-c-22s-passage-is-a-generational-mistake" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments overwhelmingly view the legislation as a serious intrusion on digital privacy, warning that mandatory metadata retention and secret surveillance orders could force tech companies to build backdoors and erode civil liberties. Many express frustration and fear, urging collective organization and activism to resist the law, while noting historical precedents where similar overreach spurred strong digital‑rights movements. A minority acknowledges the need for some governmental tools to counter unchecked platform power, but overall the consensus is that the bill threatens privacy, decentralised services, and public trust in the legislative process.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50936183" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://github.com/web-casa/divemakeup" target="_blank">Open-source ~30 MB Go alternative to OpenAI Skydive</a>
+        </h2>
+        <span class="article-meta">
+          102 points • by bigwhite • 11 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Dive Makeup is an open‑source, Go‑based alternative to OpenAI Skydive, providing real‑time voice guidance and click‑through screen annotation on macOS 14+, Windows 10/11, and Linux (amd64/arm64). It supports BYOK models (Qwen, Gemini Live, OpenAI, Ollama) via four one‑click profiles (Offline Practice, Local Private, Balanced Hybrid, Flagship Cloud) with layered STT/TTS routing and API‑key vaulting. Key technical components include a 4‑tier Model Studio, precision grounding (Hybrid AX/UIA → SoM → VLM), a 60 fps vector‑ink whiteboard DSL v2, MCP 2.0 with loopback HTTP/SSE bridge, and native OS capture filters that exclude its own annotation windows (SCContentFilter, WDA_EXCLUDE_FROM_CAPTURE, X11/Wayland exclusions). Privacy safeguards pause or mask capture for password managers, secure inputs, and lock screens, while built‑in offline sandboxes enable zero‑network practice and GPU‑accelerated replay timelines. The project builds with Go 1.27.5, CGO_DISABLED across six targets, and provides diagnostics (<code>--doctor</code>), benchmarks (<code>--bench</code>), and deterministic offline evaluations. All code is Apache‑2.0, free of GPL/AGPL components, and includes extensive fuzzing, adversarial security tests (S01–S32), and real‑OS end‑to‑end verification.</p>
+          </div>
+          <a href="https://github.com/web-casa/divemakeup" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments focus on speed and resource consumption, noting that the tool is notably fast but depletes usage allowances quickly, prompting questions about API cost and optimization. Privacy concerns arise from streaming screens to external providers, and skepticism is expressed about automating entire computers with AI due to potential data exposure. Users compare alternatives, mentioning OpenSky as possibly more efficient yet uncertain about its origins. Overall sentiment is cautious, highlighting practical drawbacks, unclear use cases, and a preference for traditional input methods over voice‑driven automation.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50947359" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://arxiv.org/abs/2612.28743" target="_blank">What Should Students of Machine Learning Still Learn?</a>
+        </h2>
+        <span class="article-meta">
+          30 points • by 50kIters • 14 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The provided excerpt contains only the paper’s title, “What Should Students of Machine Learning Still Learn?” (arXiv:2612.28743), and three image placeholders labeled “archive,” “BibSonomy,” and “Reddit.” No additional text, arguments, data, or technical details are included, so no substantive content can be summarized.</p>
+          </div>
+          <a href="https://arxiv.org/abs/2612.28743" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments show a mixed view of the new Stanford ML course. Several contributors stress the importance of solid mathematical foundations, hands‑on experimentation, and framing problems in measurable business terms, suggesting that practical experience often outweighs formal instruction. Others express skepticism, arguing that knowledge can be acquired directly from large language models or workplace exposure, and criticize the course’s language and emphasis on outcomes. A recurring concern is that AI may diminish the perceived value of learning, while some advocate entrepreneurship as a more meaningful path.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50948271" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://support.google.com/mail/answer/17101213?hl=en" target="_blank">Gmail &#34;Send as&#34; for third-party accounts is staying</a>
+        </h2>
+        <span class="article-meta">
+          305 points • by nreece • 35 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Gmail will retain the “Send as” feature for personal Google Accounts, Workspace accounts, and third‑party addresses; existing setups require no action. Starting January 2027, Gmail on the web will discontinue two legacy import methods for external mail: Gmailify (which applied Gmail spam protection and organization to third‑party accounts) and “Check mail from other accounts” via POP. Mobile apps (Android, iPhone, iPad) will still support adding non‑Gmail accounts via IMAP or POP, though Gmailify benefits will no longer apply. Access through other email clients (Outlook, Apple Mail, Thunderbird) and the Gmail API remain unchanged. Users are advised to read/send directly from the provider, use a desktop client with IMAP, add the account in the Gmail mobile app, or forward mail to Gmail. Imported messages already in Gmail stay, and forwarded mail continues to be received. POP imports are removed only from the web interface; POP remains usable in the Android Gmail app.</p>
+          </div>
+          <a href="https://support.google.com/mail/answer/17101213?hl=en" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments show a generally appreciative reaction to Google’s decision to retain the “Send as” capability, with many users expressing relief and gratitude because the feature had been integral to long‑standing email setups. Several users note they have already migrated to alternative providers or were planning to do so, citing the change as a prompt for transition, while a minority voice frustration or distrust toward Google’s broader policies. Overall, the dominant view is approval of preserving the feature, tempered by some lingering criticism and migration plans.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50931799" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://xkcd.com/3338/" target="_blank">Internet Friends</a>
+        </h2>
+        <span class="article-meta">
+          2834 points • by bergie • 186 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The page presents the xkcd comic titled “Internet Friends.” It includes four visual elements: an xkcd.com logo, the main comic image labeled “Internet Friends” with the caption “Hello, internet friends,” a thumbnail or link to “Selected Comics,” and an additional graphic titled “Earth temperature timeline.” The content consists solely of these image placeholders and their descriptive alt‑text, providing no narrative or textual commentary beyond the titles and brief labels associated with each visual component.</p>
+          </div>
+          <a href="https://xkcd.com/3338/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments collectively convey deep nostalgia for the early, more personal internet—forums, IRC, BBSs, and small‑scale communities where friendships formed across ages and borders. Many express sadness that modern platforms feel impersonal, algorithm‑driven, and dominated by trolls or corporate control, while also noting a loss of open, self‑policed spaces. Readers reminisce about meaningful offline meet‑ups, collaborative projects, and the sense of belonging those spaces provided, and they voice a yearning to rebuild trustworthy, low‑noise communities, even as some find solace in AI companionship amid the perceived decline.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50924121" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://hamel.dev/blog/posts/benchmarks/" target="_blank">Lies, Damned Lies, and AI Benchmarks</a>
+        </h2>
+        <span class="article-meta">
+          15 points • by matt_d • 3 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The specification expands the etree library with full XML diff, patch, and three‑way merge support.</p>
+<ul>
+<li><strong>Element comparison</strong> – adds <code>DeepEqual</code> (method and standalone) for recursive structural equality, nil‑safe.</li>
+<li><strong>Diff engine</strong> – <code>ImplementDiff</code> produces a slice of <code>DiffOperation</code> (Add, Remove, Replace, Move, UpdateAttr, UpdateText) using <code>DiffOptions</code> (identity by position, key attribute, or content hash; configurable ignored attributes, whitespace, order). <code>DiffOperation</code> stores paths, old/new values, and attribute data.</li>
+<li><strong>Patch generation &amp; application</strong> – <code>GeneratePatch</code> creates a <code>&lt;diff xmlns="urn:ietf:params:xml:ns:patch-ops"&gt;</code> document with <code>&lt;add&gt;</code>, <code>&lt;remove&gt;</code>, <code>&lt;replace&gt;</code> elements using XPath selectors (including positional predicates). <code>ApplyPatch</code> applies such a document to a target. <code>ReversePatch</code> inverts a patch (add↔remove, attribute add→remove, text removal → replace, replace stays replace) in reverse order.</li>
+<li><strong>Diff summary</strong> – <code>DiffSummary</code> aggregates counts of additions, removals, modifications, moves; provides total, change detection, and formatted string.</li>
+<li><strong>Three‑way merge</strong> – <code>Merge3Way</code> merges base, ours, and theirs, populates document metadata (<code>merge.base</code>, <code>merge.ours</code>, <code>merge.theirs</code>), and returns merge conflicts. <code>MergeConflict</code> details path, values, conflict type (both‑modified, modify‑delete, structural) and resolution state. <code>MergeOptions</code> control default resolution (ours/theirs/custom) and auto‑resolve flag.</li>
+<li><strong>Convenience methods</strong> – added <code>(*Document).Diff</code>, <code>(*Document).Patch</code>, and <code>(*Document).Merge3Way</code>. All functions error on nil inputs.</li>
+</ul>
+          </div>
+          <a href="https://hamel.dev/blog/posts/benchmarks/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comment cautions against depending on a single third‑party AI benchmark, noting that hidden optimizations, financial incentives, and the difficulty of interpreting what is truly measured undermine reliability. It points out that the benchmark ecosystem has evolved into a lucrative industry where creators charge substantial fees for tasks, data, and analysis, often amounting to seven‑figure contracts. Consequently, the stability and usefulness of benchmarks for assessing model capabilities are questioned.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50948647" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://opencode.ai/changelog/v2.6.0" target="_blank">Goodbye Electron: Native desktop and web on Rune</a>
+        </h2>
+        <span class="article-meta">
+          927 points • by wondersky • 111 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>OpenCode has transitioned its desktop and embedded Web UI from Electron to the Rust‑based Rune runtime, delivering up to 100× speed gains, lower memory use (≈40 MB CPU, 90 MB GPU) and smaller installers. Plugins are now plain‑JavaScript with a plugin.toml manifest, loaded via <code>opencode plugin add</code> and hot‑reloaded with <code>--plugin-hot</code>. The UI adopts a top‑tab layout, removable legacy sidebars, and supports dragging tabs into separate windows; closed windows can be restored via an undo toast or Ctrl/Cmd + Shift + T. Automation workbench now shows full scripts inline, removes the 30‑second timeout (optional timeout setting), and expands subagent nesting to two levels. Image generation accepts up to 16 reference images, multiple resolutions, and streams live progress. System prompts default to GPT‑6.3 Astra; context caps are enforced (Claude ≤ 432 k, GPT‑6.1+ ≤ 500 k tokens). The built‑in browser runs sandboxed with media playback and imports Electron cookies. Updates use binary deltas; Linux builds target glibc 2.31. Environment variables for protocol registration, remote debugging, etc., are removed; use OPENCODE_DISABLE_AUTOUPDATE or OPENCODE_NO_LOCAL_SERVER instead. Additional improvements include experimental Portkey/Bifrost providers, Group‑Policy config, enhanced Code Mode (auto‑executed TypeScript strips, session ID exposure), speech/transcription APIs, Perplexity search, and extensive bug fixes covering security headers, credential handling, Git snapshotting, TLS retries, plugin loading, terminal state preservation, and multi‑server isolation.</p>
+          </div>
+          <a href="https://opencode.ai/changelog/v2.6.0" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments show a strong desire to replace Electron with native‑compiled alternatives such as Rust‑based Rune, citing measured start‑up speedups and lower memory use. Many praise Rust’s safety and performance, yet several note its slow, storage‑heavy compilation and limited tooling, suggesting Go, Clojure, or other languages as viable compromises. Enthusiasm for AI‑generated code is mixed: some see it unlocking native development, while others view it as “AI slop” that reduces code quality and accessibility. Overall, the community values reduced resource consumption and faster UI, but remains cautious about trade‑offs in build time, ecosystem maturity, and cross‑platform distribution.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50936753" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+    </div>
+
+    <div class="footer">
+      <p>This digest was generated automatically.</p>
+      
+    </div>
+  </div>
+</body>
+
+</html>
