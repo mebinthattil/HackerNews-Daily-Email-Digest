@@ -1,0 +1,546 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HackerNews Digest</title>
+  <style>
+    /* HackerNews-inspired minimal digest email styles */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #f6f6ef; /* Classic HN background */
+  font-family: Verdana, Geneva, sans-serif; /* HN uses Verdana */
+  -webkit-font-smoothing: antialiased;
+  color: #000000;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.container {
+  max-width: 700px;
+  margin: 0 auto;
+  background-color: #f6f6ef;
+  padding: 10px;
+}
+
+.header {
+  background-color: #ff6600; /* Classic HN orange */
+  padding: 6px;
+  margin-bottom: 20px;
+}
+
+.header h1 {
+  margin: 0;
+  color: #000000;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 4px 8px;
+}
+
+.header .date {
+  margin: 0;
+  padding: 4px 8px;
+  color: #000000;
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.content-body {
+  background-color: #ffffff;
+  border: 1px solid #dddddd;
+  padding: 20px;
+}
+
+.article {
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.article:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.article-title {
+  margin: 0 0 4px 0;
+  font-size: 15px;
+  line-height: 1.3;
+  font-weight: normal;
+}
+
+.article-title a {
+  color: #000000;
+  text-decoration: none;
+}
+
+.article-title a:hover {
+  text-decoration: underline;
+}
+
+.article-meta {
+  font-size: 11px;
+  color: #828282; /* HN gray for metadata */
+  margin-bottom: 12px;
+  display: block;
+}
+
+.section {
+  margin-top: 12px;
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #828282;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 3px;
+}
+
+.summary-content {
+  font-size: 13px;
+  color: #000000;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+/* Summaries are rendered from markdown into sanitized HTML. Give the generated
+   block elements sensible spacing (no `white-space: pre-line` anymore). */
+.summary-content p {
+  margin: 0 0 10px 0;
+}
+
+.summary-content p:last-child {
+  margin-bottom: 0;
+}
+
+.summary-content ul,
+.summary-content ol {
+  margin: 0 0 10px 0;
+  padding-left: 22px;
+}
+
+.summary-content li {
+  margin-bottom: 4px;
+}
+
+.summary-content code {
+  background-color: #f0f0f0;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 12px;
+}
+
+.summary-content pre {
+  background-color: #f0f0f0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  border-radius: 3px;
+}
+
+.summary-content pre code {
+  background: none;
+  padding: 0;
+}
+
+.comments-box {
+  background-color: #f9f9f9;
+  border-left: 3px solid #ff6600;
+  padding: 10px 12px;
+  margin-top: 8px;
+}
+
+.comments-content {
+  font-size: 12px;
+  color: #333333;
+  line-height: 1.6;
+}
+
+.comments-content p {
+  margin: 0 0 8px 0;
+}
+
+.comments-content p:last-child {
+  margin-bottom: 0;
+}
+
+.read-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 11px;
+  color: #ff6600;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.read-link:hover {
+  text-decoration: underline;
+}
+
+.footer {
+  background-color: #f6f6ef;
+  padding: 16px 0;
+  text-align: center;
+  font-size: 11px;
+  color: #828282;
+  margin-top: 20px;
+}
+
+.footer p {
+  margin: 4px 0;
+}
+
+.footer a {
+  color: #000000;
+  text-decoration: underline;
+}
+
+.footer a:hover {
+  color: #ff6600;
+}
+
+/* Mobile responsive */
+@media only screen and (max-width: 600px) {
+  .container {
+    width: 100% !important;
+    padding: 5px;
+  }
+  
+  .content-body {
+    padding: 12px;
+  }
+  
+  .header {
+    padding: 4px;
+  }
+  
+  .header h1 {
+    font-size: 12px;
+    padding: 3px 6px;
+  }
+  
+  .article-title {
+    font-size: 14px;
+  }
+  
+  .summary-content {
+    font-size: 12px;
+  }
+  
+  .comments-content {
+    font-size: 11px;
+  }
+}
+
+/* Better rendering across email clients */
+table {
+  border-collapse: collapse;
+}
+
+a img {
+  border: none;
+}
+
+/* Ensure consistent box model */
+* {
+  box-sizing: border-box;
+}
+
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>HackerNews Digest</h1>
+      <p class="date">December 19, 2026</p>
+    </div>
+
+    <div class="content-body">
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://project-elyx.github.io/ATor/" target="_blank">Anna&#39;s Archive Torrent Swarm Triage</a>
+        </h2>
+        <span class="article-meta">
+          1123 points • by rendx • 49 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The provided input contains only a title, “ATor – Torrent Swarm Triage,” and no additional text or details. Consequently, there is no substantive material to summarize.</p>
+          </div>
+          <a href="https://project-elyx.github.io/ATor/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments show strong enthusiasm for preserving Anna’s Archive through better torrent labeling, seedbox resources, and new tools that automate seeding and monitoring. Contributors discuss generating SHA‑256 hashes, building scripts, and exploring alternative storage systems such as IPFS or object‑storage with content‑addressable schemes. While many express willingness to donate disk space and funding, others criticize the archive’s metadata quality, duplication, and question the value of reviving “dead” torrents. Technical frustrations with broken trackers and concerns about legal exposure also appear alongside calls for coordinated, decentralized preservation efforts.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50955002" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://dev.meta.ai/models/muse-glimmer" target="_blank">Muse Glimmer 1.5</a>
+        </h2>
+        <span class="article-meta">
+          525 points • by giancarlostoro • 43 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The page is titled “Muse Glimmer 1.5 | Meta.” It contains a single structural section labeled “Images and Visual Content.” Within that section, one image is referenced, identified only by its alternative‑text description: “Introducing Muse Glimmer 1.5.” No further narrative, specifications, or technical details about the Muse Glimmer 1.5 product or service are provided in the excerpt. The content is limited to the title, a heading for visual assets, and the alt‑text for a solitary image.</p>
+          </div>
+          <a href="https://dev.meta.ai/models/muse-glimmer" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments highlight strong enthusiasm for Muse Glimmer 1.5, noting its impressive coding and reasoning performance, low token usage, and competitive benchmark results against larger dense and MoE models. Users acknowledge slower raw speed on limited hardware and higher cost on OpenRouter, while expressing a wish for more affordable, higher‑RAM machines to run such models locally. Concerns appear around potential backdoors, pricing structures, and corporate naming practices, yet many appreciate the growing open‑weight ecosystem and anticipate future releases like Muse Octane. Overall sentiment is cautiously optimistic, balancing technical admiration with practical and security reservations.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50957517" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://weirdware.io/aurora/cyberpunk-performance.html" target="_blank">Cyberpunk 2077 playable at 70fps on Linux on M5 Max MacBook</a>
+        </h2>
+        <span class="article-meta">
+          214 points • by cwaffles • 16 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The supplied input consists solely of a title—“Cyberpunk 2077 on M5 Max · Linux and macOS | Aurora Silicon”—and contains no additional article text, data, or technical details to summarize. Consequently, no substantive summary can be generated from the provided material.</p>
+          </div>
+          <a href="https://weirdware.io/aurora/cyberpunk-performance.html" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments acknowledge that the M5 Max MacBook Pro delivers surprisingly strong performance on titles like Cyberpunk 2077, especially when paired with Linux builds, but most view it as a poor value for gaming compared to similarly priced PC laptops with dedicated GPUs, higher refresh‑rate OLED screens, and better optimization. Critics point out the Mac’s limited gaming ecosystem, suboptimal display specs, and the unnecessary expense of unified memory for this use case. Enthusiasm appears for community‑driven ports, Aurora Linux successes, and emerging ARM hardware, while skepticism remains about the viability of AAA games on Macs.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50960211" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/" target="_blank">Gemini Helium</a>
+        </h2>
+        <span class="article-meta">
+          686 points • by _hmj • 109 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Gemini Helium is a new model positioned for high‑volume, multi‑step workloads and parallel sub‑agent execution. Compared with Gemini Hydrogen, Helium achieves comparable top‑tier intelligence while using over 40 % fewer output tokens, cuts estimated costs by 20‑30 % at medium thinking, and completes coding turns up to twice as fast at the xhigh setting. In internal live‑coding tests it reduces developer cancellations or reverts by 40 %. Benchmark scores include 52.0 % on Zapier’s AutomationBench v1.5 (leading its class) and a 55 % rating on the Artificial Analysis Intelligence Index v5.1 (xhigh), surpassing Hydrogen’s 50 %. Pricing is $1.50 per M input tokens and $7.50 per M output tokens with a 1 M‑token context window. The model is available via the Gemini API, Google AI Studio, Google Antigravity, Gemini for Business, the Gemini app, and for Google AI Pro/Ultra subscribers in AI Mode for Search. Partner evaluations cite improvements in coding accuracy, speed, multimodal analysis, legal‑risk auditing, and video understanding.</p>
+          </div>
+          <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments show a strong consensus that Google’s recent Gemini model naming—using chemical elements and version numbers—creates confusion and hampers brand clarity, making it hard for users to compare performance, cost, and appropriate use cases. While many note that Gemini’s capabilities and pricing are competitive with alternatives such as Claude, DeepSeek, and Mistral, several users criticize perceived overpricing, limited API access, and subscription complexities. Positive remarks highlight improved speed, efficiency, and benchmark results, yet overall sentiment leans toward frustration with naming, cost transparency, and product rollout.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50953587" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="" target="_blank">Ask HN: How can one help improve open models?</a>
+        </h2>
+        <span class="article-meta">
+          223 points • by qwertyforce • 37 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p><em>No summary available for this story.</em></p>
+          </div>
+          <a href="" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments convey a largely constructive and collaborative attitude toward enhancing open‑source language models, emphasizing practical contributions such as fine‑tuning small models, curating and cleaning domain‑specific datasets, creating reproducible evaluation suites, and improving inference efficiency through quantization and kernel work. Participants suggest coordinated community efforts, open benchmarking, and distributed training or data‑donation schemes while acknowledging that advances may also benefit closed‑source labs. Concerns are raised about licensing, data provenance, and the potential for backdoors, prompting calls for standards and careful data sharing.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50960937" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://portwatch-vi.xyz/" target="_blank">GTA VI Now Playable at 30 FPS on Linux</a>
+        </h2>
+        <span class="article-meta">
+          397 points • by notfried • 50 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>PortWatch VI lists the question “Does GTA VI run on PC yet?” and shows an overall progress status of 0 %, indicating no confirmed community testing or functional PC version reported at this time.</p>
+          </div>
+          <a href="https://portwatch-vi.xyz/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments collectively marvel at the AI‑driven recreation of GTA VI, noting impressive frame rates on varied hardware and highlighting technical details such as shader tweaks and possible Vulkan or Metal translation. Enthusiasm is tempered by criticism of the unofficial nature of the ports, concerns that the effort may discourage Rockstar’s official PC release, and broader worries about intellectual‑property erosion, piracy, and the future profitability of traditional game development. Opinions also touch on repetitive UI designs of related sites and speculation that AI‑assisted tooling will reshape the industry.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50957790" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://knoxcall.com/blog/article/redis-github-breach-package-signing-key" target="_blank">Redis confirms GitHub breach: Hijacked accounts hit signing key</a>
+        </h2>
+        <span class="article-meta">
+          266 points • by MadrasThorn • 18 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Redis disclosed a breach on Dec 16 2026 where stolen GitHub credentials from two engineers allowed an attacker to insert malicious GitHub Actions workflows into nine public repositories (RediSearch, RedisJSON, RedisTimeSeries, etc.). The workflows dumped all available secrets via <code>toJSON(secrets)</code>, exposing AWS/E‑C2 credentials, GitHub App keys, AI API tokens, a crates.io token, and the private key used to sign Redis APT packages. Approximately 26 customer databases had backups copied, totaling 8.4 MB of data. Redis responded by disabling GitHub Actions on 208 repos, rotating its Open‑Source signing key (generating new APT and RPM keys in AWS KMS), and issuing guidance to replace the old key. Downstream systems experienced “NO_PUBKEY” errors until the new keys were adopted. The incident mirrors recent CI‑related compromises at HashiCorp and bex‑co, highlighting risks from compromised engineer accounts with write access to CI pipelines. Recommendations include updating signing keys, removing outdated keys, avoiding broad secret dumps in CI, and scoping CI write permissions per repository/job.</p>
+          </div>
+          <a href="https://knoxcall.com/blog/article/redis-github-breach-package-signing-key" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments express strong concern about supply‑chain security, especially the handling of secrets in CI/CD pipelines and recent account compromises on platforms like GitHub. There is broad support for stricter separation of duties, verification tools, and self‑hosted, multisignature solutions that avoid reliance on external identity providers and enable air‑gapped operation. Critics highlight risks from dependencies such as Redis in regulated environments and note inconsistencies in security between personal and corporate accounts. Overall, the discussion favors adopting more robust, auditable practices and infrastructure‑agnostic tooling to mitigate ongoing breach threats.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50957204" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://trigger.dev/blog/deterministic-firecracker-vms" target="_blank">Making Firecracker Deterministic</a>
+        </h2>
+        <span class="article-meta">
+          26 points • by infiniteregrets • 3 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Trigger.dev built a deterministic simulation testing (DST) framework for Firecracker microVMs to reproduce timing‑ and randomness‑dependent bugs. Their fcrun daemon creates, snapshots, pauses, and restores VMs; by seeding all randomness and replacing host time with a virtual clock, identical runs produce byte‑for‑byte matching guest memory, console output, and exploration trees. The test harness (det.py) hashes each run (blake2b for memory snapshots, sha256 for console) and fails on any divergence. Implementing DST required patching KVM (RDTSC exiting, HLT user exit) and Firecracker to drive a quantum‑step clock, routing timer deadlines through an I/O port, and disabling host‑derived sources (steal time, TSC calibration, etc.). They catalogued 43 nondeterminism sources, highlighting seven key fixes (TSC calibration, steal‑time hiding, clock reset removal, interrupt handling, global randomness, etc.). Using seeded daemon‑kill injections, DST uncovered a bug where SIGKILL during VM creation left a 1 GiB sparse overlay file. After fixing the cleanup, the same seed no longer reproduces the leak, confirming deterministic reproducibility.</p>
+          </div>
+          <a href="https://trigger.dev/blog/deterministic-firecracker-vms" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments compare the project to RewindVM, noting that while RewindVM modifies KVM directly, the discussed project applies patches to Firecracker. The discussion highlights a perceived difference in complexity, with RewindVM described as appearing simpler to use. Overall, the sentiment is informational, focusing on technical distinctions between the two approaches rather than expressing strong approval or criticism.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50924597" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://www.cockroachlabs.com/blog/source-code-protection/" target="_blank">New versions of CockroachDB are going to be closed source</a>
+        </h2>
+        <span class="article-meta">
+          349 points • by aghuang • 53 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Cockroach Labs announced that future releases of CockroachDB and its Pebble storage engine will no longer be published in a public repository. The CockroachDB Software License remains unchanged, but new source code will be developed privately; the existing open‑source repository will stay available as a static snapshot without further updates. The shift is driven by security concerns—AI‑enabled code analysis can rapidly expose implementation details and vulnerabilities—and legal uncertainties around copyright and AI‑generated reproductions of protected software. Cockroach Labs stresses that protecting this intellectual property is essential for continued rapid innovation and for safeguarding customers. While the public codebase will no longer be maintained, the company will keep supporting workflows such as issue filing and internal‑logic inquiries via a FAQ and support channels. Cockroach Labs will maintain active open‑source contributions to unrelated Go libraries (e.g., errors, apd, redact) and to upstream projects like Go, gRPC, and Bazel, and will continue sharing research through blogs, papers, and talks.</p>
+          </div>
+          <a href="https://www.cockroachlabs.com/blog/source-code-protection/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The discussion centers on CockroachDB’s shift from open‑source to private source, with most participants criticizing the move and questioning the security rationale, especially given advances in AI‑driven reverse engineering. Many cite concerns that obscuring the code offers little protection and may erode trust, while acknowledging the company’s business motivations. Alternative forks and other open‑source databases are noted as viable options. Overall sentiment is skeptical of the justification, supportive of open‑source models, and wary of the broader impact on the ecosystem.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50957123" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://github.com/V3sr/chonk.cpp" target="_blank">Show HN: 107.9 tok/s on one RTX 3090 with Mistral 5 Nano (95B)</a>
+        </h2>
+        <span class="article-meta">
+          298 points • by V3sr • 31 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>GitHub project V3sr/chonk.cpp adds CUDA extensions to llama.cpp for running sparse mixture‑of‑experts (MoE) models that exceed GPU memory. It caches frequently used experts in VRAM, overlaps PCIe expert transfers with computation, and employs speculative decoding (MTP‑2) with a compact 24 MiB recurrent‑state rollback. Benchmarks on an RTX 3090 (24 GB) show decoding of the 95 B‑parameter NemoChonk‑Nano model (49.7 GiB) at ≈108 tokens / s for 4 k‑token prompts and ≈119 tokens / s for short‑code prompts. On an RTX A4000 (16 GB) the Qwen4‑35B‑A3B model achieves 137.4 tokens / s with 16 k context when experimental prefetch is enabled. Quality tests report &lt;0.3 % perplexity increase versus BF16‑MXFP4 reference and &gt;95 % top‑1 agreement. Concurrent serving on a single RTX 3090 reduces PCIe bandwidth from 161.5 MiB / token to 47.8 MiB / token. The code builds on a pinned upstream llama.cpp commit, adding three modular patches for MoE cache/overlap, multi‑model prefetch, and CUDA cache look‑ahead; dense models remain unaffected. Prebuilt binaries for CUDA 12.8/Vulkan and install scripts are provided.</p>
+          </div>
+          <a href="https://github.com/V3sr/chonk.cpp" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments collectively express enthusiasm that recent quantized models and the Strix Halo implementation enable high‑throughput, large‑context generation on consumer‑grade GPUs such as the RTX 3090 and 4090, noting token rates of 60‑80 t/s and viable 95‑B parameter runs. Users compare these results with other compact models, highlight the importance of precise quantization details, and discuss optimization avenues like double‑buffering and off‑loading. Concerns are raised about back‑door risks, metric reliability, and cost‑benefit trade‑offs, while interest remains in extending performance to multi‑GPU or eGPU setups and evaluating newer architectures.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50956530" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+    </div>
+
+    <div class="footer">
+      <p>This digest was generated automatically.</p>
+      
+    </div>
+  </div>
+</body>
+
+</html>
