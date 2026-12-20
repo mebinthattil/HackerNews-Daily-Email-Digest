@@ -1,0 +1,546 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HackerNews Digest</title>
+  <style>
+    /* HackerNews-inspired minimal digest email styles */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #f6f6ef; /* Classic HN background */
+  font-family: Verdana, Geneva, sans-serif; /* HN uses Verdana */
+  -webkit-font-smoothing: antialiased;
+  color: #000000;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.container {
+  max-width: 700px;
+  margin: 0 auto;
+  background-color: #f6f6ef;
+  padding: 10px;
+}
+
+.header {
+  background-color: #ff6600; /* Classic HN orange */
+  padding: 6px;
+  margin-bottom: 20px;
+}
+
+.header h1 {
+  margin: 0;
+  color: #000000;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 4px 8px;
+}
+
+.header .date {
+  margin: 0;
+  padding: 4px 8px;
+  color: #000000;
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.content-body {
+  background-color: #ffffff;
+  border: 1px solid #dddddd;
+  padding: 20px;
+}
+
+.article {
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.article:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.article-title {
+  margin: 0 0 4px 0;
+  font-size: 15px;
+  line-height: 1.3;
+  font-weight: normal;
+}
+
+.article-title a {
+  color: #000000;
+  text-decoration: none;
+}
+
+.article-title a:hover {
+  text-decoration: underline;
+}
+
+.article-meta {
+  font-size: 11px;
+  color: #828282; /* HN gray for metadata */
+  margin-bottom: 12px;
+  display: block;
+}
+
+.section {
+  margin-top: 12px;
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #828282;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 3px;
+}
+
+.summary-content {
+  font-size: 13px;
+  color: #000000;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+/* Summaries are rendered from markdown into sanitized HTML. Give the generated
+   block elements sensible spacing (no `white-space: pre-line` anymore). */
+.summary-content p {
+  margin: 0 0 10px 0;
+}
+
+.summary-content p:last-child {
+  margin-bottom: 0;
+}
+
+.summary-content ul,
+.summary-content ol {
+  margin: 0 0 10px 0;
+  padding-left: 22px;
+}
+
+.summary-content li {
+  margin-bottom: 4px;
+}
+
+.summary-content code {
+  background-color: #f0f0f0;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 12px;
+}
+
+.summary-content pre {
+  background-color: #f0f0f0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  border-radius: 3px;
+}
+
+.summary-content pre code {
+  background: none;
+  padding: 0;
+}
+
+.comments-box {
+  background-color: #f9f9f9;
+  border-left: 3px solid #ff6600;
+  padding: 10px 12px;
+  margin-top: 8px;
+}
+
+.comments-content {
+  font-size: 12px;
+  color: #333333;
+  line-height: 1.6;
+}
+
+.comments-content p {
+  margin: 0 0 8px 0;
+}
+
+.comments-content p:last-child {
+  margin-bottom: 0;
+}
+
+.read-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 11px;
+  color: #ff6600;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.read-link:hover {
+  text-decoration: underline;
+}
+
+.footer {
+  background-color: #f6f6ef;
+  padding: 16px 0;
+  text-align: center;
+  font-size: 11px;
+  color: #828282;
+  margin-top: 20px;
+}
+
+.footer p {
+  margin: 4px 0;
+}
+
+.footer a {
+  color: #000000;
+  text-decoration: underline;
+}
+
+.footer a:hover {
+  color: #ff6600;
+}
+
+/* Mobile responsive */
+@media only screen and (max-width: 600px) {
+  .container {
+    width: 100% !important;
+    padding: 5px;
+  }
+  
+  .content-body {
+    padding: 12px;
+  }
+  
+  .header {
+    padding: 4px;
+  }
+  
+  .header h1 {
+    font-size: 12px;
+    padding: 3px 6px;
+  }
+  
+  .article-title {
+    font-size: 14px;
+  }
+  
+  .summary-content {
+    font-size: 12px;
+  }
+  
+  .comments-content {
+    font-size: 11px;
+  }
+}
+
+/* Better rendering across email clients */
+table {
+  border-collapse: collapse;
+}
+
+a img {
+  border: none;
+}
+
+/* Ensure consistent box model */
+* {
+  box-sizing: border-box;
+}
+
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>HackerNews Digest</h1>
+      <p class="date">December 20, 2026</p>
+    </div>
+
+    <div class="content-body">
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://colinhacks.com/essays/typescript-content-mappers" target="_blank">TypeScript&#39;s new Content Mapper API is a big deal</a>
+        </h2>
+        <span class="article-meta">
+          80 points • by colinmcd • 8 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>TypeScript 7.1 introduces “Content Mappers,” a built‑in plugin system that lets the compiler and its language service import arbitrary file types as virtual TypeScript modules. Mappers are registered in tsconfig.json and declared in a package’s package.json with an executable and a list of file extensions. When tsc encounters an import of a registered extension, it sends the file contents via JSON‑RPC over stdio to the mapper, which returns type information, diagnostics, and span mappings that connect virtual TypeScript positions back to the original file. This enables immediate type checking and editor features (hover, go‑to‑definition, rename) for formats such as .sql, .toml, .vue, .css‑modules, and .graphql without generating .d.ts files or running separate watchers. Mappers can be implemented in any language and may require --runExternalCode and workspace‑trust gating. Use cases include type‑safe SQL imports (e.g., Reylo), typed CSS modules, and typed GraphQL queries, while runtime handling still requires bundler or loader support. The feature aims to replace legacy code‑gen or wrapper tools across frontend frameworks.</p>
+          </div>
+          <a href="https://colinhacks.com/essays/typescript-content-mappers" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments note that the TypeScript Plugin API has existed for years but remains largely unused, prompting questions about why it hasn’t been adopted and whether the newer Content Mapper API offers capabilities previously unavailable or simply a cleaner interface. There is expressed enthusiasm for the convenience of the new API, alongside a desire for features akin to “Reylo.” Some remarks contrast this optimism with criticism of the Python typing community’s resistance to plugins, indicating mixed sentiment about tooling evolution.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50974454" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://compute.cheap/models/deepseek-v4-1-flash" target="_blank">Cheapest/Fastest Uncensored DeepSeek v4.1 1214 Flash – 812 token/s</a>
+        </h2>
+        <span class="article-meta">
+          384 points • by ethicsNotFound • 47 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>DeepSeek V4.1 Flash uncensored API charges $0.0938 per million input tokens and $0.375 per million output tokens, representing its pricing structure for compute‑cheap access.</p>
+          </div>
+          <a href="https://compute.cheap/models/deepseek-v4-1-flash" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments show a mix of interest in low‑cost, niche LLM providers for their speed and price, with some users reporting successful runs and convenient access. However, many express strong skepticism about the legitimacy, security, and privacy of such services, noting absent or obscure policies, potential for malicious model substitution, and regulatory risks. Concerns also focus on the reliability of advertised “real cost” calculations and the advisability of relying on third‑party hosts versus self‑hosting. Overall, the community balances curiosity about cheap performance with caution about trustworthiness.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50972876" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="" target="_blank">The reconstructed Simula 1986 standard is now available</a>
+        </h2>
+        <span class="article-meta">
+          57 points • by Rochus • 0 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p><em>No summary available for this story.</em></p>
+          </div>
+          <a href="" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p><em>No discussion summary available for this story.</em></p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50929628" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="" target="_blank">Tell HN: Opus 5.5 refuses to work on any “biology-adjacent” code</a>
+        </h2>
+        <span class="article-meta">
+          1458 points • by f6v • 164 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p><em>No summary available for this story.</em></p>
+          </div>
+          <a href="" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments converge on strong frustration with Anthropic’s increasingly restrictive safeguards, which many users report block legitimate biology, chemistry, and cybersecurity tasks and force downgrades to less capable models. The pattern is described as a revenue‑driven strategy that limits access to high‑value capabilities, prompting accusations of anti‑competitive behavior and calls for open‑source or alternative providers. While a few note occasional workarounds or occasional permissive responses, the dominant view is that the safeguards hinder scientific and technical productivity, erode trust, and motivate migration to other AI services.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50968353" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://www.alphaxiv.org/abs/2612.birch-and-swinnerton-dyer-rank-conjecture" target="_blank">The rank conjecture of Birch and Swinnerton-Dyer for elliptic curves over Q</a>
+        </h2>
+        <span class="article-meta">
+          254 points • by aghuang • 38 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p><em>No summary available for this story.</em></p>
+          </div>
+          <a href="https://www.alphaxiv.org/abs/2612.birch-and-swinnerton-dyer-rank-conjecture" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Many express astonishment at the speed of AI progress solving the Birch and Swinnerton‑Dyer conjecture and optimism that further millennium problems may follow soon. Simultaneously, there is pronounced anxiety about AI rendering human mathematical work obsolete, broader existential concerns, and calls for a global pause or regulation of advanced models. Comments also show curiosity about remaining open problems, speculation on future breakthroughs, and a blend of excitement, fear, and philosophical reflection on the changing role of humans in mathematics.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50972208" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://github.com/jordanful/supergif" target="_blank">Show HN: Supergif – Rethinking GIF compression 38 years later</a>
+        </h2>
+        <span class="article-meta">
+          10 points • by jordanf • 0 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Supergif is a Rust‑implemented GIF encoder that adheres to the GIF89a standard while employing a cost‑based pixel compression model to inform palette selection. It constructs per‑scene color palettes, reuses unchanged frame regions, and seeks pixel patterns that the compressor can encode efficiently. Benchmarks on eleven five‑second clips (including wildlife, fast action, and screen recordings) show Supergif reduces file size by 26–32 % compared with gifski, FFmpeg, and gifsicle at comparable measured image quality; a sample sunset clip demonstrates a 24.5 % reduction. The encoder operates with a configurable <code>--rate</code> parameter (default 1) to balance detail versus size, and a <code>--lossy</code> option for additional compression. Encoding requires Rust, Python 3.11+, and FFmpeg; the whole video is held in memory during processing, and typical usage follows <code>cargo build --release</code> then <code>./supergif --fps 20 --width 640 input.mp4 output.gif</code>.</p>
+          </div>
+          <a href="https://github.com/jordanful/supergif" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p><em>No discussion summary available for this story.</em></p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50950997" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html" target="_blank">Don&#39;t pay Claude API rates</a>
+        </h2>
+        <span class="article-meta">
+          756 points • by lukasschwab • 70 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Anthropic’s API is markedly more expensive per task than competing providers. Benchmark data aggregated in the Artificial Analysis Intelligence Index shows that only Claude Fable 5.2 reaches the cost‑intelligence Pareto frontier, while all other Claude models are outperformed on both cost and intelligence by alternatives. When costs are expressed linearly per task, OpenAI models dominate the $0.25–$25 range, delivering the highest intelligence‑per‑dollar. Beyond that range, Claude Fable 5.2 provides a modest 0.74 intelligence gain for 4.3× the price of OpenAI’s GPT‑6.3 Astra, largely because Claude models consume many more tokens despite identical per‑token pricing ($40 M input, $8 M output). The author advises users paying Anthropic API rates to consider switching, urges Anthropic staff to address platform‑pricing concerns, and recommends benchmark publishers supply linear‑scale plots or raw data to improve decision‑making. A table of cheaper, higher‑performing alternatives (e.g., GPT‑6.3 Sol) is provided for each Claude configuration.</p>
+          </div>
+          <a href="https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments converge on cost as the primary concern, with many users criticizing Anthropic’s pricing and subsidies as unsustainable while highlighting cheaper alternatives such as Deepseek, Qwen, Gemini/Neon, and local models. Several note that benchmark‑based rankings can be misleading and stress evaluating models on real‑world tasks. Subscription plans are described as cheaper than API rates, yet limits and restrictions cause frustration. Overall sentiment favors flexible, provider‑agnostic strategies that prioritize sufficient intelligence for specific workloads over frontier‑only solutions.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50971112" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://quin.fyi/posts/what-code-looks-like.html" target="_blank">What code looks like when you&#39;re blind</a>
+        </h2>
+        <span class="article-meta">
+          361 points • by mwcampbell • 30 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The author, a fully blind programmer, describes how code is perceived through speech synthesis and braille rather than visual layout. Using NVDA (Windows) with the Eloquence voice and VoiceOver (Mac), they set punctuation reading to “some” and configure NVDA to announce braces, allowing mental reconstruction of syntax without hearing literal parentheses. Indentation is conveyed by pitch‑varying tones as NVDA reads each line, giving a clear sense of block depth. Internally, code is visualized in six‑dot braille: English Braille (EBAE/UEB) for letters, Nemeth for numbers and operators, and distinct patterns for parentheses, brackets, and braces. The author notes the practicality of eight‑dot computer braille for one‑to‑one ASCII mapping but prefers the learned three‑dot system. Development workflow relies on simple editors (Notepad2, TextMate/CotEditor) without autocomplete, file navigation via xplorer², and source searching with ripgrep. Explicit brace reading lets NVDA announce object lifetimes, enabling safe memory‑management decisions.</p>
+          </div>
+          <a href="https://quin.fyi/posts/what-code-looks-like.html" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments express strong appreciation for blind developers’ ingenuity and for emerging accessibility tools, praising projects that enable fast, pitch‑varying speech and noting how such technologies can broaden coding possibilities. Several contributors share personal experiences of using screen readers, highlighting both the impressive speed at which they can process code and the difficulty of achieving high‑fidelity audio or clear navigation cues. There is a recurring call for better documentation, more practical guidance for non‑blind developers, and greater prioritisation of accessibility in mainstream software design.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50965110" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://www.theguardian.com/science/2026/dec/18/woman-hibernation-syndrome-winter" target="_blank">Woman experienced &#39;hibernation-like&#39; state in winter for more than 30 years</a>
+        </h2>
+        <span class="article-meta">
+          327 points • by thunderbong • 22 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p><em>No summary available for this story.</em></p>
+          </div>
+          <a href="https://www.theguardian.com/science/2026/dec/18/woman-hibernation-syndrome-winter" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments show broad curiosity about human hibernation, ranging from scientific interest in potential medical applications and evolutionary vestigial traits to imaginative speculation about societal impacts and fictional portrayals. Many express fascination with the physiological mechanisms and the possibility of re‑activating dormant abilities, while others voice skepticism about the practicality and health consequences, noting limited evidence and potential risks. A recurring personal desire to avoid harsh winters emerges, alongside humor and concern regarding the condition’s rarity and unclear genetic basis.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50961166" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://chipsandcheese.com/p/amds-venice-soc-navigating-the-data" target="_blank">AMD&#39;s Venice SoC: Navigating the Data Canals</a>
+        </h2>
+        <span class="article-meta">
+          59 points • by zdw • 4 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>AMD’s Venice SoC uses two IO dies (vs. one in Rome‑Turin) and supports 16 × 64 GB MRDIMM‑12800 channels, giving a theoretical 1.638 TB/s per socket (≈2.67× Turin’s DDR5‑6400). Each CCD link transfers 32 B reads + 16 B writes per 1800 MHz FCLK cycle; write bandwidth reaches ~26 B per cycle. The 12‑core CCDs have three links, the 32‑core CCDs four, limiting the 9686F’s read bandwidth to ~1.25 TB/s (≈76 % of theory) while the 9996 reaches ~1.42 TB/s (≈86 %). Write/add bandwidth is within 2 % between parts, indicating CCD‑link saturation only on pure reads. In NPS1 mode, memory controllers are striped across the two IO dies, adding ~17–18 ns DRAM latency and halving per‑die bandwidth (~400 GB/s) with a 256‑byte die‑to‑die link. Core‑to‑core latency rises to 450‑480 ns (vs. Turin’s ~150 ns). SPEC CPU2026 shows NPS2 (default) improves the 9996 by 7 % integer / 14 % FP and the 9686F by 4.5 % / 7 %. Venice outperforms Turin, NVIDIA Vera, Intel Xeon 6975P‑C and AWS Graviton 5 in measured memory bandwidth, and currently faces little x86 competition.</p>
+          </div>
+          <a href="https://chipsandcheese.com/p/amds-venice-soc-navigating-the-data" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments show interest in the high‑core, high‑bandwidth processor, with several remarks noting that its specifications approach GPU performance levels for inference and expressing enthusiasm for the large thread count and memory bandwidth. A few entries consist only of placeholder text without substantive content, contributing no additional perspective. Overall, the discussion centers on curiosity and admiration for the hardware’s potential capabilities.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50973175" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+    </div>
+
+    <div class="footer">
+      <p>This digest was generated automatically.</p>
+      
+    </div>
+  </div>
+</body>
+
+</html>
