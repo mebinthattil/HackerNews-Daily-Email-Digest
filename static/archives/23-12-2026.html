@@ -1,0 +1,571 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HackerNews Digest</title>
+  <style>
+    /* HackerNews-inspired minimal digest email styles */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #f6f6ef; /* Classic HN background */
+  font-family: Verdana, Geneva, sans-serif; /* HN uses Verdana */
+  -webkit-font-smoothing: antialiased;
+  color: #000000;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.container {
+  max-width: 700px;
+  margin: 0 auto;
+  background-color: #f6f6ef;
+  padding: 10px;
+}
+
+.header {
+  background-color: #ff6600; /* Classic HN orange */
+  padding: 6px;
+  margin-bottom: 20px;
+}
+
+.header h1 {
+  margin: 0;
+  color: #000000;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 4px 8px;
+}
+
+.header .date {
+  margin: 0;
+  padding: 4px 8px;
+  color: #000000;
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.content-body {
+  background-color: #ffffff;
+  border: 1px solid #dddddd;
+  padding: 20px;
+}
+
+.article {
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.article:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.article-title {
+  margin: 0 0 4px 0;
+  font-size: 15px;
+  line-height: 1.3;
+  font-weight: normal;
+}
+
+.article-title a {
+  color: #000000;
+  text-decoration: none;
+}
+
+.article-title a:hover {
+  text-decoration: underline;
+}
+
+.article-meta {
+  font-size: 11px;
+  color: #828282; /* HN gray for metadata */
+  margin-bottom: 12px;
+  display: block;
+}
+
+.section {
+  margin-top: 12px;
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #828282;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 3px;
+}
+
+.summary-content {
+  font-size: 13px;
+  color: #000000;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+/* Summaries are rendered from markdown into sanitized HTML. Give the generated
+   block elements sensible spacing (no `white-space: pre-line` anymore). */
+.summary-content p {
+  margin: 0 0 10px 0;
+}
+
+.summary-content p:last-child {
+  margin-bottom: 0;
+}
+
+.summary-content ul,
+.summary-content ol {
+  margin: 0 0 10px 0;
+  padding-left: 22px;
+}
+
+.summary-content li {
+  margin-bottom: 4px;
+}
+
+.summary-content code {
+  background-color: #f0f0f0;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 12px;
+}
+
+.summary-content pre {
+  background-color: #f0f0f0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  border-radius: 3px;
+}
+
+.summary-content pre code {
+  background: none;
+  padding: 0;
+}
+
+.comments-box {
+  background-color: #f9f9f9;
+  border-left: 3px solid #ff6600;
+  padding: 10px 12px;
+  margin-top: 8px;
+}
+
+.comments-content {
+  font-size: 12px;
+  color: #333333;
+  line-height: 1.6;
+}
+
+.comments-content p {
+  margin: 0 0 8px 0;
+}
+
+.comments-content p:last-child {
+  margin-bottom: 0;
+}
+
+.read-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 11px;
+  color: #ff6600;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.read-link:hover {
+  text-decoration: underline;
+}
+
+.footer {
+  background-color: #f6f6ef;
+  padding: 16px 0;
+  text-align: center;
+  font-size: 11px;
+  color: #828282;
+  margin-top: 20px;
+}
+
+.footer p {
+  margin: 4px 0;
+}
+
+.footer a {
+  color: #000000;
+  text-decoration: underline;
+}
+
+.footer a:hover {
+  color: #ff6600;
+}
+
+/* Mobile responsive */
+@media only screen and (max-width: 600px) {
+  .container {
+    width: 100% !important;
+    padding: 5px;
+  }
+  
+  .content-body {
+    padding: 12px;
+  }
+  
+  .header {
+    padding: 4px;
+  }
+  
+  .header h1 {
+    font-size: 12px;
+    padding: 3px 6px;
+  }
+  
+  .article-title {
+    font-size: 14px;
+  }
+  
+  .summary-content {
+    font-size: 12px;
+  }
+  
+  .comments-content {
+    font-size: 11px;
+  }
+}
+
+/* Better rendering across email clients */
+table {
+  border-collapse: collapse;
+}
+
+a img {
+  border: none;
+}
+
+/* Ensure consistent box model */
+* {
+  box-sizing: border-box;
+}
+
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>HackerNews Digest</h1>
+      <p class="date">December 23, 2026</p>
+    </div>
+
+    <div class="content-body">
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart" target="_blank">Moonshot Kimi 3.2 Flash</a>
+        </h2>
+        <span class="article-meta">
+          162 points • by ma2kx • 14 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The Kimi K3.2 Flash API is positioned as a fast, cost‑efficient model designed for routine tasks. Key capabilities include reduced reasoning effort, support for streaming responses, vision input processing, and tool‑calling functionality. It offers an extended context window of up to 1 million tokens, enabling large‑scale text handling. The page includes visual assets: a light‑mode logo, a dark‑mode logo, and a benchmark results graphic illustrating the model’s performance metrics.</p>
+          </div>
+          <a href="https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments show a mixed view of Chinese AI development: many note current slowdowns due to limited compute and hardware, but expect improved chips and memory to enable stronger models by the mid‑2020s. There is optimism about practical, cost‑focused “flash” models and appreciation for open‑weight releases, while also expressing concern that future advances may become closed or heavily licensed. Participants debate the balance between open‑model benefits and misuse risks, compare performance and pricing to other providers, and stress consumer‑centric affordability over frontier breakthroughs.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51019176" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://www.space.com/news/live/spacex-starship-flight-16-live-updates-december-22-2026-starship-launch-double-landing-attempt" target="_blank">Starship Caught</a>
+        </h2>
+        <span class="article-meta">
+          1520 points • by iamronaldo • 91 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <ul>
+<li>SpaceX’s Starship Flight 16 (Ship 43) launched from Starbase, Texas, after an initial abort due to a ground‑side propellant leak; the successful launch occurred on Dec 21, 2026.  </li>
+<li>The mission placed 24 Starlink V3 satellites into a 265 km orbit and completed a 14‑orbit, 22.5‑hour flight. During re‑entry the heat shield lost only 2 of ~19,000 tiles.  </li>
+<li>Ship 43 performed a 10‑second deorbit burn and entered peak heating before descending toward the launch tower.  </li>
+<li>At ~2:45 p.m. ET on Dec 22, the vehicle was captured by the launch‑pad “chopstick” arms, achieving the first complete recovery of an orbital rocket (both Super Heavy booster and upper stage).  </li>
+<li>Elon Musk and NASA chief Jared Isaacman highlighted the event as a historic milestone for reusability and future multiplanetary missions.</li>
+</ul>
+          </div>
+          <a href="https://www.space.com/news/live/spacex-starship-flight-16-live-updates-december-22-2026-starship-launch-double-landing-attempt" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments overwhelmingly celebrate the launch and dual‑catch as a historic engineering milestone that demonstrates fully reusable launch capability and promises lower launch costs, expanded space access, and new commercial applications such as satellite constellations and orbital data centers. Many express excitement about future missions, Mars prospects, and the inspiration for new generations. Concurrently, there are recurring concerns about the technology’s economic viability, potential militarization, environmental impact, market concentration, and the limited availability of rideshare opportunities, as well as skepticism toward the broader societal benefits.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51012156" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="" target="_blank">Tell HN: Claude Is Stopping My Everything</a>
+        </h2>
+        <span class="article-meta">
+          155 points • by cik • 21 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p><em>No summary available for this story.</em></p>
+          </div>
+          <a href="" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments express widespread frustration with recent frontier AI models, citing regressions in capability, overly restrictive safety filters, and inconsistent behavior that hampers custom workflows. Users note that older versions performed more reliably and possessed broader general intelligence, while newer releases often fail on complex instructions or personal data handling. Many advocate for locally run, uncensored models as a more dependable alternative, highlighting concerns about corporate control, lack of transparency, and the narrowing of service scope under safety pretexts. Overall sentiment is critical and skeptical of current provider practices.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51019938" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://github.com/utmapp/UTM/releases/tag/v5.0.8" target="_blank">UTM 5 brings snapshots and disposable VMs to Apple Virtualization</a>
+        </h2>
+        <span class="article-meta">
+          198 points • by BOOSTERHIDROGEN • 9 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Release v5.0.8 of UTM introduces several platform‑specific graphics and VM management features:</p>
+<ul>
+<li>macOS: experimental DirectX graphics for Windows 11 (requires fresh guest install); Apple Virtualization adds USB passthrough, Secure Boot, headless mode, and new networking modes. Apple Core OpenGL backend supports OpenGL 4.1 but not Vulkan/DirectX. DXMT fallback restores 3D acceleration on Apple‑Silicon without Rosetta.  </li>
+<li>Linux: Vulkan 1.3 support via VirtIO Venus drivers; OpenGL 4.1 via Apple Core OpenGL (macOS only).  </li>
+<li>Snapshots: new tab for saving, restoring, renaming, and deleting QEMU and Apple VM snapshots (requires iOS 26/macOS 27).  </li>
+<li>iOS: immediate touch gestures, middle‑click/right‑drag, drag‑to‑scroll mode, and iPhone Duo laptop configuration.  </li>
+<li>Updated graphics back‑ends (virglrenderer, MoltenVK, DXMT) and driver fixes for Windows 3D acceleration, refresh‑rate handling, and VirtIO GPU stalls.  </li>
+<li>Numerous bug fixes: VM resume after suspend, USB passthrough errors, SPICE audio/display stability, clipboard sharing, and memory leaks.  </li>
+<li>Minimum OS versions raised to macOS 12 and iOS 15; JIT may need external enabler on iOS.</li>
+</ul>
+          </div>
+          <a href="https://github.com/utmapp/UTM/releases/tag/v5.0.8" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments express frustration with UTM’s snapshot feature, noting that creating snapshots can cause a VM’s disk usage to balloon far beyond its allocated size and that deleting snapshots through the UI does not reclaim space. Users also acknowledge the recent improvements in UTM 5.0.8, such as better graphics support, isolated test runs, and snapshot compression, viewing them as valuable additions. Opinions about the project’s maturity are mixed, with some describing it as a younger, less‑polished alternative to QEMU, while others appreciate its evolving capabilities.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51018472" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="" target="_blank">Tell HN: Upvote interesting stories on /newest</a>
+        </h2>
+        <span class="article-meta">
+          857 points • by surprisetalk • 35 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p><em>No summary available for this story.</em></p>
+          </div>
+          <a href="" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments express widespread concern that Hacker News’s current curation relies too heavily on a small group of users who frequent /new, creating a selection bias and limiting visibility for many submissions. Users advocate for more democratic mechanisms, such as prompting voting on /newest, offering personalized suggestions, adding RSS feeds, and linking /pool in the header. Frustration is voiced over automated flagging, lack of down‑vote options, and the dominance of AI‑related content, while many call for clearer, community‑driven moderation and incentives to increase participation.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51008888" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://tech.marksblogg.com/ms-buildings-2026-11.html" target="_blank">Microsoft&#39;s 1.4B Buildings</a>
+        </h2>
+        <span class="article-meta">
+          64 points • by marklit • 6 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Microsoft’s Global ML Building Footprints (GlobalMLBuildingFootprints) is a machine‑learned building‑footprint and height dataset released since 2014. The latest release (2026‑11‑12) comprises 30,108 CSV files totaling ≈113 GB, which were downloaded, converted to Parquet (ZSTD‑compressed, level 22) and merged into 16 files containing 1.397 billion records (≈108 GB). The dataset covers ≈1.4 billion footprints, of which 224 million have height values (down ≈585 k from the January release) and 346 million include a confidence score (up ≈2 M). Coverage gaps include North/South Korea, Taiwan, Hong Kong, Macau, mainland China, large parts of the Middle East, Greenland, and the Australia‑Hawaii corridor. Approximately 5.5 k files are &lt;10 kB; most files are hundreds of MB. Geometry analysis shows 64 million footprints with &gt;10 vertices and a distribution of null‑height ratios across H3 hexagons. Confidence values are generally ≥0.9, but many records lack a confidence field.</p>
+          </div>
+          <a href="https://tech.marksblogg.com/ms-buildings-2026-11.html" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments express mixed reactions, combining confusion over detection errors—such as single buildings being split or merged—with enthusiasm for experimenting on the dataset and exploring AI‑driven mapping of structures, including speculative ancient sites. Some remarks critique the visual quality as subpar, questioning the use of AI, while others add light humor about the presenter’s setup and regional coverage gaps, notably mentioning New Zealand. Overall, the discussion balances technical concern, curiosity about AI applications, and occasional playful commentary.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51019777" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="" target="_blank">Ask HN: Will &#34;AI Safety and Guardrails&#34; ultimately lead us to a dystopia?</a>
+        </h2>
+        <span class="article-meta">
+          66 points • by fouc • 31 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p><em>No summary available for this story.</em></p>
+          </div>
+          <a href="" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments converge on a wary outlook toward AI becoming a pervasive interface, emphasizing that while it may augment existing systems, it is unlikely to replace core operating systems. Most contributors highlight concerns that AI‑driven safety guardrails could curtail freedom of thought, enable authoritarian control, and exacerbate economic and technological inequality, especially as corporate incentives shape restrictive policies. Open‑source models and regulatory oversight are cited as potential mitigations, but many view safety measures as marketing or a pretext for power consolidation, predicting a gradual shift toward a constrained, dystopian digital environment.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51020354" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://www.filfre.net/2026/12/baldurs-gate-ii/" target="_blank">Baldur&#39;s Gate II</a>
+        </h2>
+        <span class="article-meta">
+          92 points • by doppp • 9 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <ul>
+<li>Baldur’s Gate II was developed by BioWare in under 18 months, resulting in extreme scope creep, continuous addition of side quests, romances, and content, and a prolonged crunch period.  </li>
+<li>Lead designer James Ohlen acted as a “semi‑benevolent dictator,” reviewing all narrative material; writer David Gaider noted his exhaustive approval process.  </li>
+<li>Publisher Interplay, represented by Feargus Urquhart and Chris Parker, intervened to enforce cuts, fearing the project would miss its deadline and quality targets.  </li>
+<li>The game launched on 21 Sept 2000 to critical acclaim, praised as the best contemporary CRPG and securing commercial success that validated text‑heavy, story‑driven RPGs.  </li>
+<li>Enhanced Editions (Beamdog) later modernized the originals, and Larian Studios’ Baldur’s Gate III (2023) further revived the franchise, achieving high ratings on MobyGames.  </li>
+<li>Gameplay notes: character import retained only the protagonist, forcing new class “kits” and weapon proficiencies; legacy characters appeared with altered classes, highlighting data‑driven design limits.  </li>
+<li>The world features ~150 side quests, eight city districts, and up to sixteen companions, each with distinct story arcs and optional romances, marking a milestone for Western CRPG narrative depth.</li>
+</ul>
+          </div>
+          <a href="https://www.filfre.net/2026/12/baldurs-gate-ii/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments express strong, predominantly positive sentiment toward Baldur’s Gate II, emphasizing its lasting impact, nostalgic value, and depth of gameplay. Frequent points include praise for the open‑source engine and fan‑made mods that expand content, improve difficulty, and enhance the original experience, while noting Beamdog’s Enhanced Editions as helpful but not exclusive. Opinions vary on whether to start with the first game, on the relevance of Baldur’s Gate III to the series, and on minor technical annoyances such as dark‑text display. Overall, the community views BG2 as a seminal, highly replayable RPG.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51019482" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://xenaproject.wordpress.com/2026/12/22/the-langlands-lab/" target="_blank">The PhD System in Mathematics</a>
+        </h2>
+        <span class="article-meta">
+          23 points • by mathgenius • 1 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The Langlands Lab, led by Kevin Buzzard at Imperial College, will admit five new four‑year PhD students and three four‑year post‑docs starting October 2027. Applicants must apply via Imperial’s standard portal, indicating interest in the Langlands Program, collaborative research, responsible AI use, and teaching. The Lab’s aim is not a predetermined research target; instead it focuses on training participants to become experts capable of tackling abstract problems, communicating mathematics clearly, and adapting to evolving frontiers. PhD students will study recent Langlands breakthroughs, contribute to under‑documented areas, develop high‑quality Lean formalizations, create novel explanatory media, and conduct AI‑assisted learning without overreliance on automation. Post‑docs will mentor PhD students, deliver lectures, and direct AI tools to clarify the field. All outputs are to be openly accessible. The initiative emphasizes intensive, collaborative work, regular assessment, and exploration of future PhD/post‑doc models, with applications reviewed from mid‑January. The broader Xena Project supports undergraduate formalisation of mathematics on computers.</p>
+          </div>
+          <a href="https://xenaproject.wordpress.com/2026/12/22/the-langlands-lab/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p><em>No discussion summary available for this story.</em></p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51020661" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://openrouter.ai/blog/announcements/verified-zdr/" target="_blank">Verified ZDR</a>
+        </h2>
+        <span class="article-meta">
+          483 points • by Seattle3503 • 64 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>OpenRouter has launched “Verified ZDR,” a tier of Zero Data Retention (ZDR) for providers that meet stricter, independently audited requirements. Verified ZDR guarantees that prompts, completions, images, files, tool inputs/outputs are never persisted to storage, logs, metrics, crash dumps, or used for training, evaluation, fine‑tuning, or human review, except for explicitly listed legal‑required exceptions.  </p>
+<p>Eligibility: providers must pass a quarterly audit by approved security firms against OpenRouter’s unified ZDR definition, or meet Stripe’s vendor security assessment (e.g., Google Vertex, Amazon Bedrock, OpenAI). Audits include policy review, end‑to‑end data‑flow mapping, component‑level source‑code inspection, configuration and infrastructure verification, and evidence collection (including canary tests). Auditors deliver a full report, a public summary, and an attestation of pass/fail.  </p>
+<p>OpenRouter also runs continuous canary testing on all endpoints. Verified ZDR badges on the platform display the latest audit date and summary link; customers can enable or enforce the flag, and providers must re‑audit each quarter to retain status.</p>
+          </div>
+          <a href="https://openrouter.ai/blog/announcements/verified-zdr/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments reflect a mixed reaction to OpenRouter’s Verified Zero Data Retention (ZDR) tier. Many express strong skepticism, questioning the reliability of contractual promises, audit processes, and the possibility of hidden retention, especially given past incidents and the technical difficulty of guaranteeing zero storage without encryption or trusted hardware. Some acknowledge the feature as a useful improvement over earlier policies and appreciate clearer labeling. However, the dominant view emphasizes that true security still requires self‑hosting, TEEs, or stronger cryptographic guarantees, as the current approach is seen largely as a trust‑based, potentially superficial solution.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51012951" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+    </div>
+
+    <div class="footer">
+      <p>This digest was generated automatically.</p>
+      
+    </div>
+  </div>
+</body>
+
+</html>
