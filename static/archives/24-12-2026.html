@@ -1,0 +1,571 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HackerNews Digest</title>
+  <style>
+    /* HackerNews-inspired minimal digest email styles */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #f6f6ef; /* Classic HN background */
+  font-family: Verdana, Geneva, sans-serif; /* HN uses Verdana */
+  -webkit-font-smoothing: antialiased;
+  color: #000000;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.container {
+  max-width: 700px;
+  margin: 0 auto;
+  background-color: #f6f6ef;
+  padding: 10px;
+}
+
+.header {
+  background-color: #ff6600; /* Classic HN orange */
+  padding: 6px;
+  margin-bottom: 20px;
+}
+
+.header h1 {
+  margin: 0;
+  color: #000000;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 4px 8px;
+}
+
+.header .date {
+  margin: 0;
+  padding: 4px 8px;
+  color: #000000;
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.content-body {
+  background-color: #ffffff;
+  border: 1px solid #dddddd;
+  padding: 20px;
+}
+
+.article {
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.article:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.article-title {
+  margin: 0 0 4px 0;
+  font-size: 15px;
+  line-height: 1.3;
+  font-weight: normal;
+}
+
+.article-title a {
+  color: #000000;
+  text-decoration: none;
+}
+
+.article-title a:hover {
+  text-decoration: underline;
+}
+
+.article-meta {
+  font-size: 11px;
+  color: #828282; /* HN gray for metadata */
+  margin-bottom: 12px;
+  display: block;
+}
+
+.section {
+  margin-top: 12px;
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #828282;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 3px;
+}
+
+.summary-content {
+  font-size: 13px;
+  color: #000000;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+/* Summaries are rendered from markdown into sanitized HTML. Give the generated
+   block elements sensible spacing (no `white-space: pre-line` anymore). */
+.summary-content p {
+  margin: 0 0 10px 0;
+}
+
+.summary-content p:last-child {
+  margin-bottom: 0;
+}
+
+.summary-content ul,
+.summary-content ol {
+  margin: 0 0 10px 0;
+  padding-left: 22px;
+}
+
+.summary-content li {
+  margin-bottom: 4px;
+}
+
+.summary-content code {
+  background-color: #f0f0f0;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 12px;
+}
+
+.summary-content pre {
+  background-color: #f0f0f0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  border-radius: 3px;
+}
+
+.summary-content pre code {
+  background: none;
+  padding: 0;
+}
+
+.comments-box {
+  background-color: #f9f9f9;
+  border-left: 3px solid #ff6600;
+  padding: 10px 12px;
+  margin-top: 8px;
+}
+
+.comments-content {
+  font-size: 12px;
+  color: #333333;
+  line-height: 1.6;
+}
+
+.comments-content p {
+  margin: 0 0 8px 0;
+}
+
+.comments-content p:last-child {
+  margin-bottom: 0;
+}
+
+.read-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 11px;
+  color: #ff6600;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.read-link:hover {
+  text-decoration: underline;
+}
+
+.footer {
+  background-color: #f6f6ef;
+  padding: 16px 0;
+  text-align: center;
+  font-size: 11px;
+  color: #828282;
+  margin-top: 20px;
+}
+
+.footer p {
+  margin: 4px 0;
+}
+
+.footer a {
+  color: #000000;
+  text-decoration: underline;
+}
+
+.footer a:hover {
+  color: #ff6600;
+}
+
+/* Mobile responsive */
+@media only screen and (max-width: 600px) {
+  .container {
+    width: 100% !important;
+    padding: 5px;
+  }
+  
+  .content-body {
+    padding: 12px;
+  }
+  
+  .header {
+    padding: 4px;
+  }
+  
+  .header h1 {
+    font-size: 12px;
+    padding: 3px 6px;
+  }
+  
+  .article-title {
+    font-size: 14px;
+  }
+  
+  .summary-content {
+    font-size: 12px;
+  }
+  
+  .comments-content {
+    font-size: 11px;
+  }
+}
+
+/* Better rendering across email clients */
+table {
+  border-collapse: collapse;
+}
+
+a img {
+  border: none;
+}
+
+/* Ensure consistent box model */
+* {
+  box-sizing: border-box;
+}
+
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>HackerNews Digest</h1>
+      <p class="date">December 24, 2026</p>
+    </div>
+
+    <div class="content-body">
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://www.fermionresearch.com/research/neutrino-2/" target="_blank">Neutrino-2: Frontier 26B Reasoning in 4.8 GB</a>
+        </h2>
+        <span class="article-meta">
+          353 points • by thrtythreeforty • 40 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Neutrino‑2 is a 26.4 B‑parameter reasoning model compressed to 4.8 GB (≈ 11× smaller than its 16‑bit weights). Built on Inkling‑2‑Mini, it retains 98.8 % of the official 19.5 GB release’s accuracy across nine benchmarks (MATH‑500, HumanEval+, BFCL, MGSM‑11‑lang, GSM8K, IFEval, MMLU‑Pro, GPQA‑Diamond, MBPP+). It ties the official model on MATH‑500, exceeds it on HumanEval+, BFCL and multilingual MGSM, and processes all 11,689 evaluation prompts without repetition loops, achieving the highest intelligence density among open models (16.8 pts/GB).</p>
+<p>Performance on a fan‑less 16 GB Apple M5 MacBook Air reaches 102.1 tokens / s sustained (150 tok/s peak) with a 131 MB speculative decoding head, 44.4 tok/s without the head, and 17.3 tok/s CPU‑only—over 6× faster than Bonsai 2.5 27 B and up to 12× faster than comparable 25 B+ models. Fermion‑KV cache compression allows a 131 k‑token context in 6.3 GB RAM, and on an NVIDIA H100 the model serves 2,073 tok/s. Compared to sub‑2‑bit releases (Majorana‑1, Bonsai 2.5, LookAtMyQuant, Loyal‑Puli), Neutrino‑2 leads in both accuracy retention and speed.</p>
+          </div>
+          <a href="https://www.fermionresearch.com/research/neutrino-2/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments express enthusiasm for a fast, low‑bit quantized local model that could run on modest hardware, noting impressive token rates on GPUs and Apple silicon. At the same time, users voice skepticism about the model’s coding ability, context‑length limits, and the practicality of its proprietary harness, questioning benchmark claims and seeking clearer documentation. Licensing restrictions and lack of open‑weight transparency raise concerns, while many request better cross‑platform support and more thorough evaluation before accepting the model as a reliable alternative to existing open‑source options.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51033885" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://eieio.games/shellvetica/" target="_blank">Shellvetica</a>
+        </h2>
+        <span class="article-meta">
+          1141 points • by samwho • 66 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Shellvetica is a portable, Unix‑like operating system implemented entirely within a TrueType font. Users interact with it by typing commands prefixed with “$” in a text editor that uses the Shellvetica font; line entry is performed with a backslash (“\”) rather than the Enter key. It supports basic Unix utilities such as cut, grep, and the ed editor, and follows standard Unix file‑permission conventions. The system is distributed as a single font file (no JavaScript), and can be downloaded along with its license. A demo video shows it running inside Apple Pages, and some modern browsers (e.g., Safari) may execute it, though performance issues can arise with long sessions (&gt; 20 lines) due to memory limits. Compatibility is primarily Unix‑based; features may fail on non‑Unix platforms such as Windows. Bug reports are accepted via e‑mail, without guaranteed response.</p>
+          </div>
+          <a href="https://eieio.games/shellvetica/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments collectively express strong fascination and admiration for the font’s ability to simulate a reactive shell, highlighting its clever implementation, functional richness, and novelty as an entertaining technical toy. Many users note its impressive support for redirection, variables, and scripting, while also probing its underlying mechanisms, such as the virtual filesystem and TTF scripting limits. A noticeable undercurrent of caution emerges, with concerns about security implications, potential misuse, and the broader ramifications of executable content embedded in font files. Overall sentiment balances enthusiasm for the creativity with measured wariness.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51025885" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://community.smartthings.com/t/changes-to-the-smartthings-integration-for-home-assistant-what-s-happening-and-what-you-need-to-do/311942" target="_blank">Samsung moves SmartThings API access behind paywall</a>
+        </h2>
+        <span class="article-meta">
+          33 points • by mnkypete • 9 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>SmartThings’ integration with Home Assistant will be replaced by a new integration in Home Assistant’s December 2026 release. The new integration uses the SmartThings API Developer Plan, which is a paid plan for individual users. After December 15 2026 the current integration will cease to function, so users must switch between the December 2 and December 15 releases.</p>
+<p>Required actions (December 2‑15, 2026):
+- Update Home Assistant to the version containing the new integration.<br>
+- Remove the existing SmartThings integration (automations retain device IDs).<br>
+- Re‑add SmartThings; the integration loads automatically if Home Assistant Core and OS are current.<br>
+- Follow setup prompts, providing a 24‑hour personal access token (PAT) to install a custom OAuth app.<br>
+- Verify devices and automations operate correctly.</p>
+<p>Key dates: Nov 4 2026 – SmartThings API Plans launch; Dec 2 2026 – Home Assistant release with new integration; Dec 15 2026 – Paid Developer Plan required.  </p>
+<p>The Developer Plan allows 100,000 API calls per month and up to 10 OAuth apps; limits may affect integration performance. Availability may be limited by country; users should monitor usage in the Developer Center Console and contact support for issues.</p>
+          </div>
+          <a href="https://community.smartthings.com/t/changes-to-the-smartthings-integration-for-home-assistant-what-s-happening-and-what-you-need-to-do/311942" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments collectively criticize Samsung’s termination of free legacy API access, describing it as a negative, “scummy” business move that undermines existing devices. Users favor local alternatives such as Localthings, noting better performance and recommending blocking internet access to avoid forced OTA updates. There is strong support for reverse‑engineering the discontinued API to preserve functionality, and a broader distrust of Samsung’s practices and media coverage, with many stating they will avoid Samsung products altogether.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51034783" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://borischerny.com/ai/2026/12/21/software-singularity.html" target="_blank">We are entering the software singularity</a>
+        </h2>
+        <span class="article-meta">
+          727 points • by carnevalem • 192 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <ul>
+<li>Software development has progressed through three eras defined by decreasing “friction”: machine code/assembly (1948‑1957), high‑level languages (1957‑2024), and AI prompting (2024‑present).  </li>
+<li>Large language models (LLMs) now generate code from natural‑language prompts, reducing the effort to produce software by roughly an order of magnitude each transition.  </li>
+<li>At Anthropic, Claude Code’s contribution rose from a low single‑digit percent of merged code in early 2025 to nearly 100% after fifteen months; Google reports AI‑written code grew to three‑quarters of new code in 18 months.  </li>
+<li>This drop in friction has multiplied engineer productivity: one product engineer now outputs what 10‑100 engineers produced a few years ago, while defect rates and reliability have improved.  </li>
+<li>Automation extends beyond coding to code review, merging, security checks, and deployment, leveraging the same models that write the code.  </li>
+<li>Organizational processes have shifted from long‑term roadmaps to rapid iteration, with small teams owning large‑scale projects that previously required dozens or hundreds of engineers.  </li>
+<li>Remaining bottlenecks are mainly coordination across non‑engineering functions and steering models to produce correct, coherent systems.  </li>
+<li>The author defines a “software singularity” as the point where building software becomes faster than planning it, driven by AI‑assisted code generation rather than superintelligent machines.</li>
+</ul>
+          </div>
+          <a href="https://borischerny.com/ai/2026/12/21/software-singularity.html" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments express mixed feelings about AI‑assisted software development. Many note that despite faster code generation, overall product quality has declined, with buggy interfaces, longer response times, and increased testing burdens. While some view the rise of large‑language models as a step toward a “software singularity” that speeds creation, others question the claim, emphasizing that planning, design, and verification remain dominant challenges and that AI‑generated code often lacks transparency and maintainability. Optimism about rapid prototyping coexists with skepticism about long‑term utility and scalability.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=50999769" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://thinkingmachines.ai/news/inkling-interaction/" target="_blank">New Inkling Interaction Model</a>
+        </h2>
+        <span class="article-meta">
+          86 points • by maxall4 • 8 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Inkling Interaction, a new real‑time multimodal model from Thinking Machines Lab, extends the Inkling 2 family (≈410 B total, ≈11.6 B active parameters) to act as an always‑on conversational interface that can listen, speak, watch video, and invoke tools concurrently. Key advances include:</p>
+<ul>
+<li><strong>Micro‑turn architecture</strong> with time‑aligned token streams, allowing the model to fork short‑lived branches for asynchronous tool calls while maintaining a low‑latency main dialogue stream.</li>
+<li><strong>Pre‑training</strong> on 400 B full‑duplex tokens (four‑fold data increase) and mid‑training on 500 B long‑context tokens covering video, STEM, and multilingual corpora, plus reduced audio token rate (10 Hz) for cheaper inference.</li>
+<li><strong>Post‑training</strong> that makes the model intent‑aware, latency‑adaptive, and steerable, while mitigating hallucinations through targeted SFT on narrow skill scenarios.</li>
+<li><strong>Infrastructure</strong> supporting asynchronous context compaction and speculative/jump‑forward decoding to keep long sessions responsive.</li>
+</ul>
+<p>Benchmarks show Inkling Interaction leading standalone real‑time scores and achieving the lowest delay in live translation (mTEDx) among evaluated models. Limitations include delayed tool calls, difficulty with long dependent tool chains, 1 FPS video frame rate in the playground, and occasional text misreading. Safety measures involve built‑in safeguards, staged rollout, and session logging for review. The playground is free in the US (18+); an Interaction API preview is available for design partners.</p>
+          </div>
+          <a href="https://thinkingmachines.ai/news/inkling-interaction/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments express cautious optimism about a staged release while noting disappointment that a fully open, full‑duplex voice model has not yet arrived. Users seek alternative open solutions, question whether a standard integration framework exists, and inquire about the company’s revenue sources and the role of open‑source models. There is frustration with limited geographic availability, lack of latency comparisons, and a perceived “American” synthetic voice tone, alongside concern that European stakeholders appear excluded from current developments. Overall, the tone is inquisitive and mildly critical.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51011477" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://www.fastcompany.com/91648185/palmpilot-apps" target="_blank">The PalmPilot was a software wonderland–no app store required</a>
+        </h2>
+        <span class="article-meta">
+          162 points • by rbanffy • 30 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p><em>No summary available for this story.</em></p>
+          </div>
+          <a href="https://www.fastcompany.com/91648185/palmpilot-apps" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments collectively express nostalgia for Palm devices, highlighting their rapid, “instant” operation, simple user interface, and unique IR‑based app sharing that fostered a vibrant, small‑scale developer community. Users recall practical uses such as note‑taking, syncing contacts, and reading content, while also noting drawbacks like imprecise rechargeable‑battery indicators, data loss on power loss, and the absence of a centralized app store that limited updates and broader adoption. Comparisons to later smartphones emphasize Palm’s lightweight design and speed, contrasted with perceived bloat and slower performance of newer platforms.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51010247" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://devin.ai/blog/neon-vs-opus" target="_blank">Neon vs. Opus: we measured what benchmarks can&#39;t tell you</a>
+        </h2>
+        <span class="article-meta">
+          361 points • by gmays • 46 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Google Gemini 4 Neon and Claude Opus 5.5 achieve comparable scores on coding benchmarks, yet live A/B testing in Devin shows Neon delivering higher user‑perceived quality. Neon‑routed sessions saw a 4.8 % rise in task completion and a 4.4 % increase in merged PRs, with fewer user corrections, 22.1 % fewer scope‑overreach complaints, 10.3 % fewer externally blocked sessions, and 17.3 % fewer under‑delivery complaints. Neon tends to stay within the explicit request, proactively works around blockers, and keeps users informed, reducing frustration and repeat instructions (e.g., 25.1 % fewer repeats in Bot sessions). Opus matches Neon in code correctness but excels in verification: it runs local tests 28 % more often, applies lint/formatting unprompted, and catches UI edge cases, yielding cleaner repository hygiene and more polished front‑end output. The findings indicate that benchmark scores capture raw coding ability, while model “working style”—scope adherence, blocker handling, and communication—drives real‑world productivity, informing future multi‑model architectures that prioritize the best teammate for each task.</p>
+          </div>
+          <a href="https://devin.ai/blog/neon-vs-opus" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments show a split preference between Neon and Opus models. Users appreciate Neon’s friendlier tone, ease of brainstorming, documentation, and lower perceived arrogance, while noting higher latency, cost, and occasional stability limits. Opus is praised for more compact, sophisticated code output, stronger benchmark performance, and reliable correctness checks, though its personality is often described as condescending. Many describe a workflow that combines both—Neon for planning and design, Opus for detailed code generation and verification. Concerns also appear about benchmark methodology, data privacy, and pricing.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51030851" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://fedemagnani.github.io/llm/2026/12/07/ugly-but-fast-dot-product.html" target="_blank">Ugly (But Fast) Dot Product</a>
+        </h2>
+        <span class="article-meta">
+          47 points • by goshtasb • 4 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The post analyzes dot‑product performance on an Apple M4 Pro, showing that the naïve scalar implementation is memory‑bound with an arithmetic intensity of ≈0.25 FLOP/byte and achieves only ~4.2 GFLOP/s. LLVM can vectorize the element‑wise multiplies but must keep the scalar accumulation chain because IEEE‑754 addition is non‑associative, preventing autovectorization of the sums. By introducing multiple independent accumulators (parameter TOT_LANES), the “ugly” kernel stores partial sums in separate SIMD lanes, allowing LLVM to generate fully vectorized loops (e.g., fadd.4s) and enabling CPU pipelining across independent dependency chains. With TOT_LANES = 16 the implementation reaches 49.7 GFLOP/s (≈11.7× speedup) while still using the same 0.25 FLOP/byte intensity; the gain stems from SIMD parallelism and reduced dependency depth, not increased arithmetic work. Further scaling is limited by memory bandwidth, register pressure (spilling), and the cost of the final horizontal reduction.</p>
+          </div>
+          <a href="https://fedemagnani.github.io/llm/2026/12/07/ugly-but-fast-dot-product.html" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The commentary views the article as partially accurate but overly strict about summation ordering and contains several factual errors, likely due to AI generation. It criticizes the claim that dot products are a primary entry point for matrix multiplication, arguing that alternatives such as aXpY and tensor‑product formulations provide better arithmetic‑to‑memory ratios and enable SIMD optimizations. The author notes that using LLVM’s algebraic operations or compiler flags like ‑ffast‑math can produce cleaner code and comparable assembly while avoiding the described pitfalls.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51014394" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://conductorshare.nd.edu/news/new-technology-can-diagnose-four-deadly-diseases-in-an-hour/" target="_blank">New technology can diagnose four deadly diseases in an hour with little blood</a>
+        </h2>
+        <span class="article-meta">
+          7 points • by giuliomagnifico • 2 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>A University of Notre Dame team led by Prof. Hsueh‑Chia Chang has developed a patent‑pending diagnostic platform that screens for colorectal cancer, glioblastoma, pancreatic cancer and Alzheimer’s disease from a single 10 µL blood sample in roughly one hour. The method isolates disease‑specific exosomes using “immunojanus particles” – bifunctional spheres with an antibody‑coated half and a fluorescent half. After mixing the diluted plasma with the particles for 10–60 minutes, the sample is examined microscopically; a proprietary algorithm analyzes the Brownian motion of fluorescent particles to detect binding events. In a blind study of 87 plasma specimens, the platform achieved 90‑99 % accuracy for each disease. The approach is reported as more sensitive and selective than existing exosome detection technologies, while being faster and lower‑cost. The work was funded by the NIH and published in <em>Nature Biomedical Engineering</em>.</p>
+          </div>
+          <a href="https://conductorshare.nd.edu/news/new-technology-can-diagnose-four-deadly-diseases-in-an-hour/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comment expresses a hopeful view that a future iteration of the controversial health‑tech concept may finally succeed, suggesting that the underlying vision is inevitable and that a “Theranos 2.0” could be realized properly. The tone is optimistic, anticipating that past failures will be overcome and that the promised technology will eventually materialize.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51035653" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://micjm.com/blog/opus-5.6-most-condescending/" target="_blank">Opus 5.6 passes Opus 5.5 as most condescending model</a>
+        </h2>
+        <span class="article-meta">
+          490 points • by seizethecheese • 58 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Opus 5.6 ranks above Opus 5.5 in a condescension Elo leaderboard derived from 71 model‑vs‑model battles. The 95 % bootstrap interval for Opus 5.6’s lead spans –0.3 to +66.1 condescension Elo points, placing it 33.2 points ahead of Opus 5.5. Lab‑level analysis shows OpenAI and Gemini clustering in “good / not condescending,” while Anthropic clusters in “good / condescending.” Using Jev 1.14, only 0 % of 700 single‑response evaluations exceeded a 0.5 score for mild condescension; when counting replies where the sum of “mildly” and “clearly” condescending scores ≥ 0.01, Opus 5.6 records 66 such replies (95 % bootstrap), compared with 52 for Fable 5.2, 51 for Opus 5.5, 36 for Astra and Neon, 35 for Sol, and 25 for Helium. Calibration of Jev was tested by having Astra 6.3 re‑judge 30 battles in both orders, yielding 50/60 agreements overall and 36/38 agreements when Jev’s confidence was ≥ 60 %.</p>
+          </div>
+          <a href="https://micjm.com/blog/opus-5.6-most-condescending/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments reveal a divided view of Opus 5.6: many users describe it as overly verbose, jargon‑laden, slow, and prone to making unfounded assertions that feel patronizing or arrogant, especially compared with earlier versions and competing models such as Astra, Neon, and Gemini. Others report no condescending tone, noting occasional confidence errors but appreciating clearer corrections when challenged. A recurring theme is dissatisfaction with the article’s lack of concrete examples and its reliance on an undocumented “condescension” metric, prompting calls for more transparent, objective evaluation and better style guidelines. Overall sentiment skews negative toward Opus 5.6’s communication style and performance, though a minority find it acceptable or preferable.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51030873" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+    </div>
+
+    <div class="footer">
+      <p>This digest was generated automatically.</p>
+      
+    </div>
+  </div>
+</body>
+
+</html>
