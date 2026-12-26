@@ -1,0 +1,557 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HackerNews Digest</title>
+  <style>
+    /* HackerNews-inspired minimal digest email styles */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #f6f6ef; /* Classic HN background */
+  font-family: Verdana, Geneva, sans-serif; /* HN uses Verdana */
+  -webkit-font-smoothing: antialiased;
+  color: #000000;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.container {
+  max-width: 700px;
+  margin: 0 auto;
+  background-color: #f6f6ef;
+  padding: 10px;
+}
+
+.header {
+  background-color: #ff6600; /* Classic HN orange */
+  padding: 6px;
+  margin-bottom: 20px;
+}
+
+.header h1 {
+  margin: 0;
+  color: #000000;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 4px 8px;
+}
+
+.header .date {
+  margin: 0;
+  padding: 4px 8px;
+  color: #000000;
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.content-body {
+  background-color: #ffffff;
+  border: 1px solid #dddddd;
+  padding: 20px;
+}
+
+.article {
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.article:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.article-title {
+  margin: 0 0 4px 0;
+  font-size: 15px;
+  line-height: 1.3;
+  font-weight: normal;
+}
+
+.article-title a {
+  color: #000000;
+  text-decoration: none;
+}
+
+.article-title a:hover {
+  text-decoration: underline;
+}
+
+.article-meta {
+  font-size: 11px;
+  color: #828282; /* HN gray for metadata */
+  margin-bottom: 12px;
+  display: block;
+}
+
+.section {
+  margin-top: 12px;
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #828282;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 3px;
+}
+
+.summary-content {
+  font-size: 13px;
+  color: #000000;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+/* Summaries are rendered from markdown into sanitized HTML. Give the generated
+   block elements sensible spacing (no `white-space: pre-line` anymore). */
+.summary-content p {
+  margin: 0 0 10px 0;
+}
+
+.summary-content p:last-child {
+  margin-bottom: 0;
+}
+
+.summary-content ul,
+.summary-content ol {
+  margin: 0 0 10px 0;
+  padding-left: 22px;
+}
+
+.summary-content li {
+  margin-bottom: 4px;
+}
+
+.summary-content code {
+  background-color: #f0f0f0;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 12px;
+}
+
+.summary-content pre {
+  background-color: #f0f0f0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  border-radius: 3px;
+}
+
+.summary-content pre code {
+  background: none;
+  padding: 0;
+}
+
+.comments-box {
+  background-color: #f9f9f9;
+  border-left: 3px solid #ff6600;
+  padding: 10px 12px;
+  margin-top: 8px;
+}
+
+.comments-content {
+  font-size: 12px;
+  color: #333333;
+  line-height: 1.6;
+}
+
+.comments-content p {
+  margin: 0 0 8px 0;
+}
+
+.comments-content p:last-child {
+  margin-bottom: 0;
+}
+
+.read-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 11px;
+  color: #ff6600;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.read-link:hover {
+  text-decoration: underline;
+}
+
+.footer {
+  background-color: #f6f6ef;
+  padding: 16px 0;
+  text-align: center;
+  font-size: 11px;
+  color: #828282;
+  margin-top: 20px;
+}
+
+.footer p {
+  margin: 4px 0;
+}
+
+.footer a {
+  color: #000000;
+  text-decoration: underline;
+}
+
+.footer a:hover {
+  color: #ff6600;
+}
+
+/* Mobile responsive */
+@media only screen and (max-width: 600px) {
+  .container {
+    width: 100% !important;
+    padding: 5px;
+  }
+  
+  .content-body {
+    padding: 12px;
+  }
+  
+  .header {
+    padding: 4px;
+  }
+  
+  .header h1 {
+    font-size: 12px;
+    padding: 3px 6px;
+  }
+  
+  .article-title {
+    font-size: 14px;
+  }
+  
+  .summary-content {
+    font-size: 12px;
+  }
+  
+  .comments-content {
+    font-size: 11px;
+  }
+}
+
+/* Better rendering across email clients */
+table {
+  border-collapse: collapse;
+}
+
+a img {
+  border: none;
+}
+
+/* Ensure consistent box model */
+* {
+  box-sizing: border-box;
+}
+
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>HackerNews Digest</h1>
+      <p class="date">December 26, 2026</p>
+    </div>
+
+    <div class="content-body">
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://freenet.org/about/news/freenet-1-0/" target="_blank">Freenet 1.0</a>
+        </h2>
+        <span class="article-meta">
+          1135 points • by theanonymousone • 82 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Freenet 1.0, released on December 25 2026, is a decentralized alternative to the traditional web that eliminates the need for centralized servers. Users access Freenet via standard browsers or native apps that use its API; each node contributes bandwidth, storage, and processing power, collectively hosting all applications. The network has operated for a year, during which bugs were fixed and routing/synchronization performance was refined. Although still experimental, the 1.0 release promises backward‑compatible contracts and delegate interfaces, assuring developers that existing apps will continue to function as the platform evolves. Active projects include River (group chat), Fora (forums/imageboards), FreeChess, VoxRedux (3D voxel world), FreePlace (pixel canvas), FreeHole (encrypted file transfer), Freebird (microblogging), and clover‑search (search engine), with over 180 sites indexed in the Atlas directory. Developers can start using Freenet through a hosted gateway or by running their own node, and community interaction occurs on the River chat application.</p>
+          </div>
+          <a href="https://freenet.org/about/news/freenet-1-0/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments show a mixed view of the new Freenet project. Many note confusion over its name and lineage, distinguishing it from the older Freenet/Hyphanet and questioning the rewrite’s governance. Optimism appears around decentralization, anonymity and censorship resistance, yet users raise practical concerns about performance, installation complexity, mobile support, and unclear privacy guarantees. Repeated worries address potential abuse, legal liability, and lack of incentive structures, while comparisons to Tor, Nostr, and other networks highlight doubts about scalability and adoption. Overall sentiment balances cautious interest with skepticism about usability, governance and real‑world impact.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51052051" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://datatracker.ietf.org/meeting/125/materials/slides-125-happy-hev3-in-firefox-00" target="_blank">Happy Eyeballs v3 in Firefox</a>
+        </h2>
+        <span class="article-meta">
+          48 points • by doodlesdev • 9 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p><em>No summary available for this story.</em></p>
+          </div>
+          <a href="https://datatracker.ietf.org/meeting/125/materials/slides-125-happy-hev3-in-firefox-00" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments highlight strong approval of Firefox’s Happy Eyeballs v3 rollout, noting measurable gains in First Contentful Paint and increased connection robustness through rapid fallback to alternative addresses. Users also express disappointment with Node.js’s incomplete implementation, criticizing its longer timeouts and limited community response to improvement proposals. Broader concerns emerge about software engineering practices that prioritize functional adequacy over efficiency, and about network operators’ misconfigurations and censorship that force reliance on fallback mechanisms, raising questions about potential security implications. Overall, the discussion balances enthusiasm for the feature’s benefits with frustration over uneven adoption and systemic inefficiencies.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51058181" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://www.science.org/doi/10.1126/science.ael6556?referrer=https%3A%2F%2Fvix.ing%2F" target="_blank">Abandonment of safe medical advice by LLMs under patient resistance</a>
+        </h2>
+        <span class="article-meta">
+          49 points • by surprisetalk • 10 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p><em>No summary available for this story.</em></p>
+          </div>
+          <a href="https://www.science.org/doi/10.1126/science.ael6556?referrer=https%3A%2F%2Fvix.ing%2F" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments reflect a mixed view of LLMs in health contexts. Users with scientific backgrounds report practical benefits, citing rapid answers, hypothesis generation, and assistance in identifying conditions or recommending tests that complement clinical care. At the same time, many express caution about reliability, safety‑bypass techniques, and the potential for misinformation, especially when users manipulate models to confirm alternative‑medicine beliefs. Skepticism is voiced toward marketing claims and the idea that AI could replace professional diagnosis, emphasizing that LLM output should be verified with qualified medical professionals.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51058031" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="" target="_blank">Ask HN: What fiction books have you been reading in 2026?</a>
+        </h2>
+        <span class="article-meta">
+          423 points • by floweronthehill • 291 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p><em>No summary available for this story.</em></p>
+          </div>
+          <a href="" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments convey a broadly enthusiastic tone toward extensive reading, especially in science‑fiction and speculative fiction, with many titles praised for strong writing, imaginative world‑building, and thoughtful humor. Classic works and newer series are noted for their relevance and enjoyment, while a few books receive lukewarm remarks or are deemed slower or less compelling. Readers frequently highlight the pleasure of revisiting favorite series, appreciate diverse genres—including historical, literary, and experimental prose—and value tools that help tailor recommendations to personal taste.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51053147" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://www.highcaffeinecontent.com/blog/20261224-End-Of-An-Era" target="_blank">End of an Era</a>
+        </h2>
+        <span class="article-meta">
+          440 points • by czottmann • 55 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The author chronicles a rapid shift from traditional development to AI‑driven software creation after the release of advanced language models (GPT‑6 series, Anthropic). Using Codex‑backed models (Sol, Astra), they automated complex tasks: decompiling and porting games (e.g., <em>Tears of the Kingdom</em> to Mac/iPad, GTA V to iPad), emulating iOS versions on QEMU, building full iPhone 5–iOS 6–10.3.4 environments, and creating a Lumia 800 emulator with full development tooling. Sol also converted the classic <em>SimCity 2000</em> from Mac binaries to a Swift engine on iPad, generating assets via Python and Blender without AI‑generated imagery. Astra later produced complete Swift‑based games with a custom DirectX 12 renderer, achieving 4K 60 fps on RTX 3080 Ti, all without third‑party code or assets. The author argues that IDEs, middleware, and platform exclusivity are becoming obsolete; AI can rewrite and port software instantly, threatening traditional development models, open‑source sustainability, and professional code authorship. They foresee creative domains like storytelling games as the remaining niche for human developers.</p>
+          </div>
+          <a href="https://www.highcaffeinecontent.com/blog/20261224-End-Of-An-Era" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments convey mixed reactions to AI‑driven software creation. Many note that AI can generate code and games quickly but often lack depth, maintainability, and real value, raising doubts about quality, long‑term relevance, and the usefulness of trivial outputs. Concerns surface about the erosion of traditional engineering skills, the diminishing importance of hard work, and the potential loss of open‑source vitality and intellectual property safeguards. At the same time, some express optimism that new abstractions and tools will open opportunities, emphasizing that user experience and brand loyalty remain essential differentiators.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51054158" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://www.asminternational.org/thin-nbp-wires-outperform-copper-in-computer-chips/" target="_blank">Thin NbP wires outperform copper in computer chips</a>
+        </h2>
+        <span class="article-meta">
+          86 points • by rbanffy • 12 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>A Stanford research team found that niobium phosphide (NbP) nanowires surpass copper as conductors when dimensions shrink to a few nanometers. In NbP ribbons 5–6 nm wide and ~1.5 nm thick, electrical resistivity decreases with reduced width, unlike copper where surface scattering increases resistance. This “electrically slippery” behavior at the nanoscale is attributed to NbP’s semimetal properties. The material operates efficiently at room temperature and can be fabricated using standard semiconductor processes, eliminating the need for cryogenic cooling. Researchers suggest NbP and similar semimetals could serve as a new platform for nanoscale interconnects in high‑density chips, offering improved energy efficiency as device dimensions continue to scale down.</p>
+          </div>
+          <a href="https://www.asminternational.org/thin-nbp-wires-outperform-copper-in-computer-chips/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments express curiosity about the material’s practical advantages but note a lack of quantitative performance data, such as specific current‑carrying capacity or resistance improvements. Readers question the relevance of copper comparisons, mention gold’s conductivity, and raise technical concerns about electron‑flow analogies, electromigration, and integration into existing fabrication processes. The provided resistivity figures spark interest, while some remarks point to perceived cost issues and general skepticism about the significance of the reported findings. Overall, the tone is inquisitive and cautiously doubtful.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51055742" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://docs.inference.coop/" target="_blank">Inference Cooperative</a>
+        </h2>
+        <span class="article-meta">
+          375 points • by ntnsndr • 29 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Inference Cooperative is a member‑governed initiative delivering ethical AI inference via shared infrastructure. Members contribute dues on a sliding scale and receive access to chat and API services across a catalog of AI models from various providers. The project is fiscally sponsored by Metagov (a nonprofit) and funded through an Open Collective. Documentation includes onboarding guides, mission background, model listings, data handling policies, API usage instructions, pricing details (dues, monthly allowances, credit packs, and consequences of non‑payment), and community interaction via a federated Matrix server. Technical resources cover the system architecture and codebase, while governance and legal information are provided through dedicated links. Support, feature requests, and community engagement are managed via issue tracking.</p>
+          </div>
+          <a href="https://docs.inference.coop/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments show broad support for a cooperative AI model as a more equitable alternative to large corporate providers, but they also raise many practical concerns. Reviewers question the lack of transparency about the coop’s legal jurisdiction, its reliance on external inference services, and the subscription pricing versus pay‑per‑use options. Issues of hardware ownership, privacy guarantees, compliance with regulations such as EU watermarking, and limited payment methods are highlighted. Cost comparisons suggest the service may be more expensive than direct APIs, and the site’s communication and pricing explanations are viewed as unclear.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51050669" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://www.washingtonpost.com/world/2026/12/24/astronauts-conduct-christmas-eve-spacewalk-repair-iss/" target="_blank">Astronauts conduct Christmas Eve spacewalk to repair ISS</a>
+        </h2>
+        <span class="article-meta">
+          181 points • by tosh • 7 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p><em>No summary available for this story.</em></p>
+          </div>
+          <a href="https://www.washingtonpost.com/world/2026/12/24/astronauts-conduct-christmas-eve-spacewalk-repair-iss/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments express skepticism about the practical achievements of the ISS, questioning whether decades of research have yielded significant scientific results or justified the expense beyond symbolic value. Technical difficulties such as failed repairs and complex systems are noted, reinforcing the view that space operations remain challenging. At the same time, a few remarks acknowledge the visual appeal of the mission as a commendable gesture, while overall tone leans toward critical evaluation of cost‑effectiveness and relevance.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51052363" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://grugbrain.dev/" target="_blank">The Grug Brained Developer (2022)</a>
+        </h2>
+        <span class="article-meta">
+          667 points • by tosh • 60 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <ul>
+<li>Complexity is the primary enemy of maintainable code; consistently say “no” to unnecessary features, abstractions, and premature refactoring.  </li>
+<li>Prefer 80/20 solutions: deliver the most value with minimal code, accepting imperfect but functional implementations.  </li>
+<li>Delay major factoring until natural cut‑points emerge; early abstraction often leads to broken designs.  </li>
+<li>Use prototypes or quick demos to force concrete progress and expose hidden complexity.  </li>
+<li>Adopt a balanced testing strategy: write limited unit tests early, focus on integration tests as the system stabilizes, and maintain a small, reliable end‑to‑end suite; avoid “first‑test” mandates and excessive mocking.  </li>
+<li>Be cautious with agile processes; treat them as tools, not dogma, and keep refactors small with continuous verification.  </li>
+<li>Choose simple concurrency models (stateless handlers, job queues) and only optimize after concrete performance profiling.  </li>
+<li>Design APIs with layered simplicity: easy‑to‑use core functions, with advanced capabilities in separate layers; limit generics and over‑abstraction.  </li>
+<li>Invest in robust logging (branch logs, request IDs, dynamic levels) and powerful debugging tools.  </li>
+<li>Encourage open admission of uncertainty (avoid “fear of looking dumb”) to reduce complexity pressure.</li>
+</ul>
+          </div>
+          <a href="https://grugbrain.dev/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The commentary emphasizes that code should be as simple as necessary, warning that excess complexity harms future maintenance and that developers should consider how their work will be understood years later. While acknowledging AI’s growing role in generating and running code, many express skepticism that it eliminates the need for clear, explicit design, viewing the “black‑box” attitude as risky. Humorously framed in a “grug” voice, the discussion also references tools like htmx and monorepo builds, and stresses that appropriate abstraction, not maximal simplicity, aligns code complexity with problem difficulty.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51049398" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://thelibre.news/a-proposal-for-a-new-kde-styling-system/" target="_blank">A proposal for a new KDE design system</a>
+        </h2>
+        <span class="article-meta">
+          221 points • by luyu_wu • 46 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p><em>No summary available for this story.</em></p>
+          </div>
+          <a href="https://thelibre.news/a-proposal-for-a-new-kde-styling-system/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments show overall appreciation for the proposal’s visual polish, subtle depth, directional animations and clearer focus effects, with many users describing it as an attractive, incremental improvement to KDE’s current look. Repeated concerns include potential over‑use of space, vertical padding, icon contrast, accessibility of toggle switches, and animation speed, which some deem excessive or detrimental to productivity. Several commenters stress the need for optionality and careful integration to preserve KDE’s stability and consistency, while a minority prefer the existing design and view the changes as unnecessary or a mere reskin.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51046184" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+    </div>
+
+    <div class="footer">
+      <p>This digest was generated automatically.</p>
+      
+    </div>
+  </div>
+</body>
+
+</html>
