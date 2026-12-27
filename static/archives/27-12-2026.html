@@ -1,0 +1,554 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HackerNews Digest</title>
+  <style>
+    /* HackerNews-inspired minimal digest email styles */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #f6f6ef; /* Classic HN background */
+  font-family: Verdana, Geneva, sans-serif; /* HN uses Verdana */
+  -webkit-font-smoothing: antialiased;
+  color: #000000;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.container {
+  max-width: 700px;
+  margin: 0 auto;
+  background-color: #f6f6ef;
+  padding: 10px;
+}
+
+.header {
+  background-color: #ff6600; /* Classic HN orange */
+  padding: 6px;
+  margin-bottom: 20px;
+}
+
+.header h1 {
+  margin: 0;
+  color: #000000;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 4px 8px;
+}
+
+.header .date {
+  margin: 0;
+  padding: 4px 8px;
+  color: #000000;
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.content-body {
+  background-color: #ffffff;
+  border: 1px solid #dddddd;
+  padding: 20px;
+}
+
+.article {
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.article:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.article-title {
+  margin: 0 0 4px 0;
+  font-size: 15px;
+  line-height: 1.3;
+  font-weight: normal;
+}
+
+.article-title a {
+  color: #000000;
+  text-decoration: none;
+}
+
+.article-title a:hover {
+  text-decoration: underline;
+}
+
+.article-meta {
+  font-size: 11px;
+  color: #828282; /* HN gray for metadata */
+  margin-bottom: 12px;
+  display: block;
+}
+
+.section {
+  margin-top: 12px;
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #828282;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 3px;
+}
+
+.summary-content {
+  font-size: 13px;
+  color: #000000;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+/* Summaries are rendered from markdown into sanitized HTML. Give the generated
+   block elements sensible spacing (no `white-space: pre-line` anymore). */
+.summary-content p {
+  margin: 0 0 10px 0;
+}
+
+.summary-content p:last-child {
+  margin-bottom: 0;
+}
+
+.summary-content ul,
+.summary-content ol {
+  margin: 0 0 10px 0;
+  padding-left: 22px;
+}
+
+.summary-content li {
+  margin-bottom: 4px;
+}
+
+.summary-content code {
+  background-color: #f0f0f0;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 12px;
+}
+
+.summary-content pre {
+  background-color: #f0f0f0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  border-radius: 3px;
+}
+
+.summary-content pre code {
+  background: none;
+  padding: 0;
+}
+
+.comments-box {
+  background-color: #f9f9f9;
+  border-left: 3px solid #ff6600;
+  padding: 10px 12px;
+  margin-top: 8px;
+}
+
+.comments-content {
+  font-size: 12px;
+  color: #333333;
+  line-height: 1.6;
+}
+
+.comments-content p {
+  margin: 0 0 8px 0;
+}
+
+.comments-content p:last-child {
+  margin-bottom: 0;
+}
+
+.read-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 11px;
+  color: #ff6600;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.read-link:hover {
+  text-decoration: underline;
+}
+
+.footer {
+  background-color: #f6f6ef;
+  padding: 16px 0;
+  text-align: center;
+  font-size: 11px;
+  color: #828282;
+  margin-top: 20px;
+}
+
+.footer p {
+  margin: 4px 0;
+}
+
+.footer a {
+  color: #000000;
+  text-decoration: underline;
+}
+
+.footer a:hover {
+  color: #ff6600;
+}
+
+/* Mobile responsive */
+@media only screen and (max-width: 600px) {
+  .container {
+    width: 100% !important;
+    padding: 5px;
+  }
+  
+  .content-body {
+    padding: 12px;
+  }
+  
+  .header {
+    padding: 4px;
+  }
+  
+  .header h1 {
+    font-size: 12px;
+    padding: 3px 6px;
+  }
+  
+  .article-title {
+    font-size: 14px;
+  }
+  
+  .summary-content {
+    font-size: 12px;
+  }
+  
+  .comments-content {
+    font-size: 11px;
+  }
+}
+
+/* Better rendering across email clients */
+table {
+  border-collapse: collapse;
+}
+
+a img {
+  border: none;
+}
+
+/* Ensure consistent box model */
+* {
+  box-sizing: border-box;
+}
+
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>HackerNews Digest</h1>
+      <p class="date">December 27, 2026</p>
+    </div>
+
+    <div class="content-body">
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://jbkempf.com/blog/2026/dav1d-1.6.0/" target="_blank">Dav1d 1.6.0 Concorde</a>
+        </h2>
+        <span class="article-meta">
+          124 points • by ksec • 5 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>dav1d 1.6.0 (Concorde) introduces a largely lock‑free thread scheduler, replacing the per‑task wake‑up and mutex model of 1.5.5. Tasks are stored in a lock‑free stack and threads are only awakened when work is available, reducing context switches by ~20× on 64 threads. Decoding speed scales better: ~12 % faster with 32 threads and ~40 % faster with 64, with modest gains (2‑3 %) on 4‑8 threads. Frame threading now splits decoding into an entropy pass (serial) and a reconstruction pass (parallel); loop‑filter masks are moved to the second pass, allowing earlier start of subsequent frames. Block metadata is packed into 8‑24 byte entries, shrinking the per‑frame buffer 4× and yielding 6‑17 % lower peak memory for 1080p, which also improves cache behavior (2‑3 % speed gain on Ryzen 7950X). Architecture‑specific assembly tweaks include removal of AVX2 gathers on x86, faster inter‑mask and palette computation, and prefetching on ARM64 cores, delivering up to 31 % decoding‑time reduction in 10‑bit on Cortex‑A55. Numerous stability fixes address spatial‑layer output, error reporting, out‑of‑bounds accesses, and crashes on 32‑bit Windows.</p>
+          </div>
+          <a href="https://jbkempf.com/blog/2026/dav1d-1.6.0/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The discussion emphasizes a strong enthusiasm for maximizing video quality while minimizing file size, viewing codec efficiency as a technical pursuit. It highlights interest in achieving near‑theoretical decoding speeds and notes that hardware‑accelerated AV1 renders thread count less critical. The commentary praises recent optimizations—such as removing per‑frame mutexes, using a lock‑free task stack, and relocating loop‑filter mask generation—which together yield noticeable performance gains, especially on high‑core‑count systems.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51071146" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://epoch.ai/data-insights/laptop-open-models-eci-gap" target="_blank">Frontier AI arrives in laptop-sized open models approximately 11 months later</a>
+        </h2>
+        <span class="article-meta">
+          1043 points • by ksec • 89 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <ul>
+<li>Linear trend analysis of record‑setting models from Jan 2024 shows frontier (all models) ECI rising ~17.2 points/yr, while open‑weight models &lt; 40 B increase ~13.5 points/yr, widening the lag from 6.3 months (Jan 2024) to 16.2 months (Dec 2026); average lag 11.2 months (90 % CI 9.8‑12.2).  </li>
+<li>Frontier lag for each benchmark is measured as the interval between the last day a qualifying frontier model remained best and Dec 21 2026. Gaps are lower‑bounds when frontier scores are missing (e.g., FrontierCode 2.0, CritPt v2).  </li>
+<li>Offline factual recall (SimpleQA Verified) correlates strongly with parameter count (log parameters R² ≈ 0.73) and not with release date (R² ≈ 0.02). The top small open model (Qwen4 35B‑A3B) scores 12.9 % versus the Feb 2024 frontier (Claude 3 Opus) at 12.6 % and the Aug 2024 frontier (GPT‑4o) at 26.0 %.  </li>
+<li>Practicality on a developer laptop (48 GB MacBook Pro M5 Pro) was confirmed via a ~1‑hour coding‑agent task: Muse Glimmer 1.5, Inkling 2 Mini, and Qwen4 35B‑A3B each processed ≥256 k tokens and completed the task. Throughput ranged 38.3 tok/s (Muse Glimmer 1.5) to 157.4 tok/s (Qwen4).  </li>
+<li>Third‑party quantized weights (e.g., 4‑bit GGUF for Qwen3.8 27B) showed no consistent performance loss across five benchmarks. Median provider speeds in Dec 2026 were 45 tok/s (GPT‑6.2 Astra) and 75 tok/s (Claude Fable 5.2).</li>
+</ul>
+          </div>
+          <a href="https://epoch.ai/data-insights/laptop-open-models-eci-gap" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments express skepticism toward aggregated benchmark scores that claim parity between small open‑source models and frontier systems, arguing that models like Qwen 3.8 27B lack the context length, reliability and reasoning depth of GPT‑5/6. Nonetheless, newer local models such as Glimmer 1.5 and Mistral 5 Nano receive praise for strong coding and domain‑specific performance on modest hardware. Participants note hardware limits, cost, and power inefficiency as barriers, but remain optimistic that privacy‑preserving, locally‑run agents and continued hardware advances will expand practical use cases, even if frontier cloud models stay superior for the most demanding tasks.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51062875" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://www.media.mit.edu/projects/non-overlapping-floral-patterns/overview/" target="_blank">Filling arbitrary shapes with non-overlapping procedural floral patterns</a>
+        </h2>
+        <span class="article-meta">
+          325 points • by ndr • 13 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The algorithm creates a spanning forest over a grid, initiating new paths at eligible corners of “heavy” sites. A path terminates when it reaches such a corner, provided the site does not introduce sharp turns; this constraint forces heavy sites to become flowers. Cells that would have been flowers under the original heuristic but lack a heavy‑site assignment are reclassified as “little flowers” or “buds” according to design choices. Any cells that remain unassigned after the process (typically few) are labeled “fallen petal.” Consequently each cell assumes one of four roles—leaf, flower, bud, or petal—which can be mapped to other plant elements in different designs. Once type, orientation, and bounding shape are fixed, the visual rendering of each ornamental element is left to the procedural artist, with several reference techniques suggested.</p>
+          </div>
+          <a href="https://www.media.mit.edu/projects/non-overlapping-floral-patterns/overview/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The response expresses strong enthusiasm for the technique, highlighting its flexibility for map generation, the appealing non‑square layout, and the visual impact of the animation and design details. It notes practical extensions such as subdividing triangles, assigning motifs by area, and the potential to adapt the method for varied visual themes. Minor criticisms mention occasional jitter in animated flowers and a perception that some ornamental elements appear meaningless upon closer inspection, while multiple references to related artistic works underscore the creator’s admiration.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51065904" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://bsos.umd.edu/featured-content/largest-ever-meta-review-identifies-what-works-and-what-doesnt-reduce-crime-and" target="_blank">Meta-review identifies what works and what doesn&#39;t, to reduce crime and violence</a>
+        </h2>
+        <span class="article-meta">
+          102 points • by gmays • 22 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The meta‑review “Reducing Community Violence” synthesizes 169 systematic reviews (1990‑2023), covering thousands of studies, and applies the GEAR (Grading Evidence Across Reviews) system to 58 intervention categories. Eleven categories received a “high‑positive” rating for strong, positive effects on crime or violence: cognitive‑behavioral interventions, disorder policing and pedestrian stops (caution noted due to potential harms), diversion programs, drug/alcohol treatment, early prevention, family therapy, hot‑spots policing, mental‑health treatment, multisystemic therapy, problem‑oriented policing, and restorative justice. A further set (focused deterrence, drug courts, re‑entry programs) earned “moderate‑positive” ratings. Four categories showed moderate evidence of no effect or harm: custodial sanctions, correctional boot camps, community policing, and shall‑issue concealed‑carry/stand‑your‑ground laws (the latter linked to higher firearm homicides). Effectiveness themes include targeting high‑risk people/places, proactive problem‑solving, pairing punishment with treatment, diversion, and rigorous implementation. Limitations involve limited violence‑specific outcomes, lack of effect‑size data, modest high‑quality evidence, geographic concentration in North America/Europe, and exclusion of newer, non‑reviewed approaches.</p>
+          </div>
+          <a href="https://bsos.umd.edu/featured-content/largest-ever-meta-review-identifies-what-works-and-what-doesnt-reduce-crime-and" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments collectively critique the meta‑review’s narrow focus on individual recidivism, arguing that adolescent crime often spreads through peer networks and that targeting influential offenders, monitoring social ties, and providing treatment are more effective than incarceration alone. Contributors stress the importance of proactive, supportive interventions, note limited impact of harsher penalties, and highlight broader factors such as inequality, policing practices, and gun‑law effects. Overall, the sentiment favors community‑based, evidence‑driven strategies over “tough‑on‑crime” policies, questioning the efficacy of punitive approaches.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51070087" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://www.nippon.com/en/articles/-/58275" target="_blank">Japan&#39;s word of the year is &#39;gyurareru&#39;, a term for losing your job to AI</a>
+        </h2>
+        <span class="article-meta">
+          61 points • by DeepLogin • 6 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Sanseidō selected ギュられる (gyurareru) as its 2026 word of the year. The verb fuses “gyu,” derived from the Japanese pronunciation of “singularity,” with the passive suffix ‑rareru, denoting being outperformed or rendered obsolete by advancing AI. Example sentences illustrate its use for workers or programmers whose tasks are overtaken by AI systems. Editors noted AI’s rapid integration into daily tasks and raised concerns that even lexicographers could be replaced, prompting a statement of resolve to retain human‑crafted definitions.</p>
+<p>Sanseidō’s top‑10 new words also include ドパる (doparu, “to get thrilled by dopamine‑driven content”), フレネミー (furenemī, “frenemy”), マイクロアグレッション (micro‑aggression), 重だるい (omodarui, “heavy, lethargic”), フィジカルAI (physical AI), 予後 (yogo, “prognosis” used broadly), トクリュウ (tokuryū, “fluid criminal networks”), お盆玉 (obondama, summer gift), and 宮都 (Kyūto, historic capital term).</p>
+<p>Shōgakukan’s winner was the suffix ‑ずかれ (‑zukare), forming “[X] fatigue” (e.g., AI‑ずかれ), reflecting weariness from technology and social media; runner‑ups included 景色 (keshiki, “view” as a metaphor for achievement) and ドパガキ (dopagaki, “dopamine‑addicted youth”).</p>
+          </div>
+          <a href="https://www.nippon.com/en/articles/-/58275" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments express skepticism toward the newly coined term, viewing it as an editorial invention rather than a genuine trend, and point to alternative sources for authentic popular vocabulary. There is collective concern about AI’s impact on employment, especially for junior workers, coupled with disappointment over the absence of public protest. Many criticize the habit of attributing layoffs to AI when they more often stem from managerial decisions, and several request concrete evidence of substantial AI‑driven job displacement. The overall tone is cautious and critical of hype.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51072023" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://stryker-mutator.io/docs/" target="_blank">Stryker – What is mutation testing?</a>
+        </h2>
+        <span class="article-meta">
+          49 points • by doodlesdev • 11 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Mutation testing evaluates test effectiveness by introducing small, systematic changes (mutants) into production code and executing the existing unit tests against each altered version. A mutant is considered <em>killed</em> when any test fails; if all tests pass, the mutant <em>survives</em>, indicating a potential gap in test coverage. Unlike traditional code‑coverage metrics, which only measure which lines are executed, mutation testing reveals whether tests actually assert correct behavior. Stryker is an automated mutation‑testing tool that operates on multiple platforms, mutating only source files to avoid false positives. In a sample function <code>isUserOldEnough(user) { return user.age &gt;= 18; }</code>, Stryker generates mutants such as <code>return user.age &gt; 18</code>, <code>return user.age &lt; 18</code>, <code>return false</code>, and <code>return true</code>. The clear‑text reporter lists each mutation, the mutator applied (e.g., BinaryOperator, RemoveConditionals), and whether it was killed or survived, highlighting missing test cases—e.g., a survivor for <code>return true</code> suggests no test verifies the under‑18 condition. Higher mutant‑kill percentages correlate with more robust test suites.</p>
+          </div>
+          <a href="https://stryker-mutator.io/docs/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments reflect mixed views on mutation testing and the Stryker tool. Some users criticize it for tying tests to implementation details and requiring duplicate effort when code changes, while others praise its ability to expose weak tests and see potential in AI‑generated test validation. Performance concerns are common, with reports of long runtimes and difficulty finding guidance. Interest is expressed in extending mutation testing to integration and end‑to‑end scenarios, yet several participants consider it excessive for typical projects, citing maintenance overhead. Language selection is noted as unusual without clear justification.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51071138" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://www.saasmag.com/you-cant-force-people-to-fix-things-colin-percival-tarsnap/" target="_blank">You Can&#39;t Force People to Fix Things: An Interview with Colin Percival</a>
+        </h2>
+        <span class="article-meta">
+          63 points • by luu • 4 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Colin Percival, founder of the encrypted backup service Tarsnap and longtime FreeBSD security officer and release‑engineering lead, reflects on research duty, coordinated disclosure, and operating a small security‑focused business. He halted his doctorate in 2005 to manage a cache‑side‑channel disclosure against Intel hyper‑threading, describing the action then as “the right thing to do” rather than a philosophical duty, which he only considered later. Percival says a researcher’s obligation ends once the relevant parties understand the issue; for high‑impact vulnerabilities, public notification may be required, but one cannot force fixes. He judges modern coordinated‑disclosure processes as deteriorating, citing proliferating middlemen and premature leaks, and predicts a shift toward pre‑announced timelines with tighter control of details. Tarsnap remains deliberately small because each new feature adds code and attack surface, compromising its “paranoid” security model; pricing in picodollars targets technically proficient users. On open‑source interactions, he urges businesses to contribute upstream early and maintain community communication, noting that delayed patches waste effort and strain relationships. He also notes that AI‑driven tooling has accelerated exploit development, making rapid patch deployment increasingly critical.</p>
+          </div>
+          <a href="https://www.saasmag.com/you-cant-force-people-to-fix-things-colin-percival-tarsnap/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comment argues that AI has exposed previously ignored technical debt, making vulnerabilities easier to exploit and forcing developers to address outdated dependencies, bugs, and insecure designs. It portrays C++ as overly complex and unsafe, recommending Rust for its memory‑safety benefits, while dismissing any notion that CPU manufacturers are responsible for timing‑side‑channel attacks. The tone is critical of legacy languages and past complacency, emphasizing that remediation is now essential rather than optional.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51035138" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://dither-lang.netlify.app/" target="_blank">Dither is a programming language for creative coding</a>
+        </h2>
+        <span class="article-meta">
+          95 points • by droidjj • 7 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Dither is a creative‑coding language that can be run interpreted for rapid iteration or compiled for high‑performance execution. It targets CPU, GPU, web and native platforms (Windows, macOS, Linux) with a single code base that can be emitted as shader code. Key language features include automatic type inference, built‑in vector and matrix types, and a standard library suite (std/math, std/time, std/vec, std/win, std/frag, std/io, std/drw, std/snd, std/rdr, std/list, std/rand). The library provides pixel‑oriented drawing, sound output, and 3‑D rendering primitives. Example snippets demonstrate: a fragment shader using an ordered dither pattern; a “hello world” and recursive factorial; a Processing‑style drawing of a recursive tree with matrix stack operations; procedural audio generation of a chromatic scale via direct sample buffering; and construction of a noise‑based terrain mesh rendered with a camera and perspective projection. Dither code can be edited online, compiled to shaders, or downloaded for offline use.</p>
+          </div>
+          <a href="https://dither-lang.netlify.app/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments show a generally positive view of Dither’s ability to blend compiled and interpreted modes and its integrated CPU‑GPU target, which many see as a smoother workflow for creative coding compared with separate shader strings. The accompanying visual blocks editor is praised as an accessible entry point. At the same time, users express reservations about the “:=” assignment syntax, preferring a simpler “=”, and raise concerns about language adoption and maintenance in an AI‑driven era. Questions remain about debugging across the compiled‑interpreted boundary and code‑display formatting.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51070142" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://www.pcjs.org/blog/2026/12/21/" target="_blank">Revisiting Windows NT circa April 1991</a>
+        </h2>
+        <span class="article-meta">
+          64 points • by wewewedxfgdf • 5 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>In April 1991 a Microsoft MVDM team worked on “WOW” (Windows on Windows) to run 16‑bit Windows applications on Windows NT, targeting both x86 and non‑native MIPS hardware. The author ported an earlier x86 emulator and the WOW binaries to MIPS, demonstrating the 16‑bit Reversi game on a MIPS system. The three floppy disks containing the binaries were archived for over two decades, digitized in 2013, and uploaded in 2023 after remaining unused. Community members revived the binaries, identifying them as the earliest publicly available Windows NT build. In 2026 Neozeed recreated the 1991 demo and extended it to run additional software, documenting the process in a post linked at virtuallyfun.com/april1991/reversi/. The author anticipates further discovery of earlier NT builds as preservation efforts continue.</p>
+          </div>
+          <a href="https://www.pcjs.org/blog/2026/12/21/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments express appreciation for the historical detail about Windows 2000’s support for 16‑bit character‑mode OS/2 applications, noting it as an interesting piece of computing history. There is nostalgic recollection of that era, with participants recalling personal memories. Some reflect on the broader implications, suggesting that if Microsoft had pursued the POSIX subsystem more earnestly, modern compatibility layers like WSL might not exist. Overall, the tone is positive, reflective, and mildly speculative about alternate development paths.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51033495" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://tianxingwu.github.io/pages/WorldFlow/" target="_blank">WorldFlow – Large-scale Text-to-Video Generation in Representation Space</a>
+        </h2>
+        <span class="article-meta">
+          73 points • by JDDunn9 • 4 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>WorldFlow presents a generative framework that operates on latent “state” tokens before rendering pixels. The system employs a state generator that denoises these tokens, which are then combined with noisy VAE latents in a joint self‑attention layer for visual decoding. Experiments illustrate how native V‑JEPA features respond to different subjects (e.g., cats, blankets) and how compression reduces response strength. The model supports both Euclidean and Riemannian flow‑matching processes, evaluated at 50 k training steps with two prediction strategies: velocity prediction and clean‑data prediction. Sample outputs show distinct behaviors for each flow type and prediction mode, including generated point‑cloud videos. Overall, the architecture integrates state‑level denoising, joint attention across latent spaces, and flexible flow‑matching dynamics to produce coherent visual content from abstract representations.</p>
+          </div>
+          <a href="https://tianxingwu.github.io/pages/WorldFlow/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments show curiosity about the current status of the “JEPA has been solved” paper, noting its initial hype. Several contributors express skepticism about its practical applicability, highlighting concerns that rendering diverges from representation and that synchronization problems in fast‑moving visual segments appear intrinsic to the method. At the same time, there is appreciation for the substantial work involved, and a technical update mentions a recent AMD MI300x port and associated repository for cloud‑init deployment.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51070392" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+    </div>
+
+    <div class="footer">
+      <p>This digest was generated automatically.</p>
+      
+    </div>
+  </div>
+</body>
+
+</html>
