@@ -1,0 +1,546 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HackerNews Digest</title>
+  <style>
+    /* HackerNews-inspired minimal digest email styles */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #f6f6ef; /* Classic HN background */
+  font-family: Verdana, Geneva, sans-serif; /* HN uses Verdana */
+  -webkit-font-smoothing: antialiased;
+  color: #000000;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.container {
+  max-width: 700px;
+  margin: 0 auto;
+  background-color: #f6f6ef;
+  padding: 10px;
+}
+
+.header {
+  background-color: #ff6600; /* Classic HN orange */
+  padding: 6px;
+  margin-bottom: 20px;
+}
+
+.header h1 {
+  margin: 0;
+  color: #000000;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 4px 8px;
+}
+
+.header .date {
+  margin: 0;
+  padding: 4px 8px;
+  color: #000000;
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.content-body {
+  background-color: #ffffff;
+  border: 1px solid #dddddd;
+  padding: 20px;
+}
+
+.article {
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.article:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.article-title {
+  margin: 0 0 4px 0;
+  font-size: 15px;
+  line-height: 1.3;
+  font-weight: normal;
+}
+
+.article-title a {
+  color: #000000;
+  text-decoration: none;
+}
+
+.article-title a:hover {
+  text-decoration: underline;
+}
+
+.article-meta {
+  font-size: 11px;
+  color: #828282; /* HN gray for metadata */
+  margin-bottom: 12px;
+  display: block;
+}
+
+.section {
+  margin-top: 12px;
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #828282;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 3px;
+}
+
+.summary-content {
+  font-size: 13px;
+  color: #000000;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+/* Summaries are rendered from markdown into sanitized HTML. Give the generated
+   block elements sensible spacing (no `white-space: pre-line` anymore). */
+.summary-content p {
+  margin: 0 0 10px 0;
+}
+
+.summary-content p:last-child {
+  margin-bottom: 0;
+}
+
+.summary-content ul,
+.summary-content ol {
+  margin: 0 0 10px 0;
+  padding-left: 22px;
+}
+
+.summary-content li {
+  margin-bottom: 4px;
+}
+
+.summary-content code {
+  background-color: #f0f0f0;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 12px;
+}
+
+.summary-content pre {
+  background-color: #f0f0f0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  border-radius: 3px;
+}
+
+.summary-content pre code {
+  background: none;
+  padding: 0;
+}
+
+.comments-box {
+  background-color: #f9f9f9;
+  border-left: 3px solid #ff6600;
+  padding: 10px 12px;
+  margin-top: 8px;
+}
+
+.comments-content {
+  font-size: 12px;
+  color: #333333;
+  line-height: 1.6;
+}
+
+.comments-content p {
+  margin: 0 0 8px 0;
+}
+
+.comments-content p:last-child {
+  margin-bottom: 0;
+}
+
+.read-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 11px;
+  color: #ff6600;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.read-link:hover {
+  text-decoration: underline;
+}
+
+.footer {
+  background-color: #f6f6ef;
+  padding: 16px 0;
+  text-align: center;
+  font-size: 11px;
+  color: #828282;
+  margin-top: 20px;
+}
+
+.footer p {
+  margin: 4px 0;
+}
+
+.footer a {
+  color: #000000;
+  text-decoration: underline;
+}
+
+.footer a:hover {
+  color: #ff6600;
+}
+
+/* Mobile responsive */
+@media only screen and (max-width: 600px) {
+  .container {
+    width: 100% !important;
+    padding: 5px;
+  }
+  
+  .content-body {
+    padding: 12px;
+  }
+  
+  .header {
+    padding: 4px;
+  }
+  
+  .header h1 {
+    font-size: 12px;
+    padding: 3px 6px;
+  }
+  
+  .article-title {
+    font-size: 14px;
+  }
+  
+  .summary-content {
+    font-size: 12px;
+  }
+  
+  .comments-content {
+    font-size: 11px;
+  }
+}
+
+/* Better rendering across email clients */
+table {
+  border-collapse: collapse;
+}
+
+a img {
+  border: none;
+}
+
+/* Ensure consistent box model */
+* {
+  box-sizing: border-box;
+}
+
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>HackerNews Digest</h1>
+      <p class="date">December 28, 2026</p>
+    </div>
+
+    <div class="content-body">
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://ivysly.com/blog/i-give-up-on-games" target="_blank">I Give Up on Games</a>
+        </h2>
+        <span class="article-meta">
+          125 points • by Fraterkes • 29 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The author expresses deep frustration with the impact of advanced AI tools on game development. Initially hopeful about AI as a learning aid, they now find agentic models diminish motivation, making manual debugging feel pointless when a paid service can automate solutions. They argue that programming and game design are inseparable, so AI‑generated code feels like delegating creative direction to a skilled but uninformed contractor, limiting their control over design. Attempts to balance AI use have failed, leading to a sense that both AI‑assisted and fully manual development are “toxic” and lack meaningful reward. The author also highlights social backlash from peers who condemn AI usage, contributing to feelings of isolation. Consequently, they decide to pause game creation indefinitely, shifting focus to music and other projects, while remaining uncertain whether they will return to game development in the future.</p>
+          </div>
+          <a href="https://ivysly.com/blog/i-give-up-on-games" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The discussion reflects a split between disappointment that AI reduces the hands‑on craft, enjoyment, and sense of achievement in programming and game creation, and recognition that AI can accelerate development, enable larger projects, and lower barriers for solo creators. Many express concern that AI‑generated content may lead to generic, less artistic products and provoke community backlash, while others note a shift toward a director‑like role, potential niche markets for fully handcrafted games, and the need to adapt as AI becomes a standard tool.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51085372" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="" target="_blank">I&#39;m Exhausted</a>
+        </h2>
+        <span class="article-meta">
+          787 points • by eayurt • 193 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p><em>No summary available for this story.</em></p>
+          </div>
+          <a href="" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments convey a prevailing sense of fatigue and uncertainty among developers facing AI‑driven acceleration. Many lament the loss of deep, process‑oriented satisfaction and fear job instability, while others report heightened burnout from constant idea generation and the pressure to ship quickly. At the same time, some note that AI can simplify side projects and reduce repetitive work, and numerous contributors suggest restoring balance through hobbies, social interaction, and clearer work‑life boundaries. Overall, the discussion mixes concern about diminishing mastery with cautious optimism that intentional downtime and mindful use of AI can mitigate the stress.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51083345" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://www.historians.org/perspectives-article/how-writing-leads-to-thinking-february-2010/" target="_blank">Writing Leads to Thinking</a>
+        </h2>
+        <span class="article-meta">
+          474 points • by pavel_lishin • 54 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p><em>No summary available for this story.</em></p>
+          </div>
+          <a href="https://www.historians.org/perspectives-article/how-writing-leads-to-thinking-february-2010/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments collectively view writing as a powerful tool for clarifying thought, exposing hidden assumptions, and deepening learning, with many noting that regular practice, concise revisions, and even analog tools like pen and paper enhance its benefits. Several contributors emphasize that writing can be stressful or challenging for some, while others find it enjoyable and akin to problem‑solving. Concerns arise about reliance on AI potentially diminishing personal thinking, yet some also appreciate AI’s feedback for improving drafts. Overall, writing is praised for fostering critical thinking and self‑understanding, though its difficulty and the impact of new technologies generate mixed feelings.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51081074" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://axxzywastaken.github.io/aurora-feed/" target="_blank">M4 Max on Linux: up to 2.8× the battery life</a>
+        </h2>
+        <span class="article-meta">
+          562 points • by cwaffles • 54 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The test used a 16‑inch MacBook Pro equipped with an Apple M4 Max (J616C · T6041) featuring a 32‑core GPU and 14‑core CPU, a 99.6 Wh battery, and an internal 3456×2234 mini‑LED display set to 30/1000 backlight. The system ran Linux 7.4 (kernel k304) with Mesa w77, the drm/apple and drm/aurora drivers, Hyprland, ClearStem and WKDM zswap, using the Balanced (schedutil) power profile. Measurements were taken after workloads stabilized, sampling macsmc‑battery/power_now and macsmc‑hwmon rails at 2 Hz over 12‑second windows, together with 28a600000.mailbox‑recv GPU IRQ counters. Battery life was calculated by dividing the 99.6 Wh capacity by the steady‑state mean power draw; rounding may cause a ±0.1 h variance. The macOS idle reference measured 4.78 W, yielding 20.8 h of runtime at the same display brightness.</p>
+          </div>
+          <a href="https://axxzywastaken.github.io/aurora-feed/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments converge on the view that Linux on Apple silicon can deliver noticeably lower idle power draw and longer battery life than macOS, with several users citing personal measurements and enthusiasm for the efficiency gains. At the same time, many express caution about the limited testing methodology, short sampling intervals, and the difficulty of reproducing results, especially given hardware support gaps such as missing Wi‑Fi drivers. Criticism of macOS’s background services and software bloat appears alongside calls for more ARM‑based laptops from other vendors, while overall sentiment remains cautiously optimistic about the potential of a well‑tuned Linux stack on Apple hardware.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51080048" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://www.andyrdt.com/posts/joining-thinking-machines" target="_blank">Joining Thinking Machines</a>
+        </h2>
+        <span class="article-meta">
+          62 points • by gwgundersen • 9 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The author announces a new role at Thinking Machines focusing on AI safety and alignment. Two competing futures are outlined: (1) a “machine‑god” scenario where a single, highly capable AI owned by a few firms monopolizes economic activity, displaces human labor, and creates concentration of power; and (2) an augmentation scenario where each individual and organization possesses an AI aligned to its own values, distributing gains and preserving control. Realizing the latter requires solving two technical problems: (a) preventing catastrophic misuse—particularly as open‑weight models become powerful enough to give malicious actors asymmetric advantage, which may demand intermediate release models with permissive but enforceable safeguards; and (b) developing scalable alignment methods that let users customize AI behavior safely and accessibly. Thinking Machines positions itself as a counterweight to the singleton vision, emphasizing open‑weight releases, public research, and a safety team aimed at addressing misuse and alignment challenges.</p>
+          </div>
+          <a href="https://www.andyrdt.com/posts/joining-thinking-machines" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments express confusion and disappointment compared to earlier positive stories about Thinking Machines, question the framing of centralized versus decentralized as a false dichotomy, inquire about connections to the historic Thinking Machines Corporation, note a potential marketing angle in a second vision, raise concerns about AI safety, alignment, trust and adoption risks, view promises of ethical behavior skeptically, and contain some off‑topic or filler remarks.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51084032" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://www.nethack.org/common/index.html" target="_blank">NetHack 5.0.1</a>
+        </h2>
+        <span class="article-meta">
+          33 points • by paraiuspau • 1 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The page titled “NetHack 5.0.1: Main Page” serves as the primary entry point for version 5.0.1 of the NetHack game and includes a screenshot image referenced by its alt text.</p>
+          </div>
+          <a href="https://www.nethack.org/common/index.html" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments express enthusiasm for the game, ranking it among top favorites alongside Tetris and showing excitement about progressing without spoilers. They emphasize building a personal wiki to support advancement, relying on in‑game resources like the Oracle, and recognize that considerable effort remains. The overall tone is positive and focused on achieving higher levels.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51084462" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://alexandershov.github.io/playing-chess-with-astra-and-fable/" target="_blank">Playing Chess with Astra and Fable</a>
+        </h2>
+        <span class="article-meta">
+          83 points • by NigelTufnel • 17 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The author conducted a ten‑game experiment to evaluate two large‑language‑model based chess agents: Astra 6.2 (xhigh reasoning) and Fable 5.2 (high reasoning). Using a custom Python UCI bridge built with asyncio and litellm, each model played five games against the author (a ~2100‑FIDE player). Astra showed relatively strong play, occasionally blundering but generally producing legal moves; the author estimated its classical Elo around 1900. Fable frequently violated chess rules and the UCI protocol, producing illegal moves (e.g., “g1” instead of “d2g1”, repeated “a8f8”, “f8f8”) and required repeated prompts to return a pure move string. Both models’ post‑game analyses were inaccurate, mis‑identifying key threats and offering irrelevant commentary. The author also documented practical issues with litellm, such as unnecessary HTTP requests on import, dependency bloat, and inconsistent support for reasoning levels across APIs. Source code for the UCI engine is provided.</p>
+          </div>
+          <a href="https://alexandershov.github.io/playing-chess-with-astra-and-fable/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments express mixed views on LLMs playing chess. Many note frequent illegal moves and lower skill compared with human beginners, attributing this to limited learning efficiency despite massive data exposure. Others highlight recent progress, citing leaderboards where some models exceed 2000 ELO, and share personal projects that achieve modest ratings. Discussions emphasize the importance of reinforcement learning, proper prompting, and structured output formats, while also criticizing developers for neglecting newer tooling. Overall sentiment balances disappointment in current weaknesses with optimism about rapid improvements.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51083908" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://www.nytimes.com/live/2026/12/28/world/cuba-us-strikes-attack-military" target="_blank">U.S. Has Launched Military Strike on Cuba</a>
+        </h2>
+        <span class="article-meta">
+          373 points • by illidan1000 • 65 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p><em>No summary available for this story.</em></p>
+          </div>
+          <a href="https://www.nytimes.com/live/2026/12/28/world/cuba-us-strikes-attack-military" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments overwhelmingly condemn the administration’s recent strikes, characterizing them as imperialist, reckless aggression that harms civilians and serves as a distraction from domestic controversies such as the Epstein files. Critics highlight long‑standing Cuban embargo effects, question the legitimacy of the preemptive rationale, and warn the actions could harden targeted regimes. A minority suggests the moves might be based on genuine security concerns, while others express frustration with U.S. political accountability and speculate about broader geopolitical motives. Overall, the sentiment is sharply negative toward the attacks and their perceived motives.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51084326" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://twitter.com/addyosmani/status/2137276318526148657" target="_blank">Anthropic engineer confirms putting a trojan in Claude Desktop</a>
+        </h2>
+        <span class="article-meta">
+          1646 points • by stefan_ • 101 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The page reports that JavaScript is disabled in the current browser, preventing access to x.com. It instructs the user to enable JavaScript or switch to a browser that supports it, noting that a list of supported browsers is available in the Help Center. The message serves as a functional requirement notice, indicating that the site’s interactive features depend on JavaScript execution and that normal operation will resume once the required capability is restored. The Help Center link provides further guidance on compatible browsers and steps to re‑enable JavaScript.</p>
+          </div>
+          <a href="https://twitter.com/addyosmani/status/2137276318526148657" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments converge on strong distrust of Anthropic’s Claude Desktop, criticizing the undisclosed encrypted binary, automatic telemetry, and remote code execution that users cannot inspect. Users describe the behavior as trojan‑like, invasive, and a breach of consent, prompting widespread uninstalls, subscription cancellations, and calls for boycotts. Many recommend isolating the software in virtual machines or using open‑source alternatives, while highlighting inadequate transparency, potential legal risks, and the broader concern that such practices undermine user privacy and security.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51080837" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://it.arizona.edu/incident" target="_blank">University of Arizona Systems Down After Cybersecurity Incident</a>
+        </h2>
+        <span class="article-meta">
+          115 points • by ircompute • 5 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The University of Arizona reported a cybersecurity incident that began on Thursday, December 24, 2026. In response, the Critical Incident Response Team, along with third‑party vendors and cyber experts, has disabled all university services that require a NetID and password—such as UAWiFi, Microsoft 365 (Outlook, Teams, SharePoint, OneNote), UAccess, EDGE Learning, Brightspace (D2L), Zoom, Box, and related applications—to contain potential damage. The outage affects online education, campus facilities, health services, research, dining, enrollment, finance, and HR functions. Winter‑session classes are briefly delayed, with further instructions to students and instructors scheduled for December 28. The investigation remains in early stages, and no definitive restoration timeline is available. Users are advised to use strong passwords, enable multi‑factor authentication, apply automatic updates, and report any suspicious email or Duo prompts to security@arizona.edu. Updates will be posted on the university’s IT services webpage.</p>
+          </div>
+          <a href="https://it.arizona.edu/incident" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments express puzzlement and mild frustration about numerous security‑related posts receiving high up‑votes despite offering little detail, questioning why such minor incidents are amplified while attracting few discussions. Observers note a pattern of university systems being targeted during holiday periods when staffing is low, suggesting timing contributes to outages. Overall sentiment reflects curiosity about voting dynamics and skepticism toward the perceived disproportionate attention given to low‑information security notices.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51081476" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+    </div>
+
+    <div class="footer">
+      <p>This digest was generated automatically.</p>
+      
+    </div>
+  </div>
+</body>
+
+</html>
