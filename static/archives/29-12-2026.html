@@ -1,0 +1,546 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HackerNews Digest</title>
+  <style>
+    /* HackerNews-inspired minimal digest email styles */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #f6f6ef; /* Classic HN background */
+  font-family: Verdana, Geneva, sans-serif; /* HN uses Verdana */
+  -webkit-font-smoothing: antialiased;
+  color: #000000;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.container {
+  max-width: 700px;
+  margin: 0 auto;
+  background-color: #f6f6ef;
+  padding: 10px;
+}
+
+.header {
+  background-color: #ff6600; /* Classic HN orange */
+  padding: 6px;
+  margin-bottom: 20px;
+}
+
+.header h1 {
+  margin: 0;
+  color: #000000;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 4px 8px;
+}
+
+.header .date {
+  margin: 0;
+  padding: 4px 8px;
+  color: #000000;
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.content-body {
+  background-color: #ffffff;
+  border: 1px solid #dddddd;
+  padding: 20px;
+}
+
+.article {
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.article:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.article-title {
+  margin: 0 0 4px 0;
+  font-size: 15px;
+  line-height: 1.3;
+  font-weight: normal;
+}
+
+.article-title a {
+  color: #000000;
+  text-decoration: none;
+}
+
+.article-title a:hover {
+  text-decoration: underline;
+}
+
+.article-meta {
+  font-size: 11px;
+  color: #828282; /* HN gray for metadata */
+  margin-bottom: 12px;
+  display: block;
+}
+
+.section {
+  margin-top: 12px;
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #828282;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 3px;
+}
+
+.summary-content {
+  font-size: 13px;
+  color: #000000;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+/* Summaries are rendered from markdown into sanitized HTML. Give the generated
+   block elements sensible spacing (no `white-space: pre-line` anymore). */
+.summary-content p {
+  margin: 0 0 10px 0;
+}
+
+.summary-content p:last-child {
+  margin-bottom: 0;
+}
+
+.summary-content ul,
+.summary-content ol {
+  margin: 0 0 10px 0;
+  padding-left: 22px;
+}
+
+.summary-content li {
+  margin-bottom: 4px;
+}
+
+.summary-content code {
+  background-color: #f0f0f0;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 12px;
+}
+
+.summary-content pre {
+  background-color: #f0f0f0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  border-radius: 3px;
+}
+
+.summary-content pre code {
+  background: none;
+  padding: 0;
+}
+
+.comments-box {
+  background-color: #f9f9f9;
+  border-left: 3px solid #ff6600;
+  padding: 10px 12px;
+  margin-top: 8px;
+}
+
+.comments-content {
+  font-size: 12px;
+  color: #333333;
+  line-height: 1.6;
+}
+
+.comments-content p {
+  margin: 0 0 8px 0;
+}
+
+.comments-content p:last-child {
+  margin-bottom: 0;
+}
+
+.read-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 11px;
+  color: #ff6600;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.read-link:hover {
+  text-decoration: underline;
+}
+
+.footer {
+  background-color: #f6f6ef;
+  padding: 16px 0;
+  text-align: center;
+  font-size: 11px;
+  color: #828282;
+  margin-top: 20px;
+}
+
+.footer p {
+  margin: 4px 0;
+}
+
+.footer a {
+  color: #000000;
+  text-decoration: underline;
+}
+
+.footer a:hover {
+  color: #ff6600;
+}
+
+/* Mobile responsive */
+@media only screen and (max-width: 600px) {
+  .container {
+    width: 100% !important;
+    padding: 5px;
+  }
+  
+  .content-body {
+    padding: 12px;
+  }
+  
+  .header {
+    padding: 4px;
+  }
+  
+  .header h1 {
+    font-size: 12px;
+    padding: 3px 6px;
+  }
+  
+  .article-title {
+    font-size: 14px;
+  }
+  
+  .summary-content {
+    font-size: 12px;
+  }
+  
+  .comments-content {
+    font-size: 11px;
+  }
+}
+
+/* Better rendering across email clients */
+table {
+  border-collapse: collapse;
+}
+
+a img {
+  border: none;
+}
+
+/* Ensure consistent box model */
+* {
+  box-sizing: border-box;
+}
+
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>HackerNews Digest</h1>
+      <p class="date">December 29, 2026</p>
+    </div>
+
+    <div class="content-body">
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude" target="_blank">Removing a fraud prevention test from Claude</a>
+        </h2>
+        <span class="article-meta">
+          738 points • by matthieu_bl • 163 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The update announces the removal of a fraud‑prevention test from Claude. It outlines the impact on users, specifying which Claude Desktop versions contain the reversal, and clarifies that Team, Enterprise, third‑party installations, Claude for Government, and mobile app versions are addressed. The FAQ section lists concerns about account inclusion, data access (whether chats or documents were read), potential for remote control, data deletion procedures, and identification of a file named “Umber Finch” as an indicator of data collection. No further details or answers are provided in the scraped text.</p>
+          </div>
+          <a href="https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments express strong distrust of Anthropic after a covert data‑collection test in Claude Desktop, condemning the practice as unethical, potentially illegal, and a breach of user trust. Critics call for boycotts, report the incident to privacy regulators, and highlight concerns about hidden telemetry, lack of transparency, and inadequate apologies. A minority note that the collected data resembles standard analytics or that alternative models perform similarly, but overall the sentiment is critical, emphasizing privacy risks and demanding accountability.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51097445" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://openuncensored.com" target="_blank">OpenRouter for Uncensored Models</a>
+        </h2>
+        <span class="article-meta">
+          383 points • by mmh0000 • 31 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>OpenUncensored offers a unified API delivering uncensored AI models. Key metrics include a 20 % “agentic loop” rate for the Venice Uncensored model and a catalog of 7,970 “abliterated” models hosted on Hugging Face as of September 2026. The service includes a macOS application that can ingest Python scripts (e.g., calc.py), automatically identify bugs, apply patches, and verify corrections using a Python 3 interpreter.</p>
+          </div>
+          <a href="https://openuncensored.com" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments convey overall approval of the new privacy‑focused service, especially its support for Tor and lack of aggressive anti‑bot measures, and many users see it as a viable alternative to a previously criticized platform. Frequent requests include adding features such as deletion of LLM replies, broader utility APIs, and more payment options, particularly crypto. Concerns are raised about the trustworthiness of “abliterated” models, potential logging, security warnings on executables, and the desire for EU‑hosted or confidential‑computing options. Interest in model quality, hallucination rates, and uncensored alternatives is also evident.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51097527" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer" target="_blank">The Mind of a DeepSeek Engineer</a>
+        </h2>
+        <span class="article-meta">
+          664 points • by airhangerf15 • 41 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Liu Shengyu, a former Peking University supercomputing team captain, joined DeepSeek in April 2025 and led the development of the primary attention kernel for DeepSeek V4.1, achieving over 98 % tensor‑unit utilization on Huawei GPUs and near‑peak performance on NVIDIA platforms. In his 2026 year‑end essay, Liu argues that closed‑source models risk creating a technological monopoly, citing Anthropic as a primary concern, and advocates for open‑source approaches to improve societal welfare. He describes the “Big Sleep Theory”—the temptation to pause work while awaiting superior models—and rejects it, emphasizing that current manual kernel work is necessary to generate the data and training pipelines that enable future self‑improving AI. Liu predicts recursive self‑improvement will eventually remove humans from the development loop, making any remaining human involvement a bottleneck. He foresees AI reshaping industries rapidly through 2027, widening the China‑US compute gap, and stresses that continued progress at DeepSeek aligns with his goal of enhancing ordinary people’s quality of life.</p>
+          </div>
+          <a href="https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments express a broadly hopeful tone toward open‑source AI models, emphasizing their potential to run on modest hardware, increase accessibility, and counterbalance large closed‑source corporations. At the same time, many voice strong concerns about monopoly power, safety, and societal risks, likening advanced closed‑source AI to dangerous weapons and warning of dystopian outcomes, inequality, and loss of control. Geopolitical tension appears, with some favoring Chinese contributions and collaboration, while others criticize Western tech elites. Overall the discussion balances optimism for open development with caution about AI’s broader impact.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51093131" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://github.com/fournarin/claymation" target="_blank">Claymation with Three.js</a>
+        </h2>
+        <span class="article-meta">
+          864 points • by _doctor_love • 55 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Claymation is a three.js‑based stop‑motion kit that generates clay‑styled animations from code or natural‑language prompts. It includes a “skill” for coding agents (Claude Code, Codex, Cursor, etc.) enabling them to parse a scene description, sculpt shapes, light, animate at 12 fps, and render video via ffmpeg. Installation requires Node ≥22.20, ffmpeg, and three.js 0.162.0 (later versions work in browsers). Core usage examples: <code>npx skills add fournarin/claymation</code>, <code>npx claymation bunny.js --mp4</code>, or importing the npm package (<code>npm install claymation three</code>). The repo ships with four hand‑crafted scenes and a playground for live editing, plus CLI options for output formats (mp4, webp, gif, glb) and resolution up to 4 K. Rendering times range from ~0.5 s on M1 Max to several minutes for complex scenes. Documentation covers bundler integration (React, Vue, Svelte), a CDN import map, and contribution guidelines. The project is MIT‑licensed and actively maintained with issue tracking, changelog, and community contributions.</p>
+          </div>
+          <a href="https://github.com/fournarin/claymation" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments are largely positive, praising the project’s ease of use, nostalgic appeal, and enjoyment for both children and adults, with many noting the fun, delightful interface and the charm of stop‑motion claymation. Recurrent praise highlights its accessibility, visual quality, and potential for creative experimentation. At the same time, several remarks point to an uncanny perfection in the output, limited editing capabilities, and concerns that AI‑generated claymation may feel soulless or lack the human touch. Overall sentiment is favorable but tempered by critiques of realism and depth.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51090336" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://publicdomainreview.org/features/entering-the-public-domain/2027/" target="_blank">What will enter the public domain in 2027?</a>
+        </h2>
+        <span class="article-meta">
+          480 points • by ChrisArchitect • 38 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The Public Domain Review outlines its “What Will Enter the Public Domain in 2027?” project, featuring 31 works slated to become free on January 1, 2027. A December‑long calendar assigns each work a specific day; the corresponding window unlocks only on that date, revealing details and links to read, watch, or listen to the material. Selections are promoted daily on the Review’s social channels, and a comprehensive blog post will summarize all entries on Public Domain Day. The page also provides direct access to the full Wikipedia lists of 2027 public‑domain works. Visual elements include the Review’s branding and imagery related to the selected works (e.g., Pantagruel figures).</p>
+          </div>
+          <a href="https://publicdomainreview.org/features/entering-the-public-domain/2027/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments express strong criticism of the current lengthy copyright terms, describing them as excessive, harmful to culture, and driven by corporate and governmental lobbying. Contributors repeatedly call for substantially shorter protection periods—often around 50 years post‑creation—and suggest tiered fees for extensions rather than perpetual monopolies. There is widespread frustration over limited public‑domain access for music, literature, film, and software, confusion about international variations, and a desire for freer reuse of classic works once they become culturally entrenched.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51092981" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://www.yanirnulman.com/humane" target="_blank">Humane</a>
+        </h2>
+        <span class="article-meta">
+          247 points • by jxmorris12 • 39 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Humane, founded by a small team including intern‑turned‑employee Yanir Nulman, created the Ai Pin—a wearable clip‑on device that combined speech‑first interaction, a touchpad, a laser projector onto the palm, and on‑device 3D vision. Early prototypes used a development board linked to a cloud server; later versions integrated a smartphone‑scale component stack, requiring thermal management and precise capacitive sensing despite material expansion. The interface evolved from high‑fidelity hover‑aware palm keyboards to a lower‑fidelity touch grid with tilt‑and‑roll gestures due to hardware constraints. LLMs were incorporated as part of the “CosmOS” AI operating system, enabling natural‑language queries, QR‑code reading, live translation, and vision‑based assistance. The product debuted publicly at TED 2023, appeared in a fashion‑week campaign, and launched on 9 Nov 2023, but suffered overheating, slow performance, and usability issues. Subsequent updates added gesture remapping (e.g., Interpreter, Vision, Notes, Messages). Post‑launch reflections stress meeting current user needs, early feedback loops, and focusing on outcomes over technology. The team holds multiple patents covering personal assistance, laser‑projected navigation, real‑time gesture recognition, barcode authentication, and dynamic text entry.</p>
+          </div>
+          <a href="https://www.yanirnulman.com/humane" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments show broad criticism of the Humane Pin’s execution, highlighting under‑baked software, poor battery life, overheating, high price, subscription model, and a high return rate that many view as evidence of premature launch and inadequate user research. Reviewers and reviewers’ tone are described as harsh, and the company’s financial structure is deemed unsustainable. Simultaneously, several contributors acknowledge the ambitious goal of reducing smartphone dependence, note the concept’s potential for future AI‑driven wearables, and suggest lessons about prototyping, open‑source alternatives, and better UX design.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51097400" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://lava.security/blog/ansible-galaxy-compromise" target="_blank">Major breach of Ansible&#39;s official registry</a>
+        </h2>
+        <span class="article-meta">
+          585 points • by geerlingguy • 41 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>On December 26 2026, Lava discovered a zero‑day exploit that compromised Red Hat’s Ansible Galaxy production infrastructure, allowing an attacker to potentially inject malicious code into trusted collections. Red Hat was notified the same day; the site has been taken offline and the Ansible Community team confirmed a security incident on December 28. The rapid attacker activity suggests possible use of AI tools. Since the breach began on December 7 2026, any organization that downloaded collections—directly, via CI/CD pipelines, mirrors, or caches—should verify integrity by comparing saved SHA‑256 checksums, checking installed files against trusted builds, and validating signed manifests. Discrepancies must be investigated, and affected systems should be considered compromised, prompting credential rotation. Ansible Galaxy is a central registry for automation code used across server, network, storage, AI, virtualization, and cloud environments, making its integrity critical due to the high privileges automation workflows possess. Lava’s full technical analysis will be released when appropriate.</p>
+          </div>
+          <a href="https://lava.security/blog/ansible-galaxy-compromise" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments express heightened concern about recent supply‑chain compromises affecting Ansible Galaxy and related package repositories, emphasizing the need for stronger verification, reduced reliance on third‑party hosting, and tighter controls such as VPNs and manual approval workflows. Many view the incident as a catalyst for broader security reevaluation, criticizing Red Hat’s lack of detailed risk communication and warning that similar attacks on other registries are likely. Opinions on AI’s role are mixed, with some attributing increased vulnerabilities to careless automation while others see it as a new vector requiring more robust defenses.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51090466" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://www.stratosphereips.org/blog/2026/12/26/hunting-for-the-worm" target="_blank">The recovery of the Morris Worm&#39;s original source code, after 38 years</a>
+        </h2>
+        <span class="article-meta">
+          241 points • by WaluigiBSOD • 15 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The author recounts a 38‑year effort to locate the original source code of the 1988 Morris worm. After reviewing historic reports, he contacted over 30 individuals involved in the incident, including Gene Spafford (who archived the code on tape that later became unreadable), Mark Eichin (who confirmed no copies remained), Keith Bostic (who searched without success), and Phil Lapsley (who provided VAX memory dumps lacking the text segment). He also reached out to remaining Cornell report authors; the only response came from David Gries, who was unable to search due to age. Persistent, the author pursued trial records and learned that a government agency possessed two magnetic tapes—a 9‑track ½‑inch reel and an 8 mm data cartridge—stored in roughly 2,000 cubic inches of boxes. After negotiations, the agency offered a digital copy of the tapes, enabling the eventual recovery of the worm’s original source code.</p>
+          </div>
+          <a href="https://www.stratosphereips.org/blog/2026/12/26/hunting-for-the-worm" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments express skepticism toward the article’s completeness and authenticity, noting missing files, lack of comments or conditional directives, and AI‑generated sections that undermine credibility. Critics question the provenance of the archive, the author’s authority, and the absence of original source timestamps, while also demanding clearer disclosure of the full collection. Some participants acknowledge the historical relevance of the Morris worm for cybersecurity learning and reference existing source releases, but overall sentiment is critical of the article’s execution and perceived shortcomings.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51095312" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://iamtechartist.com/medical-imaging/" target="_blank">Medical Imaging: How X-Ray, CT, Ultrasound, Pet and MRI Work</a>
+        </h2>
+        <span class="article-meta">
+          35 points • by Diraan • 3 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The page offers a free interactive 3D lesson that demonstrates how major medical imaging modalities—X‑ray, computed tomography (CT), ultrasound (including Doppler), positron emission tomography (PET), and magnetic resonance imaging (MRI)—generate internal body images. Users can operate virtual models of each scanner and observe real‑time image formation, with graphics rendered in the browser. The lesson requires hardware graphics acceleration; without it, performance may be reduced. Visual examples include a PET scan of a body, a CT scanner encircling a skeletal head and chest, a brain slice overlaid with a gold MRI coil, a PET detection ring, and a conventional X‑ray of a hand. The content focuses on the physical principles and visual outcomes of each modality, providing an educational tool for understanding diagnostic imaging technology.</p>
+          </div>
+          <a href="https://iamtechartist.com/medical-imaging/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments express mixed reactions. Users appreciate the 3D explanatory content, finding it engaging and informative, particularly the segment on mechanical watches. At the same time, there is a desire for additional medical details such as side‑effect information related to imaging procedures. Several users report usability problems on mobile devices, criticizing the interface and the quality of the generated text, which they say hampers comprehension of medical imaging concepts. Overall, positive feedback on educational value coexists with concerns about mobile experience and content clarity.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51085018" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://de-claude.net/" target="_blank">Time to DeClaude</a>
+        </h2>
+        <span class="article-meta">
+          1778 points • by hdjY28 • 95 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The post explains the #DeClaude movement, which refers to users cancelling or reducing reliance on Anthropic’s Claude service, though individual posts don’t reveal billing status. Anthropic announced that its upcoming Opus model will restrict assistance with pre‑training tasks (training data, tokenization, architecture, optimization, scaling) while older models remain available as a fallback that API developers can opt into. General programming, fraud detection, and recommendation systems are excluded from the restriction, and Anthropic acknowledges possible errors on training‑related requests. Users are advised to compare Claude’s performance on non‑sensitive tasks against alternatives, export personal data via Settings → Privacy, and cancel subscriptions through the original billing provider at least 24 hours before renewal. Account‑wide blocks may affect only specific organizations, which can be appealed. Internal research models are not subject to the new limits, raising concerns about competitive advantage. Subscription and API usage are billed separately; owners on Team or Enterprise plans must enable and perform exports before leaving, as links may become inaccessible.</p>
+          </div>
+          <a href="https://de-claude.net/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments express widespread disappointment with recent changes at Anthropic, describing a loss of trust and prompting many users to abandon Claude in favor of cheaper or locally hosted models such as Mistral, Pi, or open‑source alternatives. Concerns focus on privacy, data leakage, and the perceived instability of frontier‑lab services, leading to calls for encryption, vendor‑independent artifact hosting, and diversification of providers. While some view the backlash as overblown, a significant portion advocates for migration to alternatives or self‑hosted solutions to reduce reliance on proprietary LLM platforms.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51093837" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+    </div>
+
+    <div class="footer">
+      <p>This digest was generated automatically.</p>
+      
+    </div>
+  </div>
+</body>
+
+</html>
