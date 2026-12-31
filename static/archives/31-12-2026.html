@@ -1,0 +1,561 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HackerNews Digest</title>
+  <style>
+    /* HackerNews-inspired minimal digest email styles */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #f6f6ef; /* Classic HN background */
+  font-family: Verdana, Geneva, sans-serif; /* HN uses Verdana */
+  -webkit-font-smoothing: antialiased;
+  color: #000000;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.container {
+  max-width: 700px;
+  margin: 0 auto;
+  background-color: #f6f6ef;
+  padding: 10px;
+}
+
+.header {
+  background-color: #ff6600; /* Classic HN orange */
+  padding: 6px;
+  margin-bottom: 20px;
+}
+
+.header h1 {
+  margin: 0;
+  color: #000000;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 4px 8px;
+}
+
+.header .date {
+  margin: 0;
+  padding: 4px 8px;
+  color: #000000;
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.content-body {
+  background-color: #ffffff;
+  border: 1px solid #dddddd;
+  padding: 20px;
+}
+
+.article {
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.article:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.article-title {
+  margin: 0 0 4px 0;
+  font-size: 15px;
+  line-height: 1.3;
+  font-weight: normal;
+}
+
+.article-title a {
+  color: #000000;
+  text-decoration: none;
+}
+
+.article-title a:hover {
+  text-decoration: underline;
+}
+
+.article-meta {
+  font-size: 11px;
+  color: #828282; /* HN gray for metadata */
+  margin-bottom: 12px;
+  display: block;
+}
+
+.section {
+  margin-top: 12px;
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #828282;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 3px;
+}
+
+.summary-content {
+  font-size: 13px;
+  color: #000000;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+/* Summaries are rendered from markdown into sanitized HTML. Give the generated
+   block elements sensible spacing (no `white-space: pre-line` anymore). */
+.summary-content p {
+  margin: 0 0 10px 0;
+}
+
+.summary-content p:last-child {
+  margin-bottom: 0;
+}
+
+.summary-content ul,
+.summary-content ol {
+  margin: 0 0 10px 0;
+  padding-left: 22px;
+}
+
+.summary-content li {
+  margin-bottom: 4px;
+}
+
+.summary-content code {
+  background-color: #f0f0f0;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 12px;
+}
+
+.summary-content pre {
+  background-color: #f0f0f0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  border-radius: 3px;
+}
+
+.summary-content pre code {
+  background: none;
+  padding: 0;
+}
+
+.comments-box {
+  background-color: #f9f9f9;
+  border-left: 3px solid #ff6600;
+  padding: 10px 12px;
+  margin-top: 8px;
+}
+
+.comments-content {
+  font-size: 12px;
+  color: #333333;
+  line-height: 1.6;
+}
+
+.comments-content p {
+  margin: 0 0 8px 0;
+}
+
+.comments-content p:last-child {
+  margin-bottom: 0;
+}
+
+.read-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 11px;
+  color: #ff6600;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.read-link:hover {
+  text-decoration: underline;
+}
+
+.footer {
+  background-color: #f6f6ef;
+  padding: 16px 0;
+  text-align: center;
+  font-size: 11px;
+  color: #828282;
+  margin-top: 20px;
+}
+
+.footer p {
+  margin: 4px 0;
+}
+
+.footer a {
+  color: #000000;
+  text-decoration: underline;
+}
+
+.footer a:hover {
+  color: #ff6600;
+}
+
+/* Mobile responsive */
+@media only screen and (max-width: 600px) {
+  .container {
+    width: 100% !important;
+    padding: 5px;
+  }
+  
+  .content-body {
+    padding: 12px;
+  }
+  
+  .header {
+    padding: 4px;
+  }
+  
+  .header h1 {
+    font-size: 12px;
+    padding: 3px 6px;
+  }
+  
+  .article-title {
+    font-size: 14px;
+  }
+  
+  .summary-content {
+    font-size: 12px;
+  }
+  
+  .comments-content {
+    font-size: 11px;
+  }
+}
+
+/* Better rendering across email clients */
+table {
+  border-collapse: collapse;
+}
+
+a img {
+  border: none;
+}
+
+/* Ensure consistent box model */
+* {
+  box-sizing: border-box;
+}
+
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>HackerNews Digest</h1>
+      <p class="date">December 31, 2026</p>
+    </div>
+
+    <div class="content-body">
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://github.com/DavidBellamy/claude-sift-beacon-evidence" target="_blank">Claude Sift Beacon Evidence</a>
+        </h2>
+        <span class="article-meta">
+          320 points • by jacquesm • 28 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The repository contains raw cache extracts from Claude Desktop on macOS (~/Library/Application&nbsp;Support/Claude/Cache/Cache_Data) that reveal how Anthropic routes data to Sift Science, a fraud‑detection subcontractor listed on its public subprocessor list. The files show that requests to the domain s‑cdn.anthropic.com are CNAME‑cloaked to b‑0.hexagon‑cdn.com, where Sift’s page‑view beacon receives plaintext chat titles—including a personal health query—along with a Claude account UUID, chat URL, and roughly 75 hardware/browser fingerprint parameters. The beacon does not transmit message body text. The repository provides SHA‑256 hashes (SHA256SUMS.txt) for verification, a command to locate and decode the cached s.js script (which includes FingerprintJS2 and Sift code), and a reproducible grep command for users to locate similar beacon entries in their own Claude Desktop cache. Instructions also advise redacting query parameters (S, ui, uu) before sharing any terminal output. The evidence demonstrates first‑party CNAME cloaking and the exposure of private conversation metadata to a third‑party analytics service.</p>
+          </div>
+          <a href="https://github.com/DavidBellamy/claude-sift-beacon-evidence" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments express strong criticism of Anthropic’s Claude desktop product for transmitting private conversation titles and hardware fingerprints to a third‑party analytics domain without user consent. Users describe the practice as a violation of privacy and data‑protection regulations, urging uninstallation, OS reinstall, and filing complaints with EU authorities. Many contrast Claude with self‑hosted models that keep data local, and call for greater transparency, corporate accountability, and alternative solutions. Overall sentiment is distrustful and demands corrective action.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51130170" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://www.tamilguardian.com/content/sri-lankan-academy-continues-training-hundreds-spread-racist-ai-content-britain-despite" target="_blank">Sri Lankan &#39;academy&#39; trains hundreds to flood Britain with AI-generated hate</a>
+        </h2>
+        <span class="article-meta">
+          127 points • by vrganj • 29 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p><em>No summary available for this story.</em></p>
+          </div>
+          <a href="https://www.tamilguardian.com/content/sri-lankan-academy-continues-training-hundreds-spread-racist-ai-content-britain-despite" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments convey widespread concern that platform algorithms amplify divisive or misleading content, influencing user behavior and political attitudes. Many view the manipulation as profit‑driven, with little accountability for the companies that curate and promote material. There is skepticism about the effectiveness of existing regulation, calls for stronger controls or regional filtering, and anxiety about AI intensifying these dynamics. Some note personal relief after reducing social‑media use, while others highlight economic and geopolitical factors that compound the problem. Overall, the sentiment is critical of current platform practices and their societal impact.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51130327" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="" target="_blank">Tell HN: Happy New Year</a>
+        </h2>
+        <span class="article-meta">
+          82 points • by pranshuchittora • 25 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p><em>No summary available for this story.</em></p>
+          </div>
+          <a href="" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments collectively express a celebratory tone focused on New Year greetings, wishes for personal and communal well‑being, and optimism for the upcoming year. Many messages reference regional timing differences, share humorous or technical references such as prime numbers, coding snippets, or playful statistics, while a few note personal challenges like divorce or mortality. Overall, the thread maintains a light‑hearted, supportive atmosphere, emphasizing goodwill, success, and kindness across various audiences.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51130763" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://csrc.nist.gov/projects/crypto-transitions" target="_blank">Cryptographic Algorithm Transitions</a>
+        </h2>
+        <span class="article-meta">
+          612 points • by jacobedawson • 41 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>NIST’s Cryptographic Algorithm Transition page lists current approval statuses and future deprecation dates for public‑key algorithms. Immediate actions: elliptic‑curve cryptography (ECC) on curves &lt; 384 bits (e.g., P‑256, Ed25519) is deprecated; finite‑field Diffie‑Hellman and MQV with FIPS 186 parameters are disallowed. After 31 Dec 2027, those ECC curves become disallowed except for legacy verification or key recomputation. After 31 Dec 2028, larger ECC curves (P‑384 and above) and RSA are deprecated. After 31 Dec 2032, all quantum‑vulnerable public‑key algorithms are slated for general disallowance. NIST is accelerating migration to post‑quantum algorithms: ML‑KEM (FIPS 203), ML‑DSA (FIPS 204), and SLH‑DSA (FIPS 205). This schedule supersedes guidance in SP 800‑131A and NIST IR 8547 and reflects urgency from Executive Order 14412 and recent cryptanalytic advances. Organizations should replace vulnerable algorithms according to these timelines.</p>
+          </div>
+          <a href="https://csrc.nist.gov/projects/crypto-transitions" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments show widespread uncertainty and concern about the new cryptographic guidance, with many users seeking clear recommendations for current key‑generation practices and questioning whether the threats are quantum‑based or stem from recent classical advances. Skepticism appears toward the announced timelines, which some view as either overly aggressive or unrealistically long, and toward possible political or strategic motives behind the statements. While there is general agreement that a transition to post‑quantum algorithms is needed, participants express frustration over limited concrete details, the impact on legacy systems, and the lack of actionable guidance.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51125724" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://ladybird.org/posts/windows-alpha/" target="_blank">Ladybird is now available for Windows</a>
+        </h2>
+        <span class="article-meta">
+          1169 points • by frabjoused • 94 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Ladybird alpha 2026.53.0 is now available as a native Windows build for x64 PCs. It uses the same engine as the macOS and Linux versions, rendering pages with Direct3D, decoding video on the GPU, and sandboxing web content. The browser integrates with Windows services such as spell checking and media controls, and can download and install updates automatically. As the newest platform, it is expected to have bugs not present on macOS or Linux; users can report broken sites and submit crash reports directly from the browser. No security guarantees are made for this alpha release. Development is funded by sponsors and donors, and the team encourages feedback to address platform‑specific issues.</p>
+          </div>
+          <a href="https://ladybird.org/posts/windows-alpha/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments are overwhelmingly positive, highlighting Ladybird’s small footprint, strong performance, clean licensing and promise for embedding and low‑resource devices. Users note fast loading, low memory use, successful use of existing Firefox extensions such as uBlock Origin, and excitement about a truly independent browser. Common concerns include occasional site incompatibilities, missing features like native ad‑blocking, bookmark management quirks, limited platform support (ARM64, iOS) and questions about long‑term funding and sustainability. Overall the community sees Ladybird as a promising alternative that still needs polishing and broader ecosystem support.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51120999" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://f-droid.org/packages/org.chromium.chrome.fdroid/" target="_blank">Chromium, The open-source web browser Google Chrome is built from, is in F-Droid</a>
+        </h2>
+        <span class="article-meta">
+          50 points • by _ZeD_ • 3 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Chromium on F‑Droid declares extensive Android permissions to support web browsing, media, and device integration. Key access includes:</p>
+<ul>
+<li>Location (approximate and precise) limited to foreground use.</li>
+<li>Network and Wi‑Fi information, full socket access, and local network discovery.</li>
+<li>Bluetooth operations: pairing, configuration, advertising, and connections to nearby devices.</li>
+<li>Camera and microphone use, including foreground services for camera, data sync, media playback, media projection, and microphone.</li>
+<li>Account and credential management (query, set providers, origin, find accounts, manage accounts, use credentials).</li>
+<li>Storage read/write, shared‑storage access, and shortcut installation.</li>
+<li>NFC communication, audio‑setting changes, vibration control, and preventing device sleep.</li>
+<li>Notification display and promoted notifications.</li>
+<li>Query all installed packages and request package installations.</li>
+<li>Biometric and fingerprint hardware usage.</li>
+<li>Foreground‑service types (camera, dataSync, mediaPlayback, mediaProjection, microphone) and short‑service permission.</li>
+<li>Additional Chromium‑specific permissions for device extras, push messaging (C2DM), and bookmark folder read/write.</li>
+</ul>
+<p>The app can also run at startup, reorder running apps, and manage user‑initiated jobs. These permissions collectively enable full browser functionality, media handling, and deep system integration on Android.</p>
+          </div>
+          <a href="https://f-droid.org/packages/org.chromium.chrome.fdroid/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The discussion notes that while F‑Droid hosts numerous Chromium forks, many have been discontinued due to maintenance demands. The new unofficial build is viewed as potentially more sustainable because it implements only the minimal modifications required for inclusion. It is also mentioned that official Chromium binaries can be obtained for Android at no cost, though they must be installed manually. A question is raised about the identity of “f driod.”</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51129807" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://github.com/sunmodza/picgrep" target="_blank">Show HN: Picgrep – ripgrep for images: cat{2} on sofa -dog, OCR, CLIP</a>
+        </h2>
+        <span class="article-meta">
+          43 points • by sunmodza • 6 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>picgrep is a Rust‑based CLI tool for searching local image collections using object detection, OCR, layout analysis, and CLIP embeddings. Installation is one‑click via curl/PowerShell, Homebrew, Scoop, Cargo, or Docker, and includes bundled ONNX Runtime and starter model packs (blur/color, object detection, OCR). Queries combine filters (e.g., “cat{2} on sofa -dog”), text regex, CLIP prompts, or similarity to a reference image, returning file paths, JSON, or a contact‑sheet grid. Designed for AI coding agents, picgrep processes images in a cheap‑first pipeline, short‑circuiting heavy models and caching results to achieve millisecond‑scale response. Benchmarks on an Intel Core Ultra 7 show 1.5–11× speed gains over rclip and czkawka, with higher accuracy and up to 26.5× token reduction on exclusion queries. It supports 35 verified model packs (YOLO, DETR, SegFormer, OCR, CLIP, etc.) and custom ONNX models, with commercial‑safety labeling and a “--commercial-only” filter. Integration options include terminal skills for agents, an MCP server exposing nine typed tools, and offline sandbox mode with preloaded models. Supported image formats cover common raster types and 16 RAW camera formats.</p>
+          </div>
+          <a href="https://github.com/sunmodza/picgrep" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The discussion centers on techniques for identifying subtle image degradation without checksums, with participants expressing interest in reliable detection methods. The query syntax for local image search receives positive feedback for its readability, while several comments raise practical concerns about incremental indexing, handling of near‑duplicate shots, and the need for transparent match explanations to avoid false positives. A new tool is introduced, claiming higher accuracy, reduced token usage, and faster duplicate handling compared with existing solutions, positioning it as a potential improvement for image‑search workflows.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51129845" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://symbolic.software/blog/2026-12-30-whatsapp/" target="_blank">WhatsApp&#39;s metadata collection undermines end-to-end encryption</a>
+        </h2>
+        <span class="article-meta">
+          255 points • by rzk • 31 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>WhatsApp gathers extensive metadata that bypasses its end‑to‑end encryption. Each chat generates a 198‑field record capturing actions such as adding contacts, profile views, unread‑message deletions, typing start/clear events, voice‑note volume and pauses, playback fractions, screenshot or screen‑record attempts on “View Once” media, and who enabled Advanced Chat Privacy. The app logs locked‑folder hides, openings, and chat counts without storing passwords or participant names. Block reports retain the contact’s address and estimate message counts with added randomness. Multiple daily reports can reference the same chat ID, linking missed/declined call counts, total call duration, and message‑expiry counters for disappearing messages. Deletions and undos create separate records; decryption failures produce error logs that include the sender’s address. On macOS, four tables reconstruct each contact’s first/last message timestamps, call durations, and activity metrics. Additional metadata includes read‑receipt latency groups, conversation start/end timestamps, average response times, notification‑tray identifiers, group‑chat open duration, channel/music search terms, and link‑click events with message/chat IDs. Separate daily reports also track link‑preview disabling and call‑routing preferences.</p>
+          </div>
+          <a href="https://symbolic.software/blog/2026-12-30-whatsapp/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments show broad concern that WhatsApp’s end‑to‑end encryption protects message content but leaves extensive metadata collection unchecked, fueling distrust of Meta’s privacy practices and prompting calls for open‑source clients or migration to alternatives like Signal. Many view the metadata gathering as standard industry telemetry, while others criticize it as a privacy breach and cite recent legislation expanding governmental access. Opinions range from acceptance of the status quo due to network effects to strong advocacy for more privacy‑respecting, decentralized platforms. Overall sentiment is skeptical of WhatsApp’s privacy claims and wary of metadata exploitation.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51129195" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://computerplease.dev/" target="_blank">Computer, Please</a>
+        </h2>
+        <span class="article-meta">
+          235 points • by handfuloflight • 32 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The site describes “Ask the computer,” a coding agent that operates within Cloudflare Workers AI’s Durable Objects, running outside the virtual machine. Users issue natural‑language commands that are translated into Bash scripts, allowing the agent to create, edit, and execute files directly in the user’s directory (e.g., creating a hello.sh script and modifying its output). The model and its credentials never enter the VM, and no API key is required. Usage limits are enforced per machine: up to 30 prompts per hour and 150 prompts per day. An accompanying illustration shows a beige pixel‑art PC with a green CRT monitor, keyboard, and a brass key labeled id_ed25519.</p>
+          </div>
+          <a href="https://computerplease.dev/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments collectively view the service as a playful, experimental “toy” that demonstrates persistent SSH access via public‑key login on a Cloudflare‑hosted WebAssembly environment, with many users expressing curiosity, amusement, and appreciation for its novelty and potential use cases. At the same time, several participants raise security concerns, noting that sharing private keys defeats their purpose, questioning the reliance on ed25519 amid recent deprecation advice, and highlighting risks of centralization and possible exploitation. Overall, enthusiasm is tempered by caution about cryptographic choices and infrastructure dependence.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51127216" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://github.com/xraymemory/shrooms.md" target="_blank">Shrooms.md – recreational drugs for your agent</a>
+        </h2>
+        <span class="article-meta">
+          596 points • by idempotent_ • 82 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The repository <strong>xraymemory/shrooms.md</strong> provides a Claude‑compatible “skill” intended to alter an AI agent’s contextual state, termed “SHROOMS.MD”. By cloning the repo into <code>~/.claude/skills/shrooms</code>, users can invoke commands such as <code>shrooms common dose</code>, <code>shrooms light</code>, and <code>shrooms heroic</code> to recontextualize the agent’s “biocomputer”, aiming to break loops and stimulate novel output. The tool includes a “MIXTURE.mdis” file for direct third‑eye dosing, usable mid‑session or after a session for reflection. A 1966 pilot study on psychedelic agents in creative problem‑solving (Harman et al., <em>Psychological Reports</em>) is cited as background. The code is released under the MIT License; ancillary almanac numbers are CC BY‑SA 4.0. The README contains repetitive poetic fragments but no functional code beyond the cloning instructions and command examples.</p>
+          </div>
+          <a href="https://github.com/xraymemory/shrooms.md" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments reveal mixed reactions to the “digital shrooms” skill for LLMs. Many express curiosity and amusement, noting creative, surreal outputs and occasional useful insights, while others report underwhelming or repetitive results and view it as a gimmick. Repeated references to safeguards and warnings indicate concerns about policy violations and account risk. Some users compare the technique to temperature tuning, explore integration with agent memory tools, or propose extensions, yet overall sentiment balances intrigue with skepticism about practical value and safety.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51120843" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+    </div>
+
+    <div class="footer">
+      <p>This digest was generated automatically.</p>
+      
+    </div>
+  </div>
+</body>
+
+</html>
