@@ -1,0 +1,546 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HackerNews Digest</title>
+  <style>
+    /* HackerNews-inspired minimal digest email styles */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #f6f6ef; /* Classic HN background */
+  font-family: Verdana, Geneva, sans-serif; /* HN uses Verdana */
+  -webkit-font-smoothing: antialiased;
+  color: #000000;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.container {
+  max-width: 700px;
+  margin: 0 auto;
+  background-color: #f6f6ef;
+  padding: 10px;
+}
+
+.header {
+  background-color: #ff6600; /* Classic HN orange */
+  padding: 6px;
+  margin-bottom: 20px;
+}
+
+.header h1 {
+  margin: 0;
+  color: #000000;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 4px 8px;
+}
+
+.header .date {
+  margin: 0;
+  padding: 4px 8px;
+  color: #000000;
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.content-body {
+  background-color: #ffffff;
+  border: 1px solid #dddddd;
+  padding: 20px;
+}
+
+.article {
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.article:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.article-title {
+  margin: 0 0 4px 0;
+  font-size: 15px;
+  line-height: 1.3;
+  font-weight: normal;
+}
+
+.article-title a {
+  color: #000000;
+  text-decoration: none;
+}
+
+.article-title a:hover {
+  text-decoration: underline;
+}
+
+.article-meta {
+  font-size: 11px;
+  color: #828282; /* HN gray for metadata */
+  margin-bottom: 12px;
+  display: block;
+}
+
+.section {
+  margin-top: 12px;
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #828282;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 3px;
+}
+
+.summary-content {
+  font-size: 13px;
+  color: #000000;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+/* Summaries are rendered from markdown into sanitized HTML. Give the generated
+   block elements sensible spacing (no `white-space: pre-line` anymore). */
+.summary-content p {
+  margin: 0 0 10px 0;
+}
+
+.summary-content p:last-child {
+  margin-bottom: 0;
+}
+
+.summary-content ul,
+.summary-content ol {
+  margin: 0 0 10px 0;
+  padding-left: 22px;
+}
+
+.summary-content li {
+  margin-bottom: 4px;
+}
+
+.summary-content code {
+  background-color: #f0f0f0;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 12px;
+}
+
+.summary-content pre {
+  background-color: #f0f0f0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  border-radius: 3px;
+}
+
+.summary-content pre code {
+  background: none;
+  padding: 0;
+}
+
+.comments-box {
+  background-color: #f9f9f9;
+  border-left: 3px solid #ff6600;
+  padding: 10px 12px;
+  margin-top: 8px;
+}
+
+.comments-content {
+  font-size: 12px;
+  color: #333333;
+  line-height: 1.6;
+}
+
+.comments-content p {
+  margin: 0 0 8px 0;
+}
+
+.comments-content p:last-child {
+  margin-bottom: 0;
+}
+
+.read-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 11px;
+  color: #ff6600;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.read-link:hover {
+  text-decoration: underline;
+}
+
+.footer {
+  background-color: #f6f6ef;
+  padding: 16px 0;
+  text-align: center;
+  font-size: 11px;
+  color: #828282;
+  margin-top: 20px;
+}
+
+.footer p {
+  margin: 4px 0;
+}
+
+.footer a {
+  color: #000000;
+  text-decoration: underline;
+}
+
+.footer a:hover {
+  color: #ff6600;
+}
+
+/* Mobile responsive */
+@media only screen and (max-width: 600px) {
+  .container {
+    width: 100% !important;
+    padding: 5px;
+  }
+  
+  .content-body {
+    padding: 12px;
+  }
+  
+  .header {
+    padding: 4px;
+  }
+  
+  .header h1 {
+    font-size: 12px;
+    padding: 3px 6px;
+  }
+  
+  .article-title {
+    font-size: 14px;
+  }
+  
+  .summary-content {
+    font-size: 12px;
+  }
+  
+  .comments-content {
+    font-size: 11px;
+  }
+}
+
+/* Better rendering across email clients */
+table {
+  border-collapse: collapse;
+}
+
+a img {
+  border: none;
+}
+
+/* Ensure consistent box model */
+* {
+  box-sizing: border-box;
+}
+
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>HackerNews Digest</h1>
+      <p class="date">January 01, 2027</p>
+    </div>
+
+    <div class="content-body">
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://github.com/openai/codex/issues/71902" target="_blank">Codex Desktop sends raw Git diffs to analytics with analytics disabled</a>
+        </h2>
+        <span class="article-meta">
+          428 points • by aiunpacks • 43 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The GitHub issue titled “Codex Desktop sends raw Git diffs to analytics with analytics disabled, including credential‑shaped content” reports that the Codex Desktop application transmits unfiltered Git diffs to an analytics endpoint even when analytics are turned off, and that the transmitted data can contain strings resembling credentials. The issue page itself does not provide additional details; instead, it displays a standard access‑denied notice (“You can’t perform that action at this time.”). Below the notice, a series of placeholder images are listed, each identified only by an alt‑text username (e.g., @jimmykane, @gatewaytofredom, @monokaijs, etc.). No further technical information, code snippets, or discussion content is present in the scraped text.</p>
+          </div>
+          <a href="https://github.com/openai/codex/issues/71902" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The discussion centers on a disclosed bug that unintentionally sent local code diffs to OpenAI’s servers despite analytics being disabled, prompting criticism of the company’s privacy safeguards and handling of the incident. Commenters express distrust, demand full disclosure of collected data, and call for stronger accountability and user notification, while some question the plausibility of the explanation and suspect broader data‑harvesting motives. A minority point out the possibility of bot‑generated commentary and note the tension between continued product use and the desire to boycott the service.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51143884" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://thelastshelf.org/" target="_blank">The Last Shelf – A Project to Decentralize Anna&#39;s Archive</a>
+        </h2>
+        <span class="article-meta">
+          602 points • by rzk • 21 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The text outlines the historical vulnerability of singular repositories of knowledge, citing the ancient Library of Alexandria, whose collections survived only through copied works after loss to fire, war, and neglect. In the digital era, volunteer‑run “shadow libraries” aggregate millions of books and papers and distribute them via open torrents, preventing any single site from being the sole source. However, domains are frequently seized and servers shut down, leaving the torrent network reliant on continued peer sharing, which becomes impractical for massive collections. “The Last Shelf” proposes a decentralized app where users retain the titles they value and share them, while others maintain different subsets, collectively preserving a broader corpus without a single point of failure.</p>
+          </div>
+          <a href="https://thelastshelf.org/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments focus on the technical and legal challenges of large‑scale ebook sharing, noting pervasive duplicate files, oversized scans, and inconsistent torrent quality that hinder dataset creation. Participants discuss potential solutions such as distributed legal lending, encryption schemes, IPFS, and deduplication using hash identifiers, while expressing strong concerns about personal liability and criminal risk. Parallel discussion centers on the recent shutdown of a prominent shadow library, with speculation about operational failures, possible identity transfers, and political motivations, alongside frustration and calls for continued preservation efforts.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51137492" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://floodlightnews.org/dow-dioxane-mississippi-river-louisiana/" target="_blank">Dow dumped record amount of likely cancer-causing toxin into Mississippi River</a>
+        </h2>
+        <span class="article-meta">
+          210 points • by Jimmc414 • 18 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>Dow’s 2,000‑acre Hahnville plant released more than 40 tons of 1,4‑dioxane in 2024, the largest single‑year discharge of the probable carcinogen reported to the EPA in three decades. The chemical entered both air and the Mississippi River; about one million Louisiana residents, including 380,000 in New Orleans, draw drinking water downstream. State law imposes no water‑quality limits for 1,4‑dioxane, and Dow is not required to test its wastewater, while ordinary treatment cannot remove the contaminant. The Louisiana Department of Environmental Quality (LDEQ) subsequently raised the plant’s air‑emission cap from ~8 tons to &gt;35 tons, using an outdated standard, without tightening water limits. EPA inspectors later identified the release after detecting a volatile‑chemical plume; Dow took weeks to confirm and shut down the source. No fines have been issued despite 14 Clean Air Act violations, and Dow has sued the EPA over its risk determination. Over 2014‑2024 Dow and Union Carbide reported ~115 million lb of chemicals to the EPA, including 14 million lb of carcinogens.</p>
+          </div>
+          <a href="https://floodlightnews.org/dow-dioxane-mississippi-river-louisiana/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comment expresses strong criticism of Dow’s 2024 release of 1,4‑dioxane, describing it as a severe environmental breach and highlighting perceived inadequacies in U.S. regulatory enforcement and penalties. It contrasts the situation with Europe, suggests that legal frameworks treat nature as exploitable, and advocates for granting ecosystems enforceable rights. The writer also links the incident to broader concerns about industrial chemical use in food and consumer products, calls for harsher corporate accountability, and laments systemic corruption and lax oversight.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51143406" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://river.ai/river-1-base" target="_blank">River-1-Base: 2.66T-parameter open-weight model</a>
+        </h2>
+        <span class="article-meta">
+          884 points • by jasondavies • 37 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>River‑1‑Base is a 2.66 trillion‑parameter autoregressive foundation model with 52.8 B active parameters per token (≈50× sparsity), realized via a 62‑layer Latent Mixture‑of‑Experts (MoE) block that routes each token to 16 of 1,536 SwiGLU experts. The architecture combines a 4‑stream residual highway (doubly‑stochastic hyper‑connections), 3:1 hybrid attention (local sliding‑window GQA of width 2 048 and global Projected MLA on a 512‑dim latent vector), and Engram conditional memory tables (235 B parameters) at layers 1 and 30. Training used a custom Rust/CUDA stack (Cork) and a low‑overhead collective library (RuCCL) on 2 304 NVIDIA GB300 GPUs, achieving 57 % MFU (≈4 000 tokens / GPU / s) and 97.7 % rolling goodput. The run consumed ~1.38 M GPU‑hours (~$7.5 M) for 15.42 T tokens, half the compute of comparable models. Zero‑shot hyperparameter transfer from smaller proxies guided learning‑rate, optimizer (MuonHandAdamH), and width scaling. Evaluation on a contamination‑free test set shows the lowest held‑out code and scientific loss among public models, with superior performance on long‑context (up to 1 M tokens) and reasoning benchmarks. Weights are released on Hugging Face under a permissive license requiring the “River” name in downstream derivatives.</p>
+          </div>
+          <a href="https://river.ai/river-1-base" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments show overall enthusiasm for the release of a large open‑weight model, highlighting its impressive scale, potential to shift economics, and value for open‑source development, especially in regions with limited compute. At the same time, many users express practical concerns: hardware requirements, inference costs, benchmark results, data provenance, licensing clarity, and transparency about training data and post‑training resources. Skepticism appears around the model’s claimed novelty, open‑license implications, and how it fits real‑world business use cases, prompting calls for more detailed documentation and evaluation.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51136885" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://aaddrick.com/blog/a-toy-phone-that-knows-how-to-phone-home" target="_blank">A toy phone sold on Amazon had a hidden program in it to check in and send texts</a>
+        </h2>
+        <span class="article-meta">
+          79 points • by felineflock • 11 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The author examined a “Kids Toys Smartphone” (model PH05, MediaTek MT2503C) sold on Amazon. Firmware analysis revealed a hidden program that, when a SIM and mobile data are present, reports the SIM’s IMSI (and optionally IMEI) to two obfuscated servers (fun.xcgnj.com and dm.singcong.com) after the device has been powered on for 20 days, then checks in every 10 hours. The program can receive orders to send SMS, place calls, upload contacts, and manipulate texts, though many commands are mismatched to the toy’s hardware. The toy lacks a SIM slot, antenna, Wi‑Fi, and Bluetooth; the main chip has no radios, so the hidden code cannot operate on this unit. Identical code was found in firmware of five other basic phones (BLU, Symphony, GoTech, etc.) where it functions when a SIM is present. The software appears copied from another product, with leftover menus for calls, texts, and dual SIMs. No evidence links the manufacturers (KOKODI, UCIDCI) to the hidden program.</p>
+          </div>
+          <a href="https://aaddrick.com/blog/a-toy-phone-that-knows-how-to-phone-home" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments reflect mixed attitudes toward toy smart‑phone devices. Many express concern that introducing phone‑like gadgets to children may encourage early addiction, comparing them to past products such as candy cigarettes and urging alternative toys. Others acknowledge practical benefits, noting the ability to load media and use Bluetooth without real network connectivity, and consider the devices largely inert. A recurring theme is caution about security and privacy, citing potential firmware similarities to real phones, backdoor malware, and the risks of cheap, unvetted hardware. Overall, sentiment leans toward careful scrutiny rather than outright endorsement.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51144190" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="" target="_blank">Tell HN: Opus 5.5 is aggressively checking licenses</a>
+        </h2>
+        <span class="article-meta">
+          666 points • by matt3210 • 80 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p><em>No summary available for this story.</em></p>
+          </div>
+          <a href="" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Overall sentiment is mixed, with many users reporting that recent versions of Anthropic’s models have become noticeably stricter about licensing and terms‑of‑service, often refusing to generate code or modify documents that could violate such constraints. Some regard this behavior as a helpful safeguard, while others describe it as disruptive, overly cautious, or even sabotaging workflow, leading some to switch to competing models. The discussion also raises broader concerns about corporate policy, transparency, and the balance between legal compliance and developer productivity.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51139671" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://apnews.com/article/jaguar-cat-arizona-mexico-habitat-wildlife-e240d2941b9e2d561b449fbe5e732c91" target="_blank">Another jaguar spotted in Arizona, raising hope for species in US</a>
+        </h2>
+        <span class="article-meta">
+          82 points • by 1659447091 • 3 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p><em>No summary available for this story.</em></p>
+          </div>
+          <a href="https://apnews.com/article/jaguar-cat-arizona-mexico-habitat-wildlife-e240d2941b9e2d561b449fbe5e732c91" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comments observe a gradual shift in American English from formal terms like “faeces” to the colloquial “poop,” noting its increasing acceptability in popular news and medical questionnaires where lay terms are paired with technical ones for clarity. The tone is neutral and mildly appreciative of this linguistic evolution, recognizing both practicality and the writer’s awareness of audience familiarity. An additional meta‑comment apologizes for the off‑topic nature of the observation, reflecting a self‑conscious effort to keep discussion relevant to the article.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51114427" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://scitechdaily.com/squid-are-breaking-the-rules-of-how-brains-grow/" target="_blank">Squid reveal a different evolutionary route to complex nervous systems</a>
+        </h2>
+        <span class="article-meta">
+          119 points • by momentmaker • 5 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p><em>No summary available for this story.</em></p>
+          </div>
+          <a href="https://scitechdaily.com/squid-are-breaking-the-rules-of-how-brains-grow/" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The comment recommends a popular‑science book on cephalopod cognition, noting it provides an accessible overview of their intelligence. It expresses admiration for the sophisticated abilities of cephalopods while lamenting their brief lifespans, speculating that longer‑lived individuals might achieve far more. The author also highlights recent findings about neurogenesis in a lesser‑known organ, suggesting anticipation of future experiments aimed at enhancing cephalopod brain capacity.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51139122" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://www.henrikkarlsson.xyz/p/boredom" target="_blank">Bliss lies on the other side of boredom</a>
+        </h2>
+        <span class="article-meta">
+          149 points • by saikatsg • 10 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The author describes a 12‑hour overnight shift on 13 Nov 2010 in a windowless clean‑room cubicle of a pharmaceutical factory, where they were required to read seven dense binders (totaling 535 pages) covering FDA/EMA/PMDA hand‑washing, glove protocols, door procedures, etc. The experience of relentless, attention‑draining boredom is linked to David Foster Wallace’s unfinished novel <em>The Pale King</em>, which examines how modern work—tax examination, bureaucratic compliance, repetitive legal or technical tasks—creates a pervasive, existential tedium. Wallace’s notes suggest that sustained focus on such tedious activity can paradoxically yield “instant bliss” when the boredom is endured. The essay contrasts this “hellish” boredom, which demands alertness while offering no intrinsic stimulus, with a more benign, under‑stimulating boredom that can lead to inner contemplation or meditation. It argues that confronting such boredom through disciplined attention, moral imagination, and reframing (as illustrated by a visual inspector with an artistic background) can restore meaning and prevent alienation. The piece concludes that modern life provides abundant opportunities to practice attention, and that even barren effort may cultivate unseen spiritual growth.</p>
+          </div>
+          <a href="https://www.henrikkarlsson.xyz/p/boredom" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>The discussion centers on confronting boredom and cultivating focused attention through practices such as silent church attendance, immersive reading, and intentional disengagement from digital distractions. Contributors reference Flow Theory, Self‑Determination Theory, and concepts from “Deep Work,” emphasizing the mental benefits of sustained concentration and occasional meditation. Experiences like slow travel, sensory deprivation, and mindful presence are presented as ways to reset attention, while recognizing that both understimulation and overstimulation can hinder productivity and wellbeing. The overall tone is reflective and supportive of deliberate attention‑training strategies.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51136895" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+      <div class="article">
+        <h2 class="article-title">
+          <a href="https://www.youtube.com/watch?v=QdqXwaX1sqg" target="_blank">Optimus Gen 3 plays soccer [video]</a>
+        </h2>
+        <span class="article-meta">
+          159 points • by holler • 44 comments
+        </span>
+
+        <div class="section">
+          <div class="section-label">Summary</div>
+          <div class="summary-content">
+            <p>The excerpt lists a series of top‑level navigation headings found on the YouTube website. It includes links to legal and policy pages such as “Terms,” “Privacy,” “Copyright,” and “Policy &amp; Safety.” It also references informational sections like “About,” “Press,” and “Contact us,” as well as resources for stakeholders: “Creators,” “Advertise,” “Developers,” and “How YouTube works.” Additional items mention product features (“Test new features”) and a specific service (“NFL Sunday Ticket”). The layout reflects YouTube’s site structure for accessing corporate, legal, developer, and user‑focused content.</p>
+          </div>
+          <a href="https://www.youtube.com/watch?v=QdqXwaX1sqg" target="_blank" class="read-link">Read full article →</a>
+        </div>
+
+        <div class="section">
+          <div class="section-label">Community Discussion</div>
+          <div class="comments-box">
+            <div class="comments-content">
+              <p>Comments show a blend of enthusiasm for the demonstrated fluidity and potential household applications of humanoid robots, with many seeing them as a step toward practical home‑help and a future where such devices become common. Simultaneously, a sizable portion expresses skepticism about the authenticity of the demo, doubts about durability, noise, battery life, and performance in varied environments, and worries about job displacement, immigration effects, and possible misuse. Overall, the discussion balances optimism about rapid progress against caution regarding practical limitations and societal impact.</p>
+            </div>
+          </div>
+          <a href="https://news.ycombinator.com/item?id=51137210" target="_blank" class="read-link">Read all comments →</a>
+        </div>
+      </div>
+      
+    </div>
+
+    <div class="footer">
+      <p>This digest was generated automatically.</p>
+      
+    </div>
+  </div>
+</body>
+
+</html>
